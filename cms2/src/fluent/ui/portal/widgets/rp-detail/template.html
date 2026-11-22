@@ -15,10 +15,6 @@
         <span ng-if="c.data.rp.profile.jobFamily"><strong>Job family</strong> {{c.data.rp.profile.jobFamily}}</span>
       </div>
       <p class="cms-rpd__desc" ng-if="c.data.rp.profile.description">{{c.data.rp.profile.description}}</p>
-      <div class="cms-rpd__version">
-        {{c.data.rp.profile.frameworkVersion}} · Role Profile version {{c.data.rp.profile.version}} ·
-        effective from {{c.data.rp.profile.effectiveFrom}}<span ng-if="c.data.rp.profile.effectiveTo"> to {{c.data.rp.profile.effectiveTo}}</span>
-      </div>
     </header>
 
     <div class="cms-gapsum" ng-if="c.data.rp.isMine" aria-label="Gap analysis summary">

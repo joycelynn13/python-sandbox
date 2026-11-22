@@ -34,7 +34,7 @@
                 <span title="Required: {{r.target.code}} – {{r.target.label}}">Req <b>{{r.target.code}}</b></span>
                 <span title="{{r.current ? 'Current: ' + r.current.code + ' – ' + r.current.label + ' (' + r.current.source + ')' : 'No current level recorded'}}">Now <b>{{r.current ? r.current.code : '–'}}</b></span>
               </span>
-              <span class="cmsrp__gap cmsrp__gap--{{r.gap.status}}">{{r.gap.label}}</span>
+              <span class="cmsrp__gap cmsrp__gap--{{r.gap.status}}" ng-if="r.gap.status !== 'unknown'">{{r.gap.label}}</span>
             </li>
           </ul>
           <button type="button" class="cmsrp__more" ng-if="c.hiddenCount() > 0 && !c.expanded" ng-click="c.expanded = true">
@@ -50,7 +50,7 @@
                 <span title="Required: {{r.target.code}} – {{r.target.label}}">Req <b>{{r.target.code}}</b></span>
                 <span title="{{r.current ? 'Current: ' + r.current.code + ' – ' + r.current.label + ' (' + r.current.source + ')' : 'No current level recorded'}}">Now <b>{{r.current ? r.current.code : '–'}}</b></span>
               </span>
-              <span class="cmsrp__gap cmsrp__gap--{{r.gap.status}}">{{r.gap.label}}</span>
+              <span class="cmsrp__gap cmsrp__gap--{{r.gap.status}}" ng-if="r.gap.status !== 'unknown'">{{r.gap.label}}</span>
             </li>
           </ul>
         </div>

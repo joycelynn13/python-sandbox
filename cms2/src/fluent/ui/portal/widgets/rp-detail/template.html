@@ -47,7 +47,7 @@
           </button>
           <div class="cms-req__gap" ng-if="r.gap">
             <span class="cms-req__cur">Current <b>{{r.current ? r.current.code : '–'}}</b></span>
-            <span class="cms-gap cms-gap--{{r.gap.status}}">{{r.gap.label}}</span>
+            <span class="cms-gap cms-gap--{{r.gap.status}}" ng-if="r.gap.status !== 'unknown'">{{r.gap.label}}</span>
           </div>
         </div>
         <div id="desc-{{r.id}}" class="cms-req__pl" ng-show="c.open[r.id]">

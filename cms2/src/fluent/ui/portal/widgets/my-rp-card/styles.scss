@@ -1,6 +1,6 @@
 // Card styled to sit beside portal cards (e.g. Xponent Hub "My favorites"): white surface, light border,
 // inherited font. The controller adds .cmsrp--wide when the card's own column is wide.
-$accent: #5b2a91; $accent-tint: #f3edf9; $ink: #1d2b3a; $body: #33414f; $muted: #5f6f81; $line: #e3e6eb;
+$accent: #0b5cad; $accent-tint: #e3eefb; $ink: #1d2b3a; $body: #33414f; $muted: #5f6f81; $line: #e3e6eb;
 
 .cmsrp { background: #fff; border: 1px solid $line; border-radius: 8px;
   box-shadow: 0 1px 2px rgba(29, 43, 58, .06); color: $ink; margin-bottom: 16px; }
@@ -28,7 +28,7 @@ $accent: #5b2a91; $accent-tint: #f3edf9; $ink: #1d2b3a; $body: #33414f; $muted: 
 .cmsrp__list--comp { display: none; }  /* narrow: Essential only */
 .cmsrp__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .cmsrp__btn { display: inline-block; background: $accent; color: #fff; border-radius: 6px; padding: 7px 14px; font-weight: 600; font-size: 14px; }
-.cmsrp__btn:hover, .cmsrp__btn:focus { background: #4a2177; color: #fff; text-decoration: none; }
+.cmsrp__btn:hover, .cmsrp__btn:focus { background: #0b4a8b; color: #fff; text-decoration: none; }
 .cmsrp__link { font-weight: 600; font-size: 14px; }
 .cmsrp__empty { color: $muted; margin: 0; }
 .cmsrp a:focus-visible, .cmsrp button:focus-visible { outline: 2px solid $accent; outline-offset: 2px; }

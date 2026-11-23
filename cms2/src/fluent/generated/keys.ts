@@ -1234,6 +1234,10 @@ declare global {
                         table: 'x_2317791_cms2_proficiency'
                         id: 'c648a86d36cc4997b23d896731d56fdf'
                     }
+                    demo_prof_admin_el_sysint: {
+                        table: 'x_2317791_cms2_proficiency'
+                        id: 'fc11610905c645e99c7e29ab1299c638'
+                    }
                     demo_prof_admin_el_techdoc: {
                         table: 'x_2317791_cms2_proficiency'
                         id: 'c71ad1ac916e42629954b968fb40c6de'

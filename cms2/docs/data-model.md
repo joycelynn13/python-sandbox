@@ -111,5 +111,4 @@ Element version. Rules (`src/server/cms-gap.ts`, the only place they live):
 
 Gap analysis appears only on the viewer's **own** Role Profile: the My Role Profile card (summary and every
 Element), the Role Profile detail page, and the "Your target" banner on Domain and Element pages, where the
-ladder also marks the current level "You are here". Demo data gives `admin` 5 met, 2 gap of 1, 1 gap of 2+
-and 1 not assessed.
+ladder also marks the current level "You are here". Demo data gives `admin` 5 met, 3 gap of 1 and 1 gap of 2+.

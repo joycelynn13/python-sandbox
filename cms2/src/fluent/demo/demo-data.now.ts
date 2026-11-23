@@ -3100,6 +3100,20 @@ export const demo_prof_admin_el_testq = Record({
     },
 })
 
+export const demo_prof_admin_el_sysint = Record({
+    $id: Now.ID['demo_prof_admin_el_sysint'],
+    $meta: { installMethod: 'demo' },
+    table: 'x_2317791_cms2_proficiency',
+    data: {
+        user: 'admin',
+        element_code: 'EL-SYSINT',
+        current_level: pl1,
+        source: 'prototype',
+        as_of: '2026-10-01',
+        active: true,
+    },
+})
+
 export const demo_prof_admin_el_solarc = Record({
     $id: Now.ID['demo_prof_admin_el_solarc'],
     $meta: { installMethod: 'demo' },

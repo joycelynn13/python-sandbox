@@ -18,9 +18,8 @@
         <span><strong>Code</strong> {{c.data.el.element.code}}</span>
       </div>
       <p class="cms-eld__desc">{{c.data.el.element.descriptor}}</p>
-      <div class="cms-eld__version">{{c.data.el.element.frameworkVersion}} · effective from {{c.data.el.element.effectiveFrom}}
-        <span ng-if="c.data.el.element.effectiveTo"> to {{c.data.el.element.effectiveTo}}</span>
-        <span class="cms-status" ng-if="!c.data.el.element.effectiveNow">Not currently effective</span>
+      <div class="cms-eld__version" ng-if="!c.data.el.element.effectiveNow">
+        <span class="cms-status">Not currently effective</span>
       </div>
     </header>
 

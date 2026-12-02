@@ -116,6 +116,12 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: now
 .rule { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; }
 .rule b { font-size: 14.5px; }
 .rule span { font-size: 13.5px; color: var(--muted); }
+/* CMS 1.0 comparison */
+.cmp { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .cmp { grid-template-columns: 1fr; } }
+.old-erd { display: block; width: 100%; max-width: 340px; height: auto; font-family: var(--font-body); }
+.ent--old .ent__body { stroke: var(--ootb); stroke-width: 1.5; } .ent--old .ent__head { fill: var(--ootb-soft); }
+.keep { color: var(--ok); font-weight: 600; } .change { color: var(--warn); font-weight: 600; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 640px) { body { font-size: 14px; } .tl-bar { font-size: 11px; padding: 4px 6px; } }
 </style>
@@ -268,6 +274,60 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: now
     </div>
   </section>
 
+  <section aria-labelledby="h-cms1">
+    <h2 id="h-cms1">Compared with the CMS 1.0 structure</h2>
+    <p>CMS 1.0 keeps the whole framework in one self-referencing global table, <code>u_cms_domains</code>: a <code>u_type</code> of Domain, Area or Element, a <code>u_parent</code> link and five PL descriptor columns on every row. CMS 2.0 keeps the same idea, one family of content listed together with a type, through the Governed Content base table. It changes three things that the 1.0 structure cannot hold.</p>
+    <div class="cmp">
+      <div class="panel">
+        <h3>CMS 1.0 (global scope)</h3>
+        <svg class="old-erd" viewBox="0 0 320 400" role="img" aria-labelledby="old-t">
+<title id="old-t">CMS 1.0: u_cms_domains references itself through u_parent; u_user_cms_domains stores user scores against it</title>
+<defs><marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrowhead" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<g class="ent ent--old">
+<rect class="ent__body" x="10" y="10" width="250" height="234" rx="6"/>
+<path class="ent__head" d="M10 16 a6 6 0 0 1 6 -6 h238 a6 6 0 0 1 6 6 v40 h-250 z"/>
+<text class="ent__title" x="22" y="30">CMS Domains</text>
+<text class="ent__tech" x="22" y="47">u_cms_domains</text>
+<text class="ent__f" x="22" y="76">u_type  Domain | Area | Element</text>
+<text class="ent__f ent__f--ref" x="22" y="95">u_parent →  (Domain or Area)</text>
+<text class="ent__f" x="22" y="114">u_name · u_description · u_order</text>
+<text class="ent__f" x="22" y="133">u_domain_type · u_active</text>
+<text class="ent__f ent__f--ref" x="22" y="152">u_domain_director → · owners →</text>
+<text class="ent__f" x="22" y="171">u_elements_required</text>
+<text class="ent__f" x="22" y="190">u_pl1_descriptor … u_pl5_descriptor</text>
+<text class="ent__f" x="22" y="209">  (5 columns, 500 characters each)</text>
+<text class="ent__f" x="22" y="228">no code · no status · no effective dates</text>
+</g>
+<path class="rel" fill="none" d="M260 70 h40 v60 h-40" marker-end="url(#arrow2)"/>
+<text class="rel__lbl" x="304" y="104" text-anchor="end">parent</text>
+<g class="ent ent--old">
+<rect class="ent__body" x="10" y="300" width="250" height="90" rx="6"/>
+<path class="ent__head" d="M10 306 a6 6 0 0 1 6 -6 h238 a6 6 0 0 1 6 6 v40 h-250 z"/>
+<text class="ent__title" x="22" y="320">User CMS Domains</text>
+<text class="ent__tech" x="22" y="337">u_user_cms_domains</text>
+<text class="ent__f" x="22" y="368">user's PL score per Domain / Area / Element</text>
+</g>
+<line class="rel" x1="135" y1="244" x2="135" y2="298" marker-end="url(#arrow2)"/>
+<text class="rel__lbl" x="143" y="276">1 : n</text>
+</svg>
+      </div>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th scope="col">Topic</th><th scope="col">CMS 1.0</th><th scope="col">CMS 2.0</th></tr></thead>
+          <tbody>
+            <tr><td><b>One list of all content with a type</b></td><td><code>u_type</code> on one table</td><td><span class="keep">Kept.</span> The Governed Content base table lists every type together; the type is the child table, so each type also gets its own typed fields and references</td></tr>
+            <tr><td><b>Hierarchy</b></td><td><code>u_parent</code> to any Domain or Area row; the right parent type is only a filter</td><td><span class="keep">Kept, stricter.</span> Element → Domain → Competency Group are typed references, so an Element cannot sit under another Element</td></tr>
+            <tr><td><b>PL descriptors</b></td><td>5 fixed columns on each row</td><td><span class="change">Changed.</span> One row per level in PL Descriptor, owned by an Element or, for CCC PL1–PL2, by the Domain. Each level has its own version, and no empty PL5</td></tr>
+            <tr><td><b>Versions and dates</b></td><td>None. An edit overwrites the text employees were assessed against</td><td><span class="change">Added.</span> Draft → Published → Retired, effective dates, Framework Version, Create New Version</td></tr>
+            <tr><td><b>Role requirements</b></td><td>None (<code>u_elements_required</code> is a count per Domain)</td><td><span class="change">Added.</span> Role Profile and Requirement: Element, Essential or Complementary, Target PL</td></tr>
+            <tr><td><b>Scores</b></td><td><code>u_user_cms_domains</code></td><td>Prototype Employee Proficiency today. Proposed: read the CMS 1.0 scores through a crosswalk keyed on the CMS 1.0 <code>sys_id</code></td></tr>
+            <tr><td><b>Areas</b></td><td>A level between Domain and Element</td><td>Not in the refreshed framework. To be confirmed with the business</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="h-tables">
     <h2 id="h-tables">Table inventory</h2>
     <div class="tablebox">
@@ -278,17 +338,17 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: now
           <tr><td>Framework Version</td><td class="mono">x_2317791_cms2_fw_version</td><td>Version container with its own effective period; at most one Published version effective on any date</td><td><span class="tag tag--core">Versioned</span></td><td class="num">2</td></tr>
           <tr><td>Competency Group</td><td class="mono">x_2317791_cms2_comp_group</td><td>CCC and Specialised Competencies – Engineering / Digital / Sciences</td><td><span class="tag tag--core">Extends base</span></td><td class="num">4</td></tr>
           <tr><td>Domain</td><td class="mono">x_2317791_cms2_domain</td><td>The 37 Domains with Domain Owner, SME and Proficiency Structure: <i>Element levels only</i> (Specialised) or <i>Domain levels, then Element levels</i> up to a set PL (Cross-Cutting)</td><td><span class="tag tag--core">Extends base</span></td><td class="num">37</td></tr>
-          <tr><td>Element</td><td class="mono">x_2317791_cms2_element</td><td>The assessable capability and its Element Descriptor. No PL columns</td><td><span class="tag tag--core">Extends base</span></td><td class="num">12</td></tr>
-          <tr><td>PL Descriptor</td><td class="mono">x_2317791_cms2_pl_descriptor</td><td>One row per owner and PL. The owner is a Domain (lower levels of a Cross-Cutting Domain) or an Element (everything else), never both. A missing row means the level is not defined</td><td><span class="tag tag--core">Extends base</span></td><td class="num">51</td></tr>
+          <tr><td>Element</td><td class="mono">x_2317791_cms2_element</td><td>The assessable capability and its Element Descriptor. No PL columns</td><td><span class="tag tag--core">Extends base</span></td><td class="num">17</td></tr>
+          <tr><td>PL Descriptor</td><td class="mono">x_2317791_cms2_pl_descriptor</td><td>One row per owner and PL. The owner is a Domain (lower levels of a Cross-Cutting Domain) or an Element (everything else), never both. A missing row means the level is not defined</td><td><span class="tag tag--core">Extends base</span></td><td class="num">69</td></tr>
           <tr><td>Proficiency Level</td><td class="mono">x_2317791_cms2_prof_level</td><td>The PL scale. Labels are data, editable by the CMS Administrator</td><td><span class="tag tag--config">Configuration</span></td><td class="num">5</td></tr>
           <tr><td>Role Profile</td><td class="mono">x_2317791_cms2_role_profile</td><td>Job title, job family, function, owner, version</td><td><span class="tag tag--core">Extends base</span></td><td class="num">7</td></tr>
           <tr><td>Role Profile Element Requirement</td><td class="mono">x_2317791_cms2_requirement</td><td>Role Profile × Element, Essential or Complementary, Target PL. Domain is derived from the Element</td><td><span class="tag tag--core">Child of Role Profile</span></td><td class="num">42</td></tr>
           <tr><td>Role Profile Assignment</td><td class="mono">x_2317791_cms2_rp_assignment</td><td>Stand-in for EMPOWER MSS: user → Role Profile code, resolved to the current Published version</td><td><span class="tag tag--proto">Prototype</span></td><td class="num">3</td></tr>
-          <tr><td>Employee Proficiency</td><td class="mono">x_2317791_cms2_proficiency</td><td>Each employee's Current PL per Element code, compared with the Target PL for gap analysis: met green, gap of 1 orange, gap of 2+ red. Stand-in for the assessment workflow</td><td><span class="tag tag--proto">Prototype</span></td><td class="num">22</td></tr>
+          <tr><td>Employee Proficiency</td><td class="mono">x_2317791_cms2_proficiency</td><td>Each employee's Current PL per Element code, compared with the Target PL for gap analysis: met green, gap of 1 orange, gap of 2+ red. Stand-in for the assessment workflow</td><td><span class="tag tag--proto">Prototype</span></td><td class="num">23</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="small">The lifecycle columns <code>status</code>, <code>framework_version</code>, <code>effective_from</code>, <code>effective_to</code>, <code>active</code> and <code>supersedes</code> exist once, on Governed Content. A cross-type list of the base table shows all Draft or Published content with a Type column. Demo rows are synthetic: 8 of the 51 descriptors are Domain-level, PL1–PL2 for each of the 4 Cross-Cutting Domains.</p>
+    <p class="small">The lifecycle columns <code>status</code>, <code>framework_version</code>, <code>effective_from</code>, <code>effective_to</code>, <code>active</code> and <code>supersedes</code> exist once, on Governed Content. A cross-type list of the base table shows all Draft or Published content with a Type column. Demo rows are synthetic except the 7 Project Management Elements: 8 of the 69 descriptors are Domain-level, PL1–PL2 for each of the 4 Cross-Cutting Domains.</p>
   </section>
 
   <section aria-labelledby="h-life">

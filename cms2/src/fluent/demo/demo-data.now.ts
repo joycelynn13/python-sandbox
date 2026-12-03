@@ -3184,6 +3184,62 @@ export const demo_prof_admin_el_projpl = Record({
     },
 })
 
+export const demo_prof_admin_el_dataan = Record({
+    $id: Now.ID['demo_prof_admin_el_dataan'],
+    $meta: { installMethod: 'demo' },
+    table: 'x_2317791_cms2_proficiency',
+    data: {
+        user: 'admin',
+        element_code: 'EL-DATAAN',
+        current_level: pl2,
+        source: 'prototype',
+        as_of: '2026-10-01',
+        active: true,
+    },
+})
+
+export const demo_prof_admin_pm_pps = Record({
+    $id: Now.ID['demo_prof_admin_pm_pps'],
+    $meta: { installMethod: 'demo' },
+    table: 'x_2317791_cms2_proficiency',
+    data: {
+        user: 'admin',
+        element_code: 'PM-PPS',
+        current_level: pl2,
+        source: 'prototype',
+        as_of: '2026-10-01',
+        active: true,
+    },
+})
+
+export const demo_prof_admin_pm_pspm = Record({
+    $id: Now.ID['demo_prof_admin_pm_pspm'],
+    $meta: { installMethod: 'demo' },
+    table: 'x_2317791_cms2_proficiency',
+    data: {
+        user: 'admin',
+        element_code: 'PM-PSPM',
+        current_level: pl3,
+        source: 'prototype',
+        as_of: '2026-10-01',
+        active: true,
+    },
+})
+
+export const demo_prof_admin_el_selife = Record({
+    $id: Now.ID['demo_prof_admin_el_selife'],
+    $meta: { installMethod: 'demo' },
+    table: 'x_2317791_cms2_proficiency',
+    data: {
+        user: 'admin',
+        element_code: 'EL-SELIFE',
+        current_level: pl1,
+        source: 'prototype',
+        as_of: '2026-10-01',
+        active: true,
+    },
+})
+
 export const demo_prof_abel_tuter_el_appdev = Record({
     $id: Now.ID['demo_prof_abel_tuter_el_appdev'],
     $meta: { installMethod: 'demo' },

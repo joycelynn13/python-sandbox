@@ -1222,9 +1222,17 @@ declare global {
                         table: 'x_2317791_cms2_proficiency'
                         id: 'cfea4733ad874f658372e2eb54ef1643'
                     }
+                    demo_prof_admin_el_dataan: {
+                        table: 'x_2317791_cms2_proficiency'
+                        id: '72cec1ec27784e708067853d8383f98b'
+                    }
                     demo_prof_admin_el_projpl: {
                         table: 'x_2317791_cms2_proficiency'
                         id: '1e35f8b5ec7141049cc523af8f69e1f1'
+                    }
+                    demo_prof_admin_el_selife: {
+                        table: 'x_2317791_cms2_proficiency'
+                        id: 'a28b071beeb842a480c746d51451bac0'
                     }
                     demo_prof_admin_el_solarc: {
                         table: 'x_2317791_cms2_proficiency'
@@ -1249,6 +1257,14 @@ declare global {
                     demo_prof_admin_el_tps: {
                         table: 'x_2317791_cms2_proficiency'
                         id: '6e657afc743e40a39df8233997a18480'
+                    }
+                    demo_prof_admin_pm_pps: {
+                        table: 'x_2317791_cms2_proficiency'
+                        id: 'efae8d1cfec5440babde31464a52324f'
+                    }
+                    demo_prof_admin_pm_pspm: {
+                        table: 'x_2317791_cms2_proficiency'
+                        id: '457566774d48490699482de6ed525496'
                     }
                     demo_prof_beth_anglin_el_appdev: {
                         table: 'x_2317791_cms2_proficiency'

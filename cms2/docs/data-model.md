@@ -109,6 +109,15 @@ Element version. Rules (`src/server/cms-gap.ts`, the only place they live):
 | ≥ 2 | major | red "▲ Gap 2", "▲ Gap 3", … |
 | no current level | unknown | grey "Not assessed" |
 
-Gap analysis appears only on the viewer's **own** Role Profile: the My Role Profile card (summary and every
-Element), the Role Profile detail page, and the "Your target" banner on Domain and Element pages, where the
+Gap analysis appears only on the viewer's **own** Role Profile: the My Competencies card, the Role Profile detail page, and the "Your target" banner on Domain and Element pages, where the
 ladder also marks the current level "You are here". Demo data gives `admin` 5 met, 3 gap of 1 and 1 gap of 2+.
+
+## My Competencies card (landing page and Xponent Hub)
+
+| Tab | Shows | Source |
+|---|---|---|
+| My Role Profile | Each Essential and Complementary Element with its Target PL | `getRoleProfile()` |
+| My Current Competencies | Required vs current PL per Element, with the gap summary and colours above | `getRoleProfile()` (own profile only) |
+| My Other Competencies | Elements the employee has a current PL for that are **not** in their Role Profile, with their Domain and level. No target, so no gap | `getMyOtherCompetencies()` in `cms-catalog.ts` |
+
+Demo data gives `admin` 4 other competencies.

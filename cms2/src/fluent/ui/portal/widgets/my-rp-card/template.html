@@ -1,33 +1,69 @@
 <section class="cmsrp" ng-class="{'cmsrp--wide': c.wide}" aria-labelledby="cmsrp-title" ng-if="c.data.my || !c.data.hideWhenEmpty">
   <div class="cmsrp__in">
     <header class="cmsrp__head">
-      <h2 id="cmsrp-title" class="cmsrp__label">My Role Profile</h2>
+      <h2 id="cmsrp-title" class="cmsrp__label">My Competencies</h2>
       <span class="cmsrp__tag" title="Prototype: assignment is not yet from the authorised employee source">Prototype</span>
     </header>
 
     <!-- has a current Role Profile -->
-    <div ng-if="c.data.my && !c.data.my.missing" class="cmsrp__body">
+    <div ng-if="c.data.my && !c.data.my.missing" class="cmsrp__body cmsrp__body--tabs">
       <div class="cmsrp__id">
         <a class="cmsrp__name" ng-href="?id=x_2317791_cms2_role_profile&sys_id={{c.data.my.id}}">{{c.data.my.name}}</a>
         <div class="cmsrp__meta">
           <span>{{c.data.my.businessFunction}}</span><span ng-if="c.data.my.jobFamily">{{c.data.my.jobFamily}}</span>
         </div>
+      </div>
+
+      <div class="cmsrp__tabs" role="tablist" aria-label="My competencies" ng-keydown="c.onKey($event)">
+        <button type="button" role="tab" id="cmsrp-tab-{{t.key}}" class="cmsrp__tab" ng-repeat="t in c.tabs"
+                ng-class="{'is-on': c.tab === t.key}" aria-selected="{{c.tab === t.key}}" aria-controls="cmsrp-panel-{{t.key}}"
+                tabindex="{{c.tab === t.key ? 0 : -1}}" ng-click="c.select(t.key)">
+          {{c.wide ? t.label : t.short}}<span class="cmsrp__tabcount" ng-if="t.count !== undefined">{{t.count}}</span>
+        </button>
+      </div>
+
+      <!-- 1. My Role Profile: what the role expects -->
+      <div role="tabpanel" id="cmsrp-panel-role" aria-labelledby="cmsrp-tab-role" class="cmsrp__panel" ng-if="c.tab === 'role' && c.data.detail">
+        <p class="cmsrp__intro">What your role expects: each Element and its Target Proficiency Level.</p>
         <div class="cmsrp__counts" aria-label="Element counts">
           <span class="cmsrp__count cmsrp__count--ess"><b>{{c.data.my.counts.essential}}</b> Essential</span>
           <span class="cmsrp__count"><b>{{c.data.my.counts.complementary}}</b> Complementary</span>
         </div>
+        <div class="cmsrp__lists">
+          <div class="cmsrp__list">
+            <h3>Essential</h3>
+            <ul>
+            <li ng-repeat="r in c.visibleEssential()" class="cmsrp__row">
+              <a class="cmsrp__el" ng-href="?id=x_2317791_cms2_element&sys_id={{r.element.id}}">{{r.element.name}}</a>
+              <span class="cmsrp__target" title="{{r.targetDescriptor}}"><b>{{r.target.code}}</b> {{r.target.label}}</span>
+            </li>
+            </ul>
+            <button type="button" class="cmsrp__more" ng-if="c.hiddenCount() > 0 && !c.expanded" ng-click="c.expanded = true">Show {{c.hiddenCount()}} more</button>
+          </div>
+          <div class="cmsrp__list cmsrp__list--comp">
+            <h3>Complementary</h3>
+            <ul>
+            <li ng-repeat="r in c.data.detail.complementary" class="cmsrp__row">
+              <a class="cmsrp__el" ng-href="?id=x_2317791_cms2_element&sys_id={{r.element.id}}">{{r.element.name}}</a>
+              <span class="cmsrp__target" title="{{r.targetDescriptor}}"><b>{{r.target.code}}</b> {{r.target.label}}</span>
+            </li>
+            </ul>
+          </div>
+        </div>
       </div>
 
-      <div class="cmsrp__summary" ng-if="c.data.detail.gapSummary" aria-label="Gap analysis summary">
-        <span class="cmsrp__sum cmsrp__sum--met"><b>{{c.data.detail.gapSummary.met}}</b> met</span>
-        <span class="cmsrp__sum cmsrp__sum--minor"><b>{{c.data.detail.gapSummary.minor}}</b> gap of 1</span>
-        <span class="cmsrp__sum cmsrp__sum--major"><b>{{c.data.detail.gapSummary.major}}</b> gap of 2+</span>
-      </div>
-
-      <div class="cmsrp__lists" ng-if="c.data.detail">
-        <div class="cmsrp__list">
-          <h3>Essential</h3>
-          <ul>
+      <!-- 2. My Current Competencies: gap analysis against the role -->
+      <div role="tabpanel" id="cmsrp-panel-current" aria-labelledby="cmsrp-tab-current" class="cmsrp__panel" ng-if="c.tab === 'current' && c.data.detail">
+        <p class="cmsrp__intro">Your current level for each Element in your Role Profile, compared with the target.</p>
+        <div class="cmsrp__summary" ng-if="c.data.detail.gapSummary" aria-label="Gap analysis summary">
+          <span class="cmsrp__sum cmsrp__sum--met"><b>{{c.data.detail.gapSummary.met}}</b> met</span>
+          <span class="cmsrp__sum cmsrp__sum--minor"><b>{{c.data.detail.gapSummary.minor}}</b> gap of 1</span>
+          <span class="cmsrp__sum cmsrp__sum--major"><b>{{c.data.detail.gapSummary.major}}</b> gap of 2+</span>
+        </div>
+        <div class="cmsrp__lists">
+          <div class="cmsrp__list">
+            <h3>Essential</h3>
+            <ul>
             <li ng-repeat="r in c.visibleEssential()" class="cmsrp__row">
               <a class="cmsrp__el" ng-href="?id=x_2317791_cms2_element&sys_id={{r.element.id}}">{{r.element.name}}</a>
               <span class="cmsrp__levels">
@@ -36,14 +72,12 @@
               </span>
               <span class="cmsrp__gap cmsrp__gap--{{r.gap.status}}" ng-if="r.gap.status !== 'unknown'">{{r.gap.label}}</span>
             </li>
-          </ul>
-          <button type="button" class="cmsrp__more" ng-if="c.hiddenCount() > 0 && !c.expanded" ng-click="c.expanded = true">
-            Show {{c.hiddenCount()}} more
-          </button>
-        </div>
-        <div class="cmsrp__list cmsrp__list--comp">
-          <h3>Complementary</h3>
-          <ul>
+            </ul>
+            <button type="button" class="cmsrp__more" ng-if="c.hiddenCount() > 0 && !c.expanded" ng-click="c.expanded = true">Show {{c.hiddenCount()}} more</button>
+          </div>
+          <div class="cmsrp__list cmsrp__list--comp">
+            <h3>Complementary</h3>
+            <ul>
             <li ng-repeat="r in c.data.detail.complementary" class="cmsrp__row">
               <a class="cmsrp__el" ng-href="?id=x_2317791_cms2_element&sys_id={{r.element.id}}">{{r.element.name}}</a>
               <span class="cmsrp__levels">
@@ -52,8 +86,24 @@
               </span>
               <span class="cmsrp__gap cmsrp__gap--{{r.gap.status}}" ng-if="r.gap.status !== 'unknown'">{{r.gap.label}}</span>
             </li>
-          </ul>
+            </ul>
+          </div>
         </div>
+      </div>
+
+      <!-- 3. My Other Competencies: recorded levels outside the Role Profile -->
+      <div role="tabpanel" id="cmsrp-panel-other" aria-labelledby="cmsrp-tab-other" class="cmsrp__panel" ng-if="c.tab === 'other'">
+        <p class="cmsrp__intro">Competencies you have a level for that are not part of your current Role Profile. They have no target, so no gap is shown.</p>
+        <ul class="cmsrp__others" ng-if="c.data.others.length">
+          <li ng-repeat="o in c.data.others" class="cmsrp__row">
+            <span class="cmsrp__othername">
+              <a class="cmsrp__el" ng-href="?id=x_2317791_cms2_element&sys_id={{o.id}}">{{o.name}}</a>
+              <span class="cmsrp__dom">{{o.domain}}</span>
+            </span>
+            <span class="cmsrp__target" title="Current: {{o.current.code}} – {{o.current.label}} ({{o.current.source}})"><b>{{o.current.code}}</b> {{o.current.label}}</span>
+          </li>
+        </ul>
+        <p class="cmsrp__empty" ng-if="!c.data.others.length">No other competencies recorded yet.</p>
       </div>
 
       <div class="cmsrp__actions">

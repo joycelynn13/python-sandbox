@@ -144,7 +144,8 @@ assignments = [('admin', 'RP-XD-APPDEV'), ('abel.tuter', 'RP-XD-APPDEV'), ('beth
 # PROTOTYPE current proficiency for gap analysis: user -> {element code: current PL}. Missing = not assessed.
 # admin (RP-XD-APPDEV v2): 5 met, 3 gap of 1, 1 gap of 2+.
 proficiency = {
-    'admin': {'EL-APPDEV': 3, 'EL-SWDES': 2, 'EL-TESTQ': 3, 'EL-SYSINT': 1, 'EL-SOLARC': 2, 'PM-TAM': 1, 'EL-TPS': 1, 'EL-CYBFUN': 2, 'PM-IPID': 1},
+    'admin': {'EL-APPDEV': 3, 'EL-SWDES': 2, 'EL-TESTQ': 3, 'EL-SYSINT': 1, 'EL-SOLARC': 2, 'PM-TAM': 1, 'EL-TPS': 1, 'EL-CYBFUN': 2, 'PM-IPID': 1,
+              'EL-DATAAN': 2, 'PM-PPS': 2, 'PM-PSPM': 3, 'EL-SELIFE': 1},
     'abel.tuter': {'EL-APPDEV': 1, 'EL-SWDES': 1, 'EL-TESTQ': 2, 'EL-SYSINT': 1, 'EL-SOLARC': 3, 'PM-TAM': 2, 'EL-TPS': 2, 'EL-CYBFUN': 1, 'PM-IPID': 2},
     'beth.anglin': {'EL-DATAAN': 2, 'EL-TPS': 3, 'PM-TAM': 2, 'EL-APPDEV': 2, 'PM-IPID': 1},
 }

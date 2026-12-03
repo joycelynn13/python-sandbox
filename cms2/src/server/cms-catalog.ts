@@ -349,6 +349,30 @@ function myTargets(): { [elementCode: string]: any } {
     return out
 }
 
+/**
+ * The viewer's recorded competencies that are NOT part of their current Role Profile
+ * (e.g. from a previous role or self-assessment). Current levels only; no target, so no gap.
+ */
+export function getMyOtherCompetencies() {
+    const current = myCurrentLevels()
+    const inProfile = myTargets()
+    const codes = Object.keys(current).filter((c) => !inProfile[c])
+    if (!codes.length) return []
+    const out: any[] = []
+    const e: any = new GlideRecordSecure(T.element)
+    e.addQuery('code', 'IN', codes.join(','))
+    e.addQuery('status', STATUS.published)
+    e.addQuery('active', true)
+    addCurrentlyEffective(e)
+    e.query()
+    while (e.next()) {
+        const code = v(e, 'code')
+        out.push({ id: e.getUniqueValue(), code, name: v(e, 'name'), domainId: v(e, 'domain'), domain: dv(e, 'domain'), current: current[code] })
+    }
+    out.sort((a, b) => (a.domain + a.name < b.domain + b.name ? -1 : 1))
+    return out
+}
+
 /** Currently effective Role Profiles that use any Published version of the given Element codes. */
 function roleProfilesByElementCode(codes: string[]): { [code: string]: any[] } {
     const out: { [c: string]: any[] } = {}

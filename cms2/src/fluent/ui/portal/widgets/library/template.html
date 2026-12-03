@@ -40,7 +40,7 @@
           <span ng-if="c.data.dom.elements.length">Higher levels are described per Element below.</span></p>
         <ol class="cms-ladder">
           <li ng-repeat="l in c.data.dom.domain.levels" class="cms-ladder__step">
-            <div class="cms-ladder__badge"><span>{{l.code}}</span><small>{{l.label}}</small></div>
+            <div class="cms-ladder__badge"><span>{{l.code}}</span></div>
             <div class="cms-ladder__body"><p>{{l.descriptor}}</p></div>
           </li>
         </ol>
@@ -78,9 +78,9 @@
           <p class="cms-detail__desc">{{c.current.descriptor}}</p>
 
           <div class="cms-mine" ng-if="c.current.myTarget">
-            <strong>Your Role Profile target: {{c.current.myTarget.code}} – {{c.current.myTarget.label}}</strong>
+            <strong>Your Role Profile target: {{c.current.myTarget.code}}</strong>
             <span>{{c.current.myTarget.typeLabel}} Element in {{c.current.myTarget.roleProfile}}</span>
-            <span class="cms-mine__gap">Current level: <b>{{c.current.myTarget.current ? c.current.myTarget.current.code + ' – ' + c.current.myTarget.current.label : '–'}}</b>
+            <span class="cms-mine__gap">Current level: <b>{{c.current.myTarget.current ? c.current.myTarget.current.code : '–'}}</b>
               <span class="cms-gap cms-gap--{{c.current.myTarget.gap.status}}" ng-if="c.current.myTarget.gap.status !== 'unknown'">{{c.current.myTarget.gap.label}}</span></span>
           </div>
 
@@ -90,7 +90,7 @@
           <p class="cms-hint" ng-if="!c.current.levels.length">No Proficiency Level descriptors are published yet.</p>
           <ol class="cms-ladder">
             <li ng-repeat="l in c.current.levels" class="cms-ladder__step" ng-class="{'is-target': c.isTarget(c.current, l)}">
-              <div class="cms-ladder__badge"><span>{{l.code}}</span><small>{{l.label}}</small></div>
+              <div class="cms-ladder__badge"><span>{{l.code}}</span></div>
               <div class="cms-ladder__body">
                 <span class="cms-chip cms-chip--mine" ng-if="c.isTarget(c.current, l)">Your target</span>
                 <span class="cms-chip cms-chip--now" ng-if="c.current.myTarget.current && c.current.myTarget.current.code === l.code">You are here</span>
@@ -133,7 +133,7 @@
       <label class="sr-only" for="lib-pl">Proficiency Level</label>
       <select id="lib-pl" class="form-control input-lg cms-search__pl" ng-model="c.filter.levelId" ng-change="c.search()">
         <option value="">Any level</option>
-        <option ng-repeat="l in c.data.lib.scale" value="{{l.id}}">{{l.display}}</option>
+        <option ng-repeat="l in c.data.lib.scale" value="{{l.id}}">{{l.code}}</option>
       </select>
     </form>
 

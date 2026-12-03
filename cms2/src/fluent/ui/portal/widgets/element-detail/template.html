@@ -24,9 +24,9 @@
     </header>
 
     <div class="cms-mine" ng-if="c.data.el.myTarget">
-      <strong>Your Role Profile target: {{c.data.el.myTarget.code}} – {{c.data.el.myTarget.label}}</strong>
+      <strong>Your Role Profile target: {{c.data.el.myTarget.code}}</strong>
       <span>{{c.data.el.myTarget.typeLabel}} Element in {{c.data.el.myTarget.roleProfile}}</span>
-      <span class="cms-mine__gap">Current level: <b>{{c.data.el.myTarget.current ? c.data.el.myTarget.current.code + ' – ' + c.data.el.myTarget.current.label : '–'}}</b>
+      <span class="cms-mine__gap">Current level: <b>{{c.data.el.myTarget.current ? c.data.el.myTarget.current.code : '–'}}</b>
         <span class="cms-gap cms-gap--{{c.data.el.myTarget.gap.status}}" ng-if="c.data.el.myTarget.gap.status !== 'unknown'">{{c.data.el.myTarget.gap.label}}</span></span>
     </div>
 
@@ -35,7 +35,7 @@
       <p class="cms-empty" ng-if="!c.data.el.levels.length">No published descriptors.</p>
       <ol class="cms-pls">
         <li ng-repeat="l in c.data.el.levels" class="cms-pl" ng-class="{'is-target': c.data.el.myTarget && c.data.el.myTarget.code === l.code}">
-          <div class="cms-pl__badge"><span>{{l.code}}</span><small>{{l.label}}</small></div>
+          <div class="cms-pl__badge"><span>{{l.code}}</span></div>
           <p><span class="cms-mine-chip" ng-if="c.data.el.myTarget && c.data.el.myTarget.code === l.code">Your target</span><span class="cms-domain-chip" ng-if="l.scope === 'domain'">Domain level · shared by all Elements in {{c.data.el.element.domain}}</span>{{l.descriptor}}</p>
         </li>
       </ol>

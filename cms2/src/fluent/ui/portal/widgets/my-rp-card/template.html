@@ -35,7 +35,7 @@
             <ul>
             <li ng-repeat="r in c.visibleEssential()" class="cmsrp__row">
               <a class="cmsrp__el" ng-href="?id=x_2317791_cms2_element&sys_id={{r.element.id}}">{{r.element.name}}</a>
-              <span class="cmsrp__target" title="{{r.targetDescriptor}}"><b>{{r.target.code}}</b> {{r.target.label}}</span>
+              <span class="cmsrp__target" title="{{r.targetDescriptor}}"><b>{{r.target.code}}</b></span>
             </li>
             </ul>
             <button type="button" class="cmsrp__more" ng-if="c.hiddenCount() > 0 && !c.expanded" ng-click="c.expanded = true">Show {{c.hiddenCount()}} more</button>
@@ -45,7 +45,7 @@
             <ul>
             <li ng-repeat="r in c.data.detail.complementary" class="cmsrp__row">
               <a class="cmsrp__el" ng-href="?id=x_2317791_cms2_element&sys_id={{r.element.id}}">{{r.element.name}}</a>
-              <span class="cmsrp__target" title="{{r.targetDescriptor}}"><b>{{r.target.code}}</b> {{r.target.label}}</span>
+              <span class="cmsrp__target" title="{{r.targetDescriptor}}"><b>{{r.target.code}}</b></span>
             </li>
             </ul>
           </div>
@@ -67,8 +67,8 @@
             <li ng-repeat="r in c.visibleEssential()" class="cmsrp__row">
               <a class="cmsrp__el" ng-href="?id=x_2317791_cms2_element&sys_id={{r.element.id}}">{{r.element.name}}</a>
               <span class="cmsrp__levels">
-                <span title="Required: {{r.target.code}} – {{r.target.label}}">Req <b>{{r.target.code}}</b></span>
-                <span title="{{r.current ? 'Current: ' + r.current.code + ' – ' + r.current.label + ' (' + r.current.source + ')' : 'No current level recorded'}}">Now <b>{{r.current ? r.current.code : '–'}}</b></span>
+                <span title="Required: {{r.target.code}}">Req <b>{{r.target.code}}</b></span>
+                <span title="{{r.current ? 'Current: ' + r.current.code + ' (' + r.current.source + ')' : 'No current level recorded'}}">Now <b>{{r.current ? r.current.code : '–'}}</b></span>
               </span>
               <span class="cmsrp__gap cmsrp__gap--{{r.gap.status}}" ng-if="r.gap.status !== 'unknown'">{{r.gap.label}}</span>
             </li>
@@ -81,8 +81,8 @@
             <li ng-repeat="r in c.data.detail.complementary" class="cmsrp__row">
               <a class="cmsrp__el" ng-href="?id=x_2317791_cms2_element&sys_id={{r.element.id}}">{{r.element.name}}</a>
               <span class="cmsrp__levels">
-                <span title="Required: {{r.target.code}} – {{r.target.label}}">Req <b>{{r.target.code}}</b></span>
-                <span title="{{r.current ? 'Current: ' + r.current.code + ' – ' + r.current.label + ' (' + r.current.source + ')' : 'No current level recorded'}}">Now <b>{{r.current ? r.current.code : '–'}}</b></span>
+                <span title="Required: {{r.target.code}}">Req <b>{{r.target.code}}</b></span>
+                <span title="{{r.current ? 'Current: ' + r.current.code + ' (' + r.current.source + ')' : 'No current level recorded'}}">Now <b>{{r.current ? r.current.code : '–'}}</b></span>
               </span>
               <span class="cmsrp__gap cmsrp__gap--{{r.gap.status}}" ng-if="r.gap.status !== 'unknown'">{{r.gap.label}}</span>
             </li>
@@ -100,7 +100,7 @@
               <a class="cmsrp__el" ng-href="?id=x_2317791_cms2_element&sys_id={{o.id}}">{{o.name}}</a>
               <span class="cmsrp__dom">{{o.domain}}</span>
             </span>
-            <span class="cmsrp__target" title="Current: {{o.current.code}} – {{o.current.label}} ({{o.current.source}})"><b>{{o.current.code}}</b> {{o.current.label}}</span>
+            <span class="cmsrp__target" title="Current: {{o.current.code}} ({{o.current.source}})"><b>{{o.current.code}}</b></span>
           </li>
         </ul>
         <p class="cmsrp__empty" ng-if="!c.data.others.length">No other competencies recorded yet.</p>

@@ -42,7 +42,7 @@
           <span class="cms-req__label">Target PL</span>
           <button type="button" class="cms-target-btn" ng-click="c.toggle(r.id)"
                   aria-expanded="{{!!c.open[r.id]}}" aria-controls="desc-{{r.id}}">
-            {{r.target.code}} – {{r.target.label}}
+            {{r.target.code}}
             <span class="cms-caret" aria-hidden="true">{{c.open[r.id] ? '▴' : '▾'}}</span>
           </button>
           <div class="cms-req__gap" ng-if="r.gap">
@@ -51,7 +51,7 @@
           </div>
         </div>
         <div id="desc-{{r.id}}" class="cms-req__pl" ng-show="c.open[r.id]">
-          <strong>{{r.target.code}} – {{r.target.label}} for {{r.element.name}}</strong>
+          <strong>{{r.target.code}} for {{r.element.name}}</strong>
           <p>{{r.targetDescriptor || 'No published descriptor for this level.'}}</p>
         </div>
       </div>

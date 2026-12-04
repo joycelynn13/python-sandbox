@@ -1,5 +1,5 @@
 import { gs, GlideRecordSecure } from '@servicenow/glide'
-import { T, STATUS, REQUIREMENT_TYPE } from './cms-config.ts'
+import { T, STATUS, REQUIREMENT_TYPE, PROPS } from './cms-config.ts'
 import { addCurrentlyEffective, isEffectiveOn, today } from './cms-dates.ts'
 import { gapFor, summarise } from './cms-gap.ts'
 
@@ -371,6 +371,37 @@ export function getMyOtherCompetencies() {
     }
     out.sort((a, b) => (a.domain + a.name < b.domain + b.name ? -1 : 1))
     return out
+}
+
+/**
+ * Everything the "My Competency Profile" home page needs, in one call:
+ * the viewer, their current Role Profile with gap analysis, and the competencies they hold outside it.
+ */
+export function getMyProfile() {
+    const u: any = new GlideRecordSecure('sys_user')
+    const viewer = { firstName: '', lastName: '', location: '' }
+    if (u.get(gs.getUserID())) {
+        viewer.firstName = v(u, 'first_name').trim()
+        viewer.lastName = v(u, 'last_name').trim()
+        viewer.location = dv(u, 'location')
+    }
+    const initials = ((viewer.firstName[0] || '') + (viewer.lastName[0] || '')).toUpperCase() || gs.getUserName().slice(0, 2).toUpperCase()
+
+    const my: any = getMyRoleProfile(gs.getUserName())
+    const detail: any = my && !my.missing ? getRoleProfile(my.id) : null
+    const essential = detail ? detail.essential : []
+    const readiness = {
+        met: essential.filter((r: any) => r.gap && r.gap.status === 'met').length,
+        total: essential.length,
+    }
+    return {
+        viewer: { ...viewer, initials },
+        my,
+        detail,
+        readiness,
+        others: getMyOtherCompetencies(),
+        applyUrl: (gs.getProperty(PROPS.applyUrl, '') || '') as string,
+    }
 }
 
 /** Currently effective Role Profiles that use any Published version of the given Element codes. */

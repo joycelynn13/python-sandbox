@@ -16,14 +16,15 @@ export const navWidget = SPWidget({
     hasPreview: false,
 })
 
-export const landingWidget = SPWidget({
-    $id: Now.ID['spw_landing'],
-    id: 'x_2317791_cms2_landing',
-    name: 'CMS 2.0 – Landing',
-    htmlTemplate: Now.include('./widgets/landing/template.html'),
-    serverScript: Now.include('./widgets/landing/server.js'),
-    clientScript: Now.include('./widgets/landing/client.js'),
-    customCss: Now.include('./widgets/landing/styles.scss'),
+// CMS home page: the viewer's competency profile (role readiness, gaps, everything attained).
+export const myProfileWidget = SPWidget({
+    $id: Now.ID['spw_my_profile'],
+    id: 'x_2317791_cms2_my_profile',
+    name: 'CMS 2.0 – My Competency Profile',
+    htmlTemplate: Now.include('./widgets/my-profile/template.html'),
+    serverScript: Now.include('./widgets/my-profile/server.js'),
+    clientScript: Now.include('./widgets/my-profile/client.js'),
+    customCss: Now.include('./widgets/my-profile/styles.scss'),
     roles: [cmsUser],
     hasPreview: false,
 })

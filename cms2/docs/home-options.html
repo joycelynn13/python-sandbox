@@ -1,0 +1,199 @@
+<title>CMS Home Options</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+/* VOICE work: a product mock-up shown to colleagues
+   IDEA the real Employee Center page, so the two options are judged as employees would see them
+   PICTURE the mock-up itself, switchable between Option A and Option B
+   COLOUR fixed portal palette: white, ink #1d2b3a, CMS blue #0b5cad, banner #0d3b73, green/orange/red status
+   TYPE Lato (the Employee Center face)
+   LAYOUT option switch and one-line verdict on top, then the full page; on a phone everything stacks */
+:root{color-scheme:light;--bg:#f4f6f9;--card:#fff;--ink:#1d2b3a;--body:#33414f;--muted:#5f6f81;--line:#e3e6eb;--soft:#f5f7fa;--acc:#0b5cad;--acc-dk:#0b4a8b;--tint:#e3eefb;--hero:#0d3b73;--met:#1b7f4c;--met-bg:#dff1e6;--met-bd:#9fd3b4;--min:#a45600;--min-bg:#fff0dc;--maj:#b3261e;--maj-bg:#fdeceb;--maj-bd:#ef9a94}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Lato,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:20px 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+.top h1{font-size:30px;line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
+.top p{margin:0;color:var(--muted);max-width:62ch}
+.switch{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px}
+.switch button{border:0;background:none;border-radius:7px;padding:8px 14px;font-weight:700;color:var(--muted)}
+.switch button[aria-pressed=true]{background:var(--acc);color:#fff}
+.verdict{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:10px 14px;margin-bottom:18px;font-size:14px;color:var(--body)}
+.page{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(13,59,115,.06)}
+.nav{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:16px;font-size:15px}
+.nav span{padding:6px 2px 10px;color:var(--body)}.nav .on{color:var(--acc);border-bottom:2px solid var(--acc)}
+.hero{background:var(--hero);color:#fff;border-radius:12px;padding:22px 24px 50px}
+.hero small{font-weight:700;letter-spacing:.06em;color:#b9d3f2;font-size:12px}
+.hero h2{font-size:clamp(26px,3.6vw,36px);margin:4px 0 6px;font-weight:700}
+.hero p{margin:0;color:#d6e4f5}
+.role{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px rgba(13,59,115,.08);margin:-40px 14px 0;padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;position:relative}
+.who{display:flex;align-items:center;gap:14px}
+.av{width:50px;height:50px;border-radius:50%;background:var(--tint);color:var(--acc);font-weight:900;display:grid;place-items:center;flex:none}
+.eb{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--acc)}
+.rn{font-size:19px;font-weight:700;margin:1px 0}
+.mut{color:var(--muted);font-size:13px}
+.sumrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pill{font-size:13px;border-radius:14px;padding:3px 10px;white-space:nowrap}
+.pill b{font-weight:900}
+.p-met{background:var(--met-bg);color:var(--met)}.p-min{background:var(--min-bg);color:var(--min)}.p-maj{background:var(--maj-bg);color:var(--maj)}.p-ess{background:var(--tint);color:var(--acc)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-top:22px;align-items:start}
+.h3{font-size:20px;font-weight:700;margin:2px 0 4px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.filters button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-weight:700;color:var(--body)}
+.filters button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.filters i{font-style:normal;font-weight:400;opacity:.8}
+/* Option A rows */
+.rows{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.row{border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.rb{width:100%;background:#fff;border:0;text-align:left;display:grid;grid-template-columns:26px minmax(0,1fr) auto auto 18px;align-items:center;gap:12px;padding:12px 14px;color:var(--ink)}
+.rb:hover{background:var(--soft)}
+.st{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900}
+.s-met{background:var(--met-bg);color:var(--met)}.s-minor{background:var(--min-bg);color:var(--min)}.s-major{background:var(--maj-bg);color:var(--maj)}
+.nm{display:flex;flex-direction:column}.nm b{font-size:15px}
+.tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+.t-ess{background:var(--acc);color:#fff}.t-comp{background:var(--tint);color:var(--acc)}
+.bar{display:flex;gap:3px;align-items:center}
+.bar i{width:16px;height:8px;border-radius:2px;background:var(--line)}
+.bar i.h{background:var(--met)}.bar i.g{background:var(--maj-bd)}
+.lv{font-size:13px;white-space:nowrap;color:var(--body);display:flex;gap:8px;align-items:center}
+.lv b{font-weight:900}
+.chev{color:var(--muted);transition:transform .15s}.rb[aria-expanded=true] .chev{transform:rotate(90deg)}
+.more{padding:0 14px 14px 52px;font-size:14px;color:var(--body)}
+.more p{margin:0 0 6px;background:var(--soft);border-radius:8px;padding:10px 12px}
+/* Option B cards */
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:-4px 0 12px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;border:1.5px solid}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:3px;align-content:start}
+.ct{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:13px;font-weight:700}
+.strip{list-style:none;margin:8px 0 0;padding:0;display:flex;gap:5px}
+.strip li{flex:1;min-height:42px;border-radius:6px;border:1.5px dashed var(--line);background:var(--soft);color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;position:relative}
+.strip .h{background:var(--met-bg);border:1.5px solid var(--met-bd);color:var(--met)}
+.strip .g{background:var(--maj-bg);border-color:var(--maj-bd);color:var(--maj)}
+.strip .you{border:2.5px solid var(--met)}
+.strip .t::after{content:"◎";position:absolute;top:-9px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;line-height:18px;text-align:center}
+.strip small{font-size:10px}
+/* side panel */
+.side{border:1px solid var(--line);border-radius:12px;padding:16px}
+.side ul{list-style:none;margin:8px 0 10px;padding:0}
+.side li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #f0f2f5}
+.chip{font-size:12px;font-weight:900;background:var(--tint);color:var(--acc);border-radius:4px;padding:2px 7px;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:18px}
+.why div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.why b{display:block;margin-bottom:2px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.page{padding:12px}.role{margin:-40px 0 0}.rb{grid-template-columns:26px minmax(0,1fr) auto 14px}.rb .bar{display:none}.more{padding-left:14px}.nav{gap:14px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
+</style>
+
+<div class="wrap">
+  <div class="top">
+    <div>
+      <h1>CMS home: two ways to remove the repetition</h1>
+      <p>Same demo data as the PDI. Each Element in the role appears once, with required level, current level and gap together. The side panel holds only competencies outside the role.</p>
+    </div>
+    <div class="switch" role="group" aria-label="Choose option">
+      <button type="button" id="optA" aria-pressed="true">A · Readiness list</button>
+      <button type="button" id="optB" aria-pressed="false">B · Lighter cards</button>
+    </div>
+  </div>
+  <div class="verdict" id="verdict"></div>
+
+  <div class="page">
+    <div class="nav" aria-hidden="true"><span class="on">Home</span><span>Role Profiles</span><span>Competency Library</span></div>
+    <div class="hero"><small>MY COMPETENCY PROFILE</small><h2>Good afternoon, Alex.</h2><p>See where you stand, close your gaps, and keep growing.</p></div>
+    <div class="role">
+      <div class="who"><span class="av" aria-hidden="true">AT</span>
+        <div><div class="eb">CURRENT ROLE</div><div class="rn"><a href="#">Engineer – Application Development</a></div><div class="mut">xDigital · Software Engineering</div></div></div>
+      <div>
+        <div class="mut" style="margin-bottom:6px"><b style="color:var(--ink)">Role readiness</b> · 9 Elements</div>
+        <div class="sumrow" id="summary"></div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section aria-labelledby="needs">
+        <div class="eb">ROLE READINESS</div>
+        <div class="h3" id="needs">What to work on</div>
+        <div class="mut">Required level, your level and the gap for every Element in your Role Profile.</div>
+        <div class="filters" role="group" aria-label="Show" id="filters"></div>
+        <div id="legend"></div>
+        <div id="list"></div>
+      </section>
+      <aside class="side" aria-labelledby="beyond">
+        <div class="h3" id="beyond" style="font-size:18px">Beyond your role <span class="chip" style="vertical-align:3px">4</span></div>
+        <div class="mut">Levels you hold in Elements that are not in your Role Profile.</div>
+        <ul id="others"></ul>
+        <a href="#">Explore the Competency Library</a>
+      </aside>
+    </div>
+  </div>
+
+  <div class="why">
+    <div><b>Removed</b>The duplicate "In your Role Profile" list, the per-card legend, and the 13 / 9 / 4 / 5 counts that did not agree.</div>
+    <div><b>Added</b>One readiness line (met, gap of 1, gap of 2+), gaps sorted first, and a "To develop" view as the default.</div>
+    <div><b>Kept</b>Essential / Complementary as a tag on each Element, the PL codes only, and the Library one click away.</div>
+  </div>
+  <p class="note">Descriptor text in Option A is sample wording; the real page shows the Library descriptor for the next level.</p>
+</div>
+
+<script>
+{
+const D=[
+ {n:'Application Development',d:'Software and AI Engineering',t:'ess',r:3,c:3,L:5},
+ {n:'Software Design',d:'Software and AI Engineering',t:'ess',r:3,c:2,L:5},
+ {n:'Testing and Quality',d:'Software and AI Engineering',t:'ess',r:2,c:3,L:4},
+ {n:'Systems Integration',d:'Enterprise Architecture',t:'ess',r:2,c:1,L:4},
+ {n:'Solution Architecture',d:'Enterprise Architecture',t:'comp',r:2,c:2,L:5},
+ {n:'Technical Assurance Management',d:'Project Management',t:'comp',r:2,c:1,L:5},
+ {n:'Technical Problem Solving',d:'System Management',t:'comp',r:3,c:1,L:5},
+ {n:'Cybersecurity Fundamentals',d:'Cybersecurity',t:'comp',r:2,c:2,L:3},
+ {n:'Integrated Programme Implementation & Delivery',d:'Project Management',t:'comp',r:1,c:1,L:5}];
+const O=[['Data Analytics','Data Science and Engineering',2],['Programme Planning & Strategy','Project Management',2],['Programme Stakeholders & Partnership Management','Project Management',3],['Systems Engineering Lifecycle','Systems Engineering',1]];
+D.forEach(x=>{x.g=Math.max(0,x.r-x.c);x.s=x.g===0?'met':x.g===1?'minor':'major'});
+// gaps first: biggest gap, Essential before Complementary
+const sorted=D.slice().sort((a,b)=>b.g-a.g||(a.t===b.t?0:a.t==='ess'?-1:1));
+const cnt={met:D.filter(x=>x.s==='met').length,minor:D.filter(x=>x.s==='minor').length,major:D.filter(x=>x.s==='major').length};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let opt='A',filter='dev';
+document.getElementById('summary').innerHTML=`<span class="pill p-met"><b>${cnt.met}</b> met</span><span class="pill p-min"><b>${cnt.minor}</b> gap of 1</span><span class="pill p-maj"><b>${cnt.major}</b> gap of 2+</span><span class="pill p-ess">Essential <b>2/4</b> met</span>`;
+document.getElementById('others').innerHTML=O.map(o=>`<li><span><span class="mut">${esc(o[1])}</span><br><a href="#">${esc(o[0])}</a></span><span class="chip">PL${o[2]}</span></li>`).join('');
+const tag=x=>x.t==='ess'?'<span class="tag t-ess">Essential</span>':'<span class="tag t-comp">Complementary</span>';
+const sym=x=>x.s==='met'?'✓':'▲';
+function rowsA(list){
+  return `<ul class="rows">${list.map((x,i)=>`<li class="row"><button type="button" class="rb" aria-expanded="false" aria-controls="m${i}">
+   <span class="st s-${x.s}" aria-hidden="true">${sym(x)}</span>
+   <span class="nm"><span class="mut">${esc(x.d)}</span><span><b>${esc(x.n)}</b>${tag(x)}</span></span>
+   <span class="bar" aria-hidden="true">${Array.from({length:x.L},(_,k)=>`<i class="${k<x.c?'h':k<x.r?'g':''}"></i>`).join('')}</span>
+   <span class="lv">PL${x.c} → <b>PL${x.r}</b> <span class="pill p-${x.s==='met'?'met':x.s==='minor'?'min':'maj'}">${x.s==='met'?'Met':'Gap '+x.g}</span></span>
+   <span class="chev" aria-hidden="true">›</span></button>
+   <div class="more" id="m${i}" hidden>${x.s==='met'
+     ?`<p>You meet the required PL${x.r}. ${x.c<x.L?`Next level for growth: PL${x.c+1}.`:''}</p><a href="#">Open Element</a>`
+     :`<p><b>What PL${x.c+1} looks like:</b> applies ${esc(x.n.toLowerCase())} practices independently on typical work and guides others on routine tasks.</p><a href="#">Explore development for ${esc(x.n)} →</a>`}</div></li>`).join('')}</ul>`;
+}
+function cardsB(list){
+  return `<ul class="cards">${list.map(x=>`<li class="card">
+   <div class="ct">${tag(x).replace('tag ','tag ').replace('margin-left:6px','')}${x.s==='met'?'<span style="color:var(--met)">✓ Met</span>':`<a href="#">Explore development →</a>`}</div>
+   <span class="mut">${esc(x.d)}</span><b style="font-size:15px">${esc(x.n)}</b>
+   <ol class="strip" aria-label="Levels for ${esc(x.n)}: current PL${x.c}, required PL${x.r}">${Array.from({length:x.L},(_,k)=>{const l=k+1;return `<li class="${l<=x.c?'h':l<=x.r?'g':''}${l===x.c?' you':''}${l===x.r?' t':''}" aria-hidden="true">PL${l}${l===x.c?'<small>You</small>':''}</li>`}).join('')}</ol></li>`).join('')}</ul>`;
+}
+function render(){
+  const list=sorted.filter(x=>filter==='all'||(filter==='dev'?x.g>0:x.g===0));
+  const F=[['dev','To develop',D.length-cnt.met],['met','Met',cnt.met],['all','All',D.length]];
+  document.getElementById('filters').innerHTML=F.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${filter===f[0]}">${f[1]} <i>${f[2]}</i></button>`).join('');
+  document.getElementById('legend').innerHTML=opt==='B'?`<div class="legend"><span><i style="background:var(--met-bg);border-color:var(--met)"></i>Your level</span><span><i style="background:var(--maj-bg);border-color:var(--maj-bd);border-style:dashed"></i>Gap to close</span><span>◎ Required level</span></div>`:'';
+  document.getElementById('list').innerHTML=opt==='A'?rowsA(list):cardsB(list);
+  document.getElementById('verdict').innerHTML=opt==='A'
+   ?'<b>Option A (recommended):</b> one compact row per Element, gaps first. Expand a row to see what the next level looks like and how to develop it. Fits the whole role on one screen.'
+   :'<b>Option B:</b> keeps the visual level strip from the mock-up, but without the duplicate list, with one legend for all cards and gaps first. Bigger, more visual, more scrolling.';
+}
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filter=b.dataset.f;render()}});
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.rb');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);document.getElementById(b.getAttribute('aria-controls')).hidden=!open});
+['A','B'].forEach(k=>document.getElementById('opt'+k).addEventListener('click',()=>{opt=k;document.getElementById('optA').setAttribute('aria-pressed',k==='A');document.getElementById('optB').setAttribute('aria-pressed',k==='B');render()}));
+render();
+}
+</script>

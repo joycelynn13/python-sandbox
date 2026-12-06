@@ -16,6 +16,5 @@ CmsCatalogApi.prototype = {
     getElement: function (id) { return this._m.getElement(id); },
     getDomain: function (id) { return this._m.getDomain(id); },
     getMyOtherCompetencies: function () { return this._m.getMyOtherCompetencies(); },
-    getMyProfile: function () { return this._m.getMyProfile(); },
     type: 'CmsCatalogApi'
 };

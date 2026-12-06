@@ -1643,10 +1643,6 @@ declare global {
                         id: '71eb525a009a44c18b4c99211b951581'
                         deleted: true
                     }
-                    prop_apply_url: {
-                        table: 'sys_properties'
-                        id: '54128d33b4f34d23a7ca185147722246'
-                    }
                     prop_enforce_limits: {
                         table: 'sys_properties'
                         id: 'c5fc3134d13f4586b0f1071cae77989a'
@@ -1730,7 +1726,6 @@ declare global {
                     spp_home_library: {
                         table: 'sp_instance'
                         id: '41378f75bb0446659cbc9ad8c682c0d5'
-                        deleted: true
                     }
                     spp_home_main: {
                         table: 'sp_instance'
@@ -1811,15 +1806,10 @@ declare global {
                     spw_landing: {
                         table: 'sp_widget'
                         id: '4cec66582bd34bba8b3c32f5f7c44e38'
-                        deleted: true
                     }
                     spw_library: {
                         table: 'sp_widget'
                         id: '3a4c7238aec44f70ace5a0f38f353c43'
-                    }
-                    spw_my_profile: {
-                        table: 'sp_widget'
-                        id: '048ff022c5c94d14837cfde84767d59e'
                     }
                     spw_my_rp_card: {
                         table: 'sp_widget'

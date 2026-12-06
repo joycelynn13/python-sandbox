@@ -35,7 +35,6 @@ export const PROPS = {
     totalMax: `${SCOPE}.requirements.total.max_recommended`,
     enforceLimits: `${SCOPE}.requirements.enforce_limits_on_publish`,
     portalSuffix: `${SCOPE}.portal.url_suffix`,
-    applyUrl: `${SCOPE}.profile.apply_url`,
 } as const
 
 /**

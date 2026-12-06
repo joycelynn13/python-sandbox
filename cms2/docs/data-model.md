@@ -109,7 +109,7 @@ Element version. Rules (`src/server/cms-gap.ts`, the only place they live):
 | ≥ 2 | major | red "▲ Gap 2", "▲ Gap 3", … |
 | no current level | unknown | grey "Not assessed" |
 
-Gap analysis appears only on the viewer's **own** Role Profile: the CMS home page (My Competency Profile), the My Competencies card, the Role Profile detail page, and the "Your target" banner on Domain and Element pages, where the
+Gap analysis appears only on the viewer's **own** Role Profile: the My Competencies card, the Role Profile detail page, and the "Your target" banner on Domain and Element pages, where the
 ladder also marks the current level "You are here". Demo data gives `admin` 5 met, 3 gap of 1 and 1 gap of 2+.
 
 ## My Competencies card (landing page and Xponent Hub)
@@ -121,18 +121,3 @@ ladder also marks the current level "You are here". Demo data gives `admin` 5 me
 | My Other Competencies | Elements the employee has a current PL for that are **not** in their Role Profile, with their Domain and level. No target, so no gap | `getMyOtherCompetencies()` in `cms-catalog.ts` |
 
 Demo data gives `admin` 4 other competencies.
-
-## CMS home page: My Competency Profile (`cms2_home`)
-
-Widget `x_2317791_cms2_my_profile`; all data comes from one call, `getMyProfile()` in `cms-catalog.ts`.
-
-| Section | Shows |
-|---|---|
-| Banner | Greeting with the viewer's first name. **Apply for a competency** appears only when the property `x_2317791_cms2.profile.apply_url` is set (empty until the assessment process exists) |
-| Current role | Role Profile, function, job family, the user's location, and a ring of Essential Elements met |
-| What your role needs | One card per requirement, filter All / Essential / Complementary. The level strip shows only the levels the Element defines: green up to the current level ("You"), dashed red for the gap, ◎ on the required level. "Explore development" opens the Element page when there is a gap |
-| My Competencies | Every level the employee holds: "In your Role Profile" (with met / gap status) and "Beyond your role" |
-
-Users without a Role Profile see an empty state with links to Browse Role Profiles and the Competency Library.
-The Competency Library has its own tab and is no longer embedded on the home page.
-The My Competencies card (`x_2317791_cms2_my_rp_card`) stays as the reusable card for other portals such as Xponent Hub.

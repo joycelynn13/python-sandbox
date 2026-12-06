@@ -1,7 +1,7 @@
 import '@servicenow/sdk/global'
 import { SPPage } from '@servicenow/sdk/core'
 import { cmsUser, cmsContentAdmin, cmsRoleProfileAdmin, cmsAdmin } from '../../security/roles.now'
-import { navWidget, myRoleProfileCardWidget, myProfileWidget, rpBrowseWidget, rpDetailWidget, libraryWidget, elementDetailWidget } from './widgets.now'
+import { navWidget, myRoleProfileCardWidget, landingWidget, rpBrowseWidget, rpDetailWidget, libraryWidget, elementDetailWidget } from './widgets.now'
 
 // Pages are portal-independent; they are opened inside Employee Center (/esc?id=<pageId>)
 // so employees get the standard EC header, theme and navigation.
@@ -9,7 +9,7 @@ import { navWidget, myRoleProfileCardWidget, myProfileWidget, rpBrowseWidget, rp
 export const page_home = SPPage({
     pageId: 'cms2_home',
     title: 'CMS 2.0 – Competency Management',
-    shortDescription: 'CMS home: My Competency Profile',
+    shortDescription: 'CMS landing page',
     category: 'custom',
     roles: [cmsUser],
     containers: [
@@ -30,7 +30,13 @@ export const page_home = SPPage({
                             order: 1,
                             instances: [
                                 { $id: Now.ID['spp_home_nav'], widget: navWidget, order: 1 },
-                                { $id: Now.ID['spp_home_main'], widget: myProfileWidget, order: 2 },
+                                { $id: Now.ID['spp_home_main'], widget: landingWidget, order: 2 },
+                                {
+                                    $id: Now.ID['spp_home_library'],
+                                    widget: libraryWidget,
+                                    widgetParameters: '{"embedded":"true"}',
+                                    order: 3,
+                                },
                             ],
                         },
                     ],

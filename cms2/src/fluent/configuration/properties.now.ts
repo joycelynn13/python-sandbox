@@ -1,6 +1,6 @@
 import '@servicenow/sdk/global'
 import { Property } from '@servicenow/sdk/core'
-import { cmsAdmin, cmsRoleProfileAdmin, cmsUser } from '../security/roles.now'
+import { cmsAdmin, cmsRoleProfileAdmin } from '../security/roles.now'
 
 /*
  * CMS Settings. The requirement counts are current business assumptions
@@ -52,14 +52,4 @@ Property({
     value: 'esc',
     description: 'URL suffix of the Employee Center portal that hosts the CMS 2.0 employee pages.',
     roles: { read: [cmsRoleProfileAdmin], write: [cmsAdmin] },
-})
-
-Property({
-    $id: Now.ID['prop_apply_url'],
-    name: 'x_2317791_cms2.profile.apply_url',
-    type: 'string',
-    value: '',
-    description:
-        'Link for the "Apply for a competency" button on My Competency Profile (e.g. a catalog item). Leave empty to hide the button until the assessment process exists.',
-    roles: { read: [cmsUser], write: [cmsAdmin] },
 })

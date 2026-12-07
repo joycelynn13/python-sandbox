@@ -1,0 +1,222 @@
+<title>CMS Landing Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+/* VOICE work: an officer's personal competency page inside Employee Center
+   IDEA a to-do sheet for one's own role: basis first, then readiness, then what to act on
+   PICTURE the "What needs your attention" table beside the readiness figures
+   COLOUR fixed portal palette: white, ink #1d2b3a, CMS blue #0b5cad, green / orange / red status with text
+   TYPE Lato (the Employee Center face)
+   LAYOUT role summary, four KPI cards, attention + quick actions, requirement cards, portfolio + roles; phone stacks in that order */
+:root{color-scheme:light;--bg:#f4f6f9;--ink:#1d2b3a;--body:#33414f;--muted:#5f6f81;--line:#e3e6eb;--soft:#f5f7fa;--acc:#0b5cad;--acc-dk:#0b4a8b;--tint:#e3eefb;--met:#1b7f4c;--met-bg:#dff1e6;--met-bd:#9fd3b4;--min:#a45600;--min-bg:#fff0dc;--maj:#b3261e;--maj-bg:#fdeceb;--maj-bd:#ef9a94;--pen:#5b4bb5;--pen-bg:#eeebfb}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Lato,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:16px 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+.proto{background:#fff8e1;border:1px solid #f0d78a;border-radius:6px;padding:8px 12px;font-size:13px;color:#5c4400}
+.proto b{background:#5c4400;color:#fff;border-radius:3px;padding:1px 6px;margin-right:8px;font-size:11px}
+.nav{display:flex;gap:24px;border-bottom:1px solid var(--line)}
+.nav span{padding:6px 2px 10px;color:var(--body)}.nav .on{color:var(--acc);border-bottom:2px solid var(--acc)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+h1{font-size:clamp(26px,3vw,32px);line-height:1.15;margin:0;letter-spacing:-.01em}
+h2{font-size:19px;margin:0 0 2px}
+.mut{color:var(--muted);font-size:14px}
+.small{font-size:13px;color:var(--muted)}
+.sample{font-size:11px;font-weight:700;background:#fff4d6;color:#6b4b00;border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
+/* 1 role summary */
+.role{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 28px;align-items:flex-start}
+.role .lab{font-size:13px;font-weight:700;color:var(--acc)}
+.rname{font-size:22px;font-weight:900;margin:2px 0 4px}
+.facts{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--body)}
+.facts b{font-weight:700}
+.appt{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.appt select{border:1px solid #c9ced6;border-radius:6px;padding:8px 10px;font-size:16px;background:#fff;color:var(--ink)}
+/* 2 KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:2px;align-content:start}
+.kpi .k{font-size:13px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:30px;font-weight:900;line-height:1.1}
+.kpi .v small{font-size:16px;font-weight:700;color:var(--muted)}
+.track{height:6px;background:#dde3ea;border-radius:3px;overflow:hidden;margin:6px 0 2px}.track i{display:block;height:100%;background:var(--acc)}
+/* 3 attention + actions */
+.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--muted);font-weight:700;background:var(--soft)}
+td.pl{font-weight:900;white-space:nowrap}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:12px;padding:2px 9px;white-space:nowrap}
+.c-met{background:var(--met-bg);color:var(--met)}.c-minor{background:var(--min-bg);color:var(--min)}.c-major{background:var(--maj-bg);color:var(--maj)}.c-pending{background:var(--pen-bg);color:var(--pen)}.c-returned{background:var(--maj-bg);color:var(--maj)}.c-none{background:#eef1f4;color:var(--muted)}
+.te{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.te-E{background:var(--acc);color:#fff}.te-C{background:var(--tint);color:var(--acc)}
+.actions{display:grid;gap:10px}
+.act{border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:2px}
+.act b{font-size:15px}
+.act a{font-weight:700;font-size:14px}
+.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:8px 14px;font-weight:700;font-size:14px;border:0}
+.btn:hover{background:var(--acc-dk);color:#fff;text-decoration:none}
+/* 4 requirements */
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filters button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-weight:700;color:var(--body)}
+.filters button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.group{margin-top:16px}
+.group h3{font-size:15px;margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;display:grid;gap:4px;align-content:start}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card .nm{font-size:15px;font-weight:700}
+.strip{list-style:none;margin:6px 0 2px;padding:0;display:flex;gap:4px}
+.strip li{flex:1;height:30px;border-radius:5px;border:1.5px dashed var(--line);background:var(--soft);color:var(--muted);font-size:11px;font-weight:700;display:grid;place-items:center;position:relative}
+.strip .h{background:var(--met-bg);border:1.5px solid var(--met-bd);color:var(--met)}
+.strip .g{background:var(--maj-bg);border-color:var(--maj-bd);color:var(--maj)}
+.strip .t{box-shadow:inset 0 0 0 2px var(--ink)}
+.line{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;font-size:13px}
+/* 5 + 7 */
+.list{list-style:none;margin:8px 0;padding:0}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f0f2f5}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.stats div{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--muted)}
+.stats b{display:block;font-size:20px;color:var(--ink)}
+.two.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f0f2f5}
+.rrow b{font-size:15px}
+@media(max-width:900px){.two,.two.eq{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.att thead{display:none}.att tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:12px 0;border-bottom:1px solid var(--line)}.att td{border:0;padding:0}.att td:first-child,.att td:last-child{flex-basis:100%}.att td.pl{font-weight:400}.att td.pl::before{content:attr(data-l) " "}.nav{gap:14px}}
+</style>
+
+<div class="wrap">
+  <div class="proto"><b>PROTOTYPE</b>Mock-up with the PDI demo data. Items marked Sample (applications, dates, secondary appointment) show features CMS 2.0 does not have yet.</div>
+  <div class="nav" aria-hidden="true"><span class="on">Home</span><span>Role Profiles</span><span>Competency Library</span></div>
+
+  <!-- 1 Profile and role summary -->
+  <section class="panel role" aria-labelledby="rn">
+    <div>
+      <div class="lab">Your current Role Profile</div>
+      <h1 id="rn" class="rname"></h1>
+      <div class="facts" id="facts"></div>
+      <div style="margin-top:8px"><a href="#" id="viewreq">View full role requirements →</a></div>
+    </div>
+    <label class="appt" for="appt">Appointment
+      <select id="appt"><option value="p">Primary appointment</option><option value="s">Secondary appointment (sample)</option></select>
+    </label>
+  </section>
+
+  <!-- 2 Readiness summary -->
+  <section class="kpis" aria-label="Role readiness summary" id="kpis"></section>
+
+  <!-- 3 Attention + quick actions -->
+  <div class="two">
+    <section class="panel" aria-labelledby="att">
+      <h2 id="att">What needs your attention</h2>
+      <p class="mut" style="margin:0 0 8px">The most important items first: Essential gaps, then applications, then other gaps.</p>
+      <div class="scroll"><table class="att"><thead><tr><th scope="col">Competency</th><th scope="col">Current</th><th scope="col">Required</th><th scope="col">Status</th><th scope="col">Action</th></tr></thead><tbody id="attbody"></tbody></table></div>
+    </section>
+    <aside class="panel" aria-labelledby="qa">
+      <h2 id="qa">Next steps</h2>
+      <div class="actions" id="actions"></div>
+    </aside>
+  </div>
+
+  <!-- 4 Requirements grouped by status -->
+  <section class="panel" aria-labelledby="req">
+    <div class="rhead">
+      <div><h2 id="req">Role competency requirements</h2><div class="mut">Current and required level for every competency in your Role Profile.</div></div>
+      <div class="filters" role="group" aria-label="Show" id="filters"></div>
+    </div>
+    <div id="groups"></div>
+  </section>
+
+  <!-- 5 + 7 Portfolio and roles -->
+  <div class="two eq">
+    <section class="panel" aria-labelledby="pf">
+      <h2 id="pf">My competency portfolio</h2>
+      <div class="stats" id="stats"></div>
+      <div class="small">Latest records <span class="sample">Sample dates</span></div>
+      <ul class="list" id="recent"></ul>
+      <a href="#">View all competencies →</a>
+    </section>
+    <section class="panel" aria-labelledby="pr">
+      <h2 id="pr">Roles to explore</h2>
+      <div class="mut">Requirements you already meet in other Role Profiles.</div>
+      <div id="roles"></div>
+      <div style="margin-top:10px"><a href="#">Explore and compare all roles →</a></div>
+    </section>
+  </div>
+</div>
+
+<script>
+{
+// element: [name, domain, levels defined]
+const EL={'EL-APPDEV':['Application Development','Software and AI Engineering',5],'EL-SWDES':['Software Design','Software and AI Engineering',5],'EL-TESTQ':['Testing and Quality','Software and AI Engineering',4],'EL-SYSINT':['Systems Integration','Enterprise Architecture',4],'EL-SOLARC':['Solution Architecture','Enterprise Architecture',5],'PM-TAM':['Technical Assurance Management','Project Management',5],'EL-TPS':['Technical Problem Solving','System Management',5],'EL-CYBFUN':['Cybersecurity Fundamentals','Cybersecurity',3],'PM-IPID':['Integrated Programme Implementation & Delivery','Project Management',5],'EL-DATAAN':['Data Analytics','Data Science and Engineering',5],'EL-SELIFE':['Systems Engineering Lifecycle','Systems Engineering',4],'EL-EXPDES':['Experimental Design','Research & Technology Management',4],'PM-PPS':['Programme Planning & Strategy','Project Management',5],'PM-PSPM':['Programme Stakeholders & Partnership Management','Project Management',5]};
+const ROLES=[
+ {code:'APPDEV',name:'Engineer – Application Development',fn:'xDigital',fam:'Software Engineering',req:[['EL-APPDEV','E',3],['EL-SWDES','E',3],['EL-SYSINT','E',2],['EL-TESTQ','E',2],['EL-SOLARC','C',2],['PM-IPID','C',1],['PM-TAM','C',2],['EL-TPS','C',3],['EL-CYBFUN','C',2]]},
+ {code:'DATA',name:'Data Analyst',fn:'xDigital',fam:'Data and AI',req:[['EL-DATAAN','E',3],['EL-TPS','E',3],['PM-TAM','E',2],['EL-APPDEV','C',1],['EL-CYBFUN','C',1],['PM-IPID','C',2]]},
+ {code:'SYSENG',name:'Engineer – Systems Engineering',fn:'xEngineering',fam:'Systems Engineering',req:[['EL-SELIFE','E',3],['EL-TESTQ','E',3],['EL-SYSINT','E',3],['PM-IPID','C',2],['EL-TPS','C',3],['PM-TAM','C',2]]},
+ {code:'RES',name:'Scientist – Research',fn:'xSciences',fam:'Research',req:[['EL-DATAAN','E',3],['EL-TPS','E',3],['EL-EXPDES','E',3],['PM-TAM','C',3],['PM-IPID','C',2]]},
+ {code:'SOLARCH',name:'Senior Engineer – Solution Architecture',fn:'xDigital',fam:'Architecture',req:[['EL-SYSINT','E',4],['EL-CYBFUN','E',3],['EL-SOLARC','E',4],['EL-SWDES','E',4],['EL-TPS','C',4],['PM-TAM','C',3],['PM-IPID','C',3],['EL-APPDEV','C',3]]}];
+const MINE={'EL-APPDEV':3,'EL-SWDES':2,'EL-TESTQ':3,'EL-SYSINT':1,'EL-SOLARC':2,'PM-TAM':1,'EL-TPS':1,'EL-CYBFUN':2,'PM-IPID':1,'EL-DATAAN':2,'PM-PPS':2,'PM-PSPM':3,'EL-SELIFE':1};
+// sample: application workflow does not exist yet
+const APPS={'EL-SYSINT':{s:'pending',label:'Application submitted for PL2',act:'Track application'},'PM-TAM':{s:'returned',label:'Application returned for clarification',act:'Add evidence'}};
+const DATES={'EL-APPDEV':'12 Nov 2026','PM-PSPM':'28 Oct 2026','EL-TESTQ':'15 Sep 2026','EL-DATAAN':'2 Aug 2026','EL-CYBFUN':'20 Jun 2026','EL-SOLARC':'4 May 2026','PM-PPS':'18 Mar 2026'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let roleCode='APPDEV',filter='all';
+function rowsFor(role){return role.req.map(([c,t,r])=>{const cur=MINE[c]||0,app=APPS[c],g=r-cur;
+  const s=app?'pending':!cur?'none':g<=0?'met':'gap';
+  return {c,t,r,cur,g,app,s,name:EL[c][0],dom:EL[c][1],L:EL[c][2]}})}
+function readiness(role){const rows=rowsFor(role),met=rows.filter(x=>x.cur>=x.r).length;return {rows,met,pct:Math.round(100*met/rows.length)}}
+const gapChip=x=>x.g<=0?'<span class="chip c-met">✓ Met</span>':`<span class="chip c-${x.g===1?'minor':'major'}">Gap of ${x.g} PL</span>`;
+const tag=t=>`<span class="te te-${t}">${t==='E'?'Essential':'Complementary'}</span>`;
+function render(){
+  const role=ROLES.find(r=>r.code===roleCode),{rows,met,pct}=readiness(role);
+  const E=rows.filter(x=>x.t==='E'),C=rows.filter(x=>x.t==='C');
+  const eMet=E.filter(x=>x.cur>=x.r).length,cMet=C.filter(x=>x.cur>=x.r).length,gaps=rows.filter(x=>x.cur<x.r);
+  document.getElementById('rn').textContent=role.name;
+  document.getElementById('facts').innerHTML=`<span><b>${esc(role.fn)}</b> · ${esc(role.fam)}</span><span>${roleCode==='APPDEV'?'Primary appointment':'Secondary appointment <span class="sample">Sample</span>'}</span><span>${E.length} Essential · ${C.length} Complementary competencies</span><span>Effective from 1 Jan 2026</span>`;
+  document.getElementById('kpis').innerHTML=[
+    ['Overall role readiness',`${pct}%`,`${met} of ${rows.length} requirements at or above the required PL`,pct],
+    ['Essential competencies met',`${eMet} <small>of ${E.length}</small>`,'Essential requirements at the required PL',Math.round(100*eMet/E.length)],
+    ['Complementary competencies met',`${cMet} <small>of ${C.length}</small>`,'Complementary requirements at the required PL',Math.round(100*cMet/C.length)],
+    ['Competency gaps',`${gaps.length}`,`${gaps.length===1?'requires':'require'} development · ${gaps.filter(x=>x.t==='E').length} Essential`,null]
+  ].map(k=>`<div class="kpi"><span class="k">${k[0]}</span><span class="v">${k[1]}</span>${k[3]!==null?`<div class="track"><i style="width:${k[3]}%"></i></div>`:''}<span class="small">${k[2]}</span></div>`).join('');
+  // attention: Essential gaps, applications, other gaps; top 5
+  const att=[...gaps.filter(x=>x.t==='E'&&!x.app),...rows.filter(x=>x.app),...gaps.filter(x=>x.t==='C'&&!x.app).sort((a,b)=>b.g-a.g)].slice(0,5);
+  document.getElementById('attbody').innerHTML=att.map(x=>`<tr><td><b>${esc(x.name)}</b> ${tag(x.t)}</td><td class="pl" data-l="Current">${x.cur?'PL'+x.cur:'–'}</td><td class="pl" data-l="Required">PL${x.r}</td>
+    <td>${x.app?`<span class="chip c-${x.app.s}">${esc(x.app.label)}</span><span class="sample">Sample</span>`:gapChip(x)}</td>
+    <td><a href="#">${x.app?esc(x.app.act):x.g>1?'Explore development':'View requirements'}</a></td></tr>`).join('')||'<tr><td colspan="5">Nothing needs your attention. You meet every requirement.</td></tr>';
+  // next steps: rules-based
+  const big=gaps.slice().sort((a,b)=>b.g-a.g||(a.t==='E'?-1:1))[0];
+  const others=ROLES.filter(r=>r.code!==roleCode).map(r=>({r,...readiness(r)})).sort((a,b)=>b.pct-a.pct);
+  document.getElementById('actions').innerHTML=`
+    <div class="act"><b>Apply for competency assessment</b><span class="small">Ask for a level to be assessed with your evidence.</span><span><a class="btn" href="#">Apply</a> <span class="sample">Not live yet</span></span></div>
+    <div class="act"><b>Explore development</b><span class="small">${big?`Largest gap: ${esc(big.name)}, PL${big.cur||0} → PL${big.r}. See what each level looks like.`:'No gaps. Look at the next level of your strongest competencies.'}</span><a href="#">${big?'Open '+esc(big.name):'Open Competency Library'} →</a></div>
+    <div class="act"><b>Explore future roles</b><span class="small">Closest other role: ${esc(others[0].r.name)} (${others[0].pct}% of requirements met).</span><a href="#">Explore roles →</a></div>`;
+  renderGroups(rows);
+  // portfolio
+  const inRole=rows.filter(x=>x.cur).length,outside=Object.keys(MINE).filter(c=>!role.req.some(q=>q[0]===c)).length;
+  document.getElementById('stats').innerHTML=`<div><b>${inRole}</b>In current role profile</div><div><b>${outside}</b>Outside current role</div><div><b>3</b>Attained in last 3 months <span class="sample">Sample</span></div><div><b>${Object.keys(APPS).length}</b>Pending or returned <span class="sample">Sample</span></div>`;
+  document.getElementById('recent').innerHTML=Object.entries(DATES).slice(0,5).map(([c,d])=>`<li><span><span class="small">${esc(EL[c][1])}</span><br><a href="#">${esc(EL[c][0])}</a>${role.req.some(q=>q[0]===c)?'':' <span class="small">· outside role</span>'}</span><span style="text-align:right"><b>PL${MINE[c]}</b><br><span class="small">${d}</span></span></li>`).join('');
+  // roles to explore: top 3
+  document.getElementById('roles').innerHTML=others.slice(0,3).map(o=>{const uses=Object.keys(MINE).filter(c=>!role.req.some(q=>q[0]===c)&&o.r.req.some(q=>q[0]===c&&MINE[c]>=q[2]));
+    return `<div class="rrow"><span><a href="#"><b>${esc(o.r.name)}</b></a><br><span class="small">${o.met} of ${o.rows.length} requirements met${uses.length?' · uses your '+uses.map(c=>esc(EL[c][0])).join(', '):''}</span></span><span><span class="small"><b style="font-size:15px;color:var(--ink)">${o.pct}%</b> met</span><div class="track"><i style="width:${o.pct}%"></i></div></span></div>`}).join('');
+}
+function renderGroups(rows){
+  const F=[['all','All'],['E','Essential'],['C','Complementary'],['gaps','Gaps only']];
+  document.getElementById('filters').innerHTML=F.map(f=>`<button type="button" data-f="${f[0]}" aria-pressed="${filter===f[0]}">${f[1]}</button>`).join('');
+  const vis=rows.filter(x=>filter==='all'||(filter==='gaps'?x.cur<x.r:x.t===filter));
+  const G=[['gap','Development required','c-major'],['pending','Pending assessment','c-pending'],['none','Not assessed','c-none'],['met','Met','c-met']];
+  document.getElementById('groups').innerHTML=G.map(([k,lab,cls])=>{const list=vis.filter(x=>x.s===k).sort((a,b)=>b.g-a.g);if(!list.length)return '';
+    return `<div class="group"><h3><span class="chip ${cls}">${list.length}</span>${lab}</h3><ul class="cards">${list.map(x=>`<li class="card">
+      <div class="ctop">${tag(x.t)}<a class="small" href="#">Details →</a></div>
+      <span class="small">${esc(x.dom)}</span><span class="nm">${esc(x.name)}</span>
+      <ol class="strip" aria-label="Current PL${x.cur||0}, required PL${x.r}">${Array.from({length:x.L},(_,i)=>{const l=i+1;return `<li class="${l<=x.cur?'h':l<=x.r?'g':''}${l===x.r?' t':''}" aria-hidden="true">PL${l}</li>`}).join('')}</ol>
+      <div class="line"><span>Current <b>${x.cur?'PL'+x.cur:'–'}</b> · Required <b>PL${x.r}</b></span>${x.app?`<span class="chip c-${x.app.s}">${x.app.s==='pending'?'Pending':'Returned'}</span>`:gapChip(x)}</div>
+      <a class="small" href="#">${x.app?esc(x.app.act):x.cur>=x.r?'View next level':'Explore development'} →</a></li>`).join('')}</ul></div>`}).join('')||'<p class="mut">No competencies match this filter.</p>';
+}
+document.getElementById('appt').addEventListener('change',e=>{roleCode=e.target.value==='p'?'APPDEV':'DATA';render()});
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filter=b.dataset.f;render()}});
+render();
+}
+</script>

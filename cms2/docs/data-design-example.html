@@ -1,0 +1,142 @@
+<title>CMS Data Design Example</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+/* VOICE work: a worked example for a design workshop
+   IDEA follow one officer's records through every table, story by story
+   PICTURE the four layers of tables with sample rows; each story lights up the rows it touches
+   COLOUR white, ink #1d2b3a, CMS blue #0b5cad leads; one tint per layer; green / orange for created / ended rows
+   TYPE Lato
+   LAYOUT story tabs and the explanation on top, four layer bands of table cards below; phone stacks one card per row */
+:root{color-scheme:light;--bg:#f4f6f9;--ink:#1d2b3a;--body:#33414f;--muted:#5f6f81;--line:#dde2e8;--soft:#f5f7fa;--acc:#0b5cad;--tint:#e3eefb;--hl:#fff6cf;--hlb:#e8c548;--met:#1b7f4c;--met-bg:#dff1e6;--min:#a45600;--min-bg:#fff0dc;--L1:#0b5cad;--L2:#6a4fb3;--L3:#1b7f4c;--L4:#a45600}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Lato,system-ui,sans-serif;margin:0;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-block:16px 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.proto{background:#fff8e1;border:1px solid #f0d78a;border-radius:6px;padding:8px 12px;font-size:13px;color:#5c4400}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0;letter-spacing:-.01em}
+.lede{color:var(--body);margin:4px 0 0;max-width:78ch}
+.stories{display:flex;flex-wrap:wrap;gap:6px}
+.stories button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;font-weight:700;font-size:14px;color:var(--body);display:flex;gap:8px;align-items:center}
+.stories .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:12px;border:1px solid var(--line);flex:none}
+.stories button[aria-pressed=true]{border-color:var(--acc);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc)}
+.stories button[aria-pressed=true] .n{background:var(--acc);border-color:var(--acc);color:#fff}
+.explain{background:#fff;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;padding:14px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 28px}
+.explain h2{font-size:18px;margin:0;grid-column:1/-1}
+.explain p{margin:0;color:var(--body)}
+.explain ol{margin:0;padding-left:20px;color:var(--body);display:grid;gap:3px}
+.explain code,.k{font:600 12.5px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--tint);color:var(--acc);border-radius:4px;padding:0 5px;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.layer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start;padding-top:12px;border-top:1px solid var(--line)}
+.lname{font-weight:900;font-size:15px;display:grid;gap:2px}
+.lname span{font-weight:400;font-size:13px;color:var(--muted)}
+.lname b{display:block;width:28px;height:4px;border-radius:2px;margin-bottom:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:opacity .2s}
+.card.dim{opacity:.5}
+.card.wide{grid-column:1/-1}
+.chd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--soft)}
+.chd b{font-size:14px}
+.tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;white-space:nowrap}
+.t-new{background:var(--min-bg);color:var(--min)}.t-built{background:var(--met-bg);color:var(--met)}.t-std{background:#e8eef5;color:#33536f}.t-der{background:#eee;color:#555}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid #eef0f3;white-space:nowrap}
+th{font-size:11.5px;color:var(--muted);font-weight:700}
+td.w{white-space:normal;min-width:170px}
+th.pk{color:var(--ink)}
+tr.hl td{background:var(--hl)}
+tr.hl td:first-child{box-shadow:inset 3px 0 0 var(--hlb)}
+tr.dimr td{color:#a3adb8}
+.st-ok{color:var(--met);font-weight:700}.st-end{color:var(--min);font-weight:700}.st-pend{color:#6a4fb3;font-weight:700}
+.fk{color:var(--acc)}
+.note{font-size:12.5px;color:var(--muted);padding:6px 12px 9px}
+.flow{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.flow h2{font-size:17px;margin:0 0 8px}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 40px minmax(0,1.2fr);gap:10px;align-items:center}
+.route{border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13.5px;display:grid;gap:2px}
+.route b{font-size:14px}
+.arrow{font-size:26px;color:var(--muted);text-align:center}
+.uc{border:2px solid var(--L3);border-radius:8px;padding:10px 12px;font-size:13.5px}
+.uc b{font-size:15px;color:var(--L3)}
+@media(max-width:900px){.layer{grid-template-columns:minmax(0,1fr)}.routes{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg)}}
+@media(max-width:640px){.explain{grid-template-columns:minmax(0,1fr)}.stories button{padding:6px 9px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+
+<div class="wrap">
+  <div class="proto">Sample data for one officer, Tan Wei Ming. Codes and names are examples, not the real HTX framework.</div>
+  <div>
+    <h1>CMS 2.0 data design, worked through one officer</h1>
+    <p class="lede">Ten CMS tables and two standard ServiceNow tables, in four layers. Pick a story to see which rows it reads or writes. Keys like <span class="k">EL-APPDEV</span> are what join the tables.</p>
+  </div>
+  <div class="stories" id="stories" role="group" aria-label="Stories"></div>
+  <section class="explain" id="explain" aria-live="polite"></section>
+  <div class="legend"><span><i style="background:var(--hl);border:1px solid var(--hlb)"></i>Row used in this story</span><span><span class="tag t-built">Built</span> in the prototype today</span><span><span class="tag t-new">New</span> to build</span><span><span class="tag t-std">Standard</span> ServiceNow table</span><span><span class="tag t-der">Calculated</span> not stored</span></div>
+  <div id="layers" style="display:grid;gap:14px"></div>
+  <section class="flow" aria-labelledby="fh">
+    <h2 id="fh">Many ways to attain a PL, one place that records it</h2>
+    <div class="routes">
+      <div class="route"><b>PL Application</b><span>APP0001021 approved by RO, SME, DO</span></div>
+      <div class="route"><b>Course award</b><span>BPMC batch BAT0000012</span></div>
+      <div class="route"><b>Migration</b><span>CMS 1.0 records loaded once</span></div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="uc"><b>User Competency</b><br>One active row per officer per competency. Old rows are ended, never deleted.</div>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const L=[['L1','Competency Library','what exists'],['L2','Role Profiles','what a role needs'],['L3','Officer Competencies','what an officer has'],['L4','Assessment & Award','how they got it']];
+// table: id, layer, title, tag, cols, rows [key, cells...]
+const T=[
+ {id:'dom',l:'L1',t:'Competency Domain',tag:'built',c:['Domain code','Domain name','Owner','Status'],r:[['D-SAE','D-SAE','Software and AI Engineering','Lim J.','Published'],['D-PM','D-PM','Project Management','Goh S.','Published']]},
+ {id:'comp',l:'L1',t:'Competency (Element)',tag:'built',c:['Code','Name','Domain','Status'],r:[['EL-APPDEV','EL-APPDEV','Application Development','fk:D-SAE','Published'],['EL-SWDES','EL-SWDES','Software Design','fk:D-SAE','Published'],['PM-IPID','PM-IPID','Integrated Programme Implementation & Delivery','fk:D-PM','Published'],['PM-PPS','PM-PPS','Programme Planning & Strategy','fk:D-PM','Published']]},
+ {id:'pld',l:'L1',t:'PL Descriptor',tag:'built',c:['Competency','PL','Descriptor','Version'],r:[['d1','fk:EL-APPDEV','PL2','w:Builds features to an agreed design with guidance','1'],['d2','fk:EL-APPDEV','PL3','w:Builds and maintains applications independently; reviews others’ code','1'],['d3','fk:EL-SWDES','PL3','w:Designs components and interfaces for a product','1'],['d4','fk:PM-IPID','PL1','w:Understands the delivery lifecycle and supports a project team','1']],note:'One row per competency per PL, not five PL columns.'},
+ {id:'rp',l:'L2',t:'Role Profile',tag:'built',c:['Code','Role name','Function','Status'],r:[['RP-APPDEV','RP-APPDEV','Engineer – Application Development','xDigital','Published'],['RP-PM','RP-PM','Project Manager','xDigital','Published']]},
+ {id:'req',l:'L2',t:'Role Requirement',tag:'built',c:['Role Profile','Competency','Type','Target PL'],r:[['q1','fk:RP-APPDEV','fk:EL-APPDEV','Essential','PL3'],['q2','fk:RP-APPDEV','fk:EL-SWDES','Essential','PL3'],['q3','fk:RP-APPDEV','fk:PM-IPID','Complementary','PL1'],['q4','fk:RP-PM','fk:PM-IPID','Essential','PL3'],['q5','fk:RP-PM','fk:PM-PPS','Essential','PL2']]},
+ {id:'ra',l:'L2',t:'Role Assignment',tag:'built',c:['Officer','Role Profile','Appointment','From','To'],r:[['a1','Tan Wei Ming','fk:RP-APPDEV','Primary','2025-01-01','–'],['a2','Tan Wei Ming','fk:RP-PM','Secondary','2026-07-01','–']],note:'Fed from HR. The prototype stores a single role per officer today.'},
+ {id:'uc',l:'L3',t:'User Competency',tag:'built',wide:1,c:['Officer','Competency','Attained PL','Method','Source','From','To','Status'],r:[
+   ['u1','Tan Wei Ming','fk:EL-APPDEV','PL2','Migration','CMS 1.0','2025-03-01','2026-10-20','end:Superseded'],
+   ['u2','Tan Wei Ming','fk:EL-SWDES','PL2','Migration','CMS 1.0','2025-03-01','–','ok:Active'],
+   ['u3','Tan Wei Ming','fk:EL-APPDEV','PL3','PL Application','fk:APP0001021','2026-10-21','–','ok:Active'],
+   ['u4','Tan Wei Ming','fk:PM-IPID','PL1','Recognised Course','fk:BAT0000012','2026-11-14','–','ok:Active'],
+   ['u5','Tan Wei Ming','fk:PM-PPS','PL1','Recognised Course','fk:BAT0000012','2026-11-14','–','ok:Active']],note:'Built today as “Employee Proficiency” with fewer fields. Method, Source and To are the additions.'},
+ {id:'gap',l:'L3',t:'Gap for RP-APPDEV',tag:'der',c:['Competency','Target','Attained','Gap'],r:[['g1','fk:EL-APPDEV','PL3','PL3','ok:Met'],['g2','fk:EL-SWDES','PL3','PL2','end:1 PL'],['g3','fk:PM-IPID','PL1','PL1','ok:Met']],note:'Worked out on screen from Role Requirement and active User Competency rows. Readiness 2 of 3 = 67%.'},
+ {id:'app',l:'L4',t:'PL Application',tag:'new',wide:1,sub:'extends Task',c:['Number','Applicant','Competency','PL at submit','Target','Evidence','State'],r:[['APP0001021','APP0001021','Tan Wei Ming','fk:EL-APPDEV','PL2','PL3','2 attachments','ok:Approved'],['APP0001107','APP0001107','Tan Wei Ming','fk:EL-SWDES','PL2','PL3','1 attachment','pend:In review']]},
+ {id:'apr',l:'L4',t:'Approval',tag:'std',sub:'sysapproval_approver',c:['Application','Approver','Step','Decision','Date'],r:[['p1','fk:APP0001021','Lim J.','RO','ok:Approved','2026-09-10'],['p2','fk:APP0001021','Rajesh K.','SME','ok:Approved','2026-10-02'],['p3','fk:APP0001021','Goh S.','DO','ok:Approved','2026-10-21'],['p4','fk:APP0001107','Lim J.','RO','ok:Approved','2026-11-30'],['p5','fk:APP0001107','Rajesh K.','SME','pend:Requested','–']],note:'Standard approvals driven by a Flow. Changing the steps means editing the flow, not the tables.'},
+ {id:'rule',l:'L4',t:'PL Award Rule',tag:'new',c:['Course','Competency','Awards','From','Active'],r:[['r1','BPMC','fk:PM-IPID','PL1','2026-01-01','true'],['r2','BPMC','fk:PM-PPS','PL1','2026-01-01','true']]},
+ {id:'bat',l:'L4',t:'PL Award Batch',tag:'new',c:['Batch','Course','Course run','Import set','Uploaded by','Result'],r:[['BAT0000012','BAT0000012','BPMC','Nov 2026','ISET0010034','A. Admin','9 awarded · 1 skipped · 3 not imported']]},
+ {id:'isr',l:'L4',t:'Import Set Row',tag:'std',c:['Import set','Officer ID','State','Comment'],r:[['i1','fk:ISET0010034','S1023451','ok:Inserted','w:PL1 created for PM-IPID and PM-PPS'],['i2','fk:ISET0010034','S1077740','Skipped','w:Already PL1 or higher'],['i3','fk:ISET0010034','S9999999','end:Error','w:Officer ID not found']],note:'The batch’s row-by-row results, kept by the standard import.'}];
+const S=[
+ {t:'Overview',h:'The whole picture',p:'Library and Role Profiles describe the organisation. User Competency is the officer’s record. The Assessment & Award layer explains how each record got there. The gap is never stored.',o:['Library: what competencies exist and what each PL means.','Role Profiles: what each role needs, and who holds which role.','User Competency: the one authoritative record of attained PLs.','Assessment & Award: applications, approvals and course awards that create those records.'],hl:null},
+ {t:'Set up the library',h:'1. Content admin publishes the library',p:'Domains group competencies. Each competency has one PL Descriptor row per level, so PL3 text can change without touching PL2.',o:['Create Domain D-SAE.','Create Competency EL-APPDEV in D-SAE.','Add a PL2 and a PL3 descriptor row for EL-APPDEV.'],hl:{dom:['D-SAE'],comp:['EL-APPDEV','EL-SWDES'],pld:['d1','d2','d3']}},
+ {t:'Define a role',h:'2. Function lead defines Engineer – Application Development',p:'The role lists competencies as rows in Role Requirement, each with a type and target PL. No competency columns on the Role Profile.',o:['Create Role Profile RP-APPDEV.','Add 3 Role Requirement rows: EL-APPDEV PL3, EL-SWDES PL3 (Essential), PM-IPID PL1 (Complementary).'],hl:{rp:['RP-APPDEV'],req:['q1','q2','q3'],comp:['EL-APPDEV','EL-SWDES','PM-IPID']}},
+ {t:'Assign the officer',h:'3. HR feed assigns Tan Wei Ming to roles',p:'Assignment is its own table with dates, so history is kept when someone changes role. A secondary appointment is just another row.',o:['Primary: RP-APPDEV from 1 Jan 2025.','Secondary: RP-PM from 1 Jul 2026.','Nothing is written on the officer’s sys_user record.'],hl:{ra:['a1','a2'],rp:['RP-APPDEV','RP-PM']}},
+ {t:'Migrate CMS 1.0',h:'4. One-time migration from CMS 1.0',p:'Existing levels are loaded once as User Competency rows with Method = Migration, so every record has a known origin.',o:['EL-APPDEV PL2 (later superseded).','EL-SWDES PL2, still active.'],hl:{uc:['u1','u2']}},
+ {t:'Apply for PL3',h:'5. Tan Wei Ming applies for PL3 and is approved',p:'The application is the transaction; User Competency is the outcome. The PL at submission is saved on the application, so it stays true after approval.',o:['Submit APP0001021: EL-APPDEV, PL2 → PL3, with evidence attached.','RO, SME and DO approve in turn (standard approvals).','On final approval: end the PL2 row (To 20 Oct 2026, Superseded) and create a PL3 row with Source = APP0001021.','If rejected, User Competency is not touched.'],hl:{app:['APP0001021'],apr:['p1','p2','p3'],uc:['u1','u3']}},
+ {t:'BPMC award',h:'6. Admin awards PL1 to the BPMC cohort',p:'The award rule says what BPMC gives. The batch records who uploaded what; import set rows hold each officer’s result.',o:['PL Award Rule: BPMC → PM-IPID PL1 and PM-PPS PL1.','Upload the completion list as batch BAT0000012 (import set ISET0010034).','Tan Wei Ming’s row is Inserted: two new PL1 rows, Source = BAT0000012.','Officers already at PL1 or higher are skipped; nothing is lowered.'],hl:{rule:['r1','r2'],bat:['BAT0000012'],isr:['i1','i2','i3'],uc:['u4','u5']}},
+ {t:'Gap and readiness',h:'7. The home page works out the gap',p:'For the officer’s primary role, each Role Requirement is matched with the active User Competency for the same competency. Nothing new is stored.',o:['EL-APPDEV: target PL3, attained PL3 → Met.','EL-SWDES: target PL3, attained PL2 → gap of 1. Application APP0001107 is in review.','PM-IPID: target PL1, attained PL1 (from BPMC) → Met.','Readiness: 2 of 3 requirements met = 67%.'],hl:{req:['q1','q2','q3'],uc:['u2','u3','u4'],gap:['g1','g2','g3'],app:['APP0001107']}}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cell=v=>{const [p,...r]=String(v).split(':'),x=r.join(':');
+  if(p==='fk')return `<td><span class="fk">${esc(x)}</span></td>`;if(p==='w')return `<td class="w">${esc(x)}</td>`;
+  if(p==='ok')return `<td class="st-ok">${esc(x)}</td>`;if(p==='end')return `<td class="st-end">${esc(x)}</td>`;if(p==='pend')return `<td class="st-pend">${esc(x)}</td>`;return `<td>${esc(v)}</td>`};
+const TAG={built:'<span class="tag t-built">Built</span>',new:'<span class="tag t-new">New</span>',std:'<span class="tag t-std">Standard</span>',der:'<span class="tag t-der">Calculated</span>'};
+let cur=0;
+function render(){
+  const s=S[cur];
+  document.getElementById('stories').innerHTML=S.map((x,i)=>`<button type="button" aria-pressed="${i===cur}" data-i="${i}"><span class="n">${i}</span><span class="t">${x.t}</span></button>`).join('');
+  document.getElementById('explain').innerHTML=`<h2>${esc(s.h)}</h2><p>${esc(s.p)}</p><ol>${s.o.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+  document.getElementById('layers').innerHTML=L.map(([id,name,sub])=>`<section class="layer" aria-label="${name}"><div class="lname"><b style="background:var(--${id})"></b>${name}<span>${sub}</span></div><div class="cards">${T.filter(t=>t.l===id).map(t=>{
+    const on=!s.hl||s.hl[t.id];
+    return `<article class="card${on?'':' dim'}${t.wide?' wide':''}"><div class="chd"><b>${esc(t.t)}${t.sub?` <span style="font-weight:400;color:var(--muted);font-size:12px">${esc(t.sub)}</span>`:''}</b>${TAG[t.tag]}</div>
+    <div class="scroll"><table><thead><tr>${t.c.map((c,i)=>`<th${i===0?' class="pk"':''}>${esc(c)}</th>`).join('')}</tr></thead><tbody>${t.r.map(([k,...cs])=>{const h=s.hl&&s.hl[t.id];const cls=h?(h.includes(k)?'hl':'dimr'):'';return `<tr class="${cls}">${cs.map(cell).join('')}</tr>`}).join('')}</tbody></table></div>${t.note?`<div class="note">${esc(t.note)}</div>`:''}</article>`}).join('')}</div></section>`).join('');
+}
+document.getElementById('stories').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.i;render()}});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight'&&cur<S.length-1){cur++;render()}if(e.key==='ArrowLeft'&&cur>0){cur--;render()}});
+render();
+}
+</script>

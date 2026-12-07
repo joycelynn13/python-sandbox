@@ -1,0 +1,202 @@
+<title>Role Comparison Mock-up</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+/* VOICE work: a product mock-up for colleagues to judge as employees would use it
+   IDEA the real Employee Center page (Role Profiles tab) with live selection and comparison
+   PICTURE the role grid with readiness bars, and the comparison table it opens
+   COLOUR fixed portal palette: white, ink #1d2b3a, CMS blue #0b5cad, green / orange / red status
+   TYPE Lato (the Employee Center face)
+   LAYOUT title and filters on top, card grid, sticky compare tray at the bottom; phone: one column, table scrolls with the competency column fixed */
+:root{color-scheme:light;--bg:#f4f6f9;--ink:#1d2b3a;--body:#33414f;--muted:#5f6f81;--line:#e3e6eb;--soft:#f5f7fa;--acc:#0b5cad;--acc-dk:#0b4a8b;--tint:#e3eefb;--met:#1b7f4c;--met-bg:#dff1e6;--min:#a45600;--min-bg:#fff0dc;--maj:#b3261e;--maj-bg:#fdeceb}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Lato,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:16px 120px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.proto{background:#fff8e1;border:1px solid #f0d78a;border-radius:6px;padding:8px 12px;font-size:13px;color:#5c4400;margin-bottom:12px}
+.proto b{background:#5c4400;color:#fff;border-radius:3px;padding:1px 6px;margin-right:8px;font-size:11px}
+.nav{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.nav span{padding:6px 2px 10px;color:var(--body)}.nav .on{color:var(--acc);border-bottom:2px solid var(--acc)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:16px}
+h1{font-size:clamp(28px,3.4vw,36px);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+.sub{margin:0;color:var(--muted);max-width:64ch}
+.yours{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px}
+.yours b{display:block}
+.bar-f{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:10px;margin-bottom:10px}
+.bar-f input,.bar-f select{border:1px solid #c9ced6;border-radius:6px;padding:9px 12px;font-size:16px;background:#fff;color:var(--ink)}
+.note{font-size:13px;color:var(--muted);margin:0 0 14px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.card.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.ctop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fn{font-size:12px;font-weight:700;color:var(--acc);text-transform:uppercase;letter-spacing:.05em}
+.cur{font-size:11px;font-weight:700;background:var(--ink);color:#fff;border-radius:4px;padding:1px 7px;margin-left:6px;text-transform:none;letter-spacing:0}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--body);cursor:pointer;white-space:nowrap}
+.chk input{flex:none;width:18px;height:18px;margin:0;accent-color:var(--acc)}
+.chk.dis{color:#a3acb8;cursor:not-allowed}
+.card h2{font-size:18px;margin:0;line-height:1.25}
+.desc{color:var(--body);font-size:14px;margin:0}
+.ready{background:var(--soft);border-radius:8px;padding:10px 12px;margin-top:4px}
+.rtop{display:flex;justify-content:space-between;align-items:baseline;font-size:14px}
+.rtop b{font-size:17px}
+.track{height:8px;background:#dde3ea;border-radius:4px;margin:6px 0;overflow:hidden}
+.track i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.small{font-size:13px;color:var(--muted)}
+.cfoot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:auto;font-size:13px;color:var(--muted)}
+.tray{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(13,59,115,.08);padding:12px max(4vw,16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));z-index:5}
+.tin{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.tin .cnt{font-weight:700;margin-right:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--tint);color:var(--acc);border-radius:16px;padding:4px 6px 4px 12px;font-size:14px;max-width:100%}
+.tag button{border:0;background:none;color:var(--acc);font-size:16px;line-height:1;padding:0 4px}
+.slot{border:1.5px dashed #c9ced6;color:var(--muted);border-radius:16px;padding:4px 12px;font-size:13px}
+.go{margin-left:auto;display:flex;gap:10px;align-items:center}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:9px 16px;font-weight:700}
+.btn:hover{background:var(--acc-dk)}.btn:disabled{background:#c9ced6;cursor:not-allowed}
+.lnk{background:none;border:0;color:var(--acc);font-weight:700;padding:6px}
+/* compare */
+.ctools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 12px}
+.scroll{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:640px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+thead th{background:var(--soft);vertical-align:bottom}
+th.comp{position:sticky;left:0;z-index:2;background:#fff;width:230px;border-right:1px solid var(--line)}
+thead th.comp{background:var(--soft)}
+.you{background:#f2f6fc;width:90px;font-weight:900;color:var(--acc)}
+.rh{display:flex;justify-content:space-between;gap:6px}
+.rh button{border:0;background:none;color:var(--muted);font-size:18px;line-height:1;padding:0 2px}
+.rh b{font-size:15px}
+.pct{font-size:22px;font-weight:900;color:var(--ink)}
+.dom{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.cell{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pl{font-weight:900}
+.te{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px}
+.te-E{background:var(--acc);color:#fff}.te-C{background:var(--tint);color:var(--acc)}
+.st{display:block;font-size:13px;font-weight:700;margin-top:3px}
+.st-met{color:var(--met)}.st-minor{color:var(--min)}.st-major{color:var(--maj)}
+.nr{color:#8a95a3;font-size:13px}
+tr.sum td,tr.sum th{background:#fbfcfd;font-size:13px}
+.legend{font-size:13px;color:var(--muted);margin-top:10px}
+.explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:22px}
+.explain div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;color:var(--body)}
+.explain b{display:block;color:var(--ink);margin-bottom:2px}
+@media(max-width:700px){.bar-f{grid-template-columns:1fr 1fr}.bar-f input{grid-column:1/-1}.go{margin-left:0;width:100%;justify-content:space-between}th.comp{width:150px}.tin .tag,.tin .slot{display:none}.wrap{padding-bottom:90px}}
+</style>
+
+<div class="wrap">
+  <div class="proto"><b>PROTOTYPE</b>Mock-up with the PDI demo data, seen as the demo employee. Readiness is indicative, based on recorded levels.</div>
+  <div class="nav" aria-hidden="true"><span>Home</span><span class="on">Role Profiles</span><span>Competency Library</span></div>
+
+  <section id="explore">
+    <div class="head">
+      <div>
+        <h1>Explore and compare roles</h1>
+        <p class="sub">See how your recorded levels compare with what each role requires. Select up to 3 roles to compare side by side.</p>
+      </div>
+      <div class="yours"><span class="small">Your current role</span><b>Engineer – Application Development</b></div>
+    </div>
+    <div class="bar-f" role="search">
+      <input id="q" type="search" placeholder="Search by role, job family or competency" aria-label="Search roles">
+      <select id="fn" aria-label="Business function"><option value="">All functions</option></select>
+      <select id="fam" aria-label="Job family"><option value="">All job families</option></select>
+      <select id="sort" aria-label="Sort"><option value="ready">Highest readiness</option><option value="az">Name A–Z</option></select>
+    </div>
+    <p class="note" id="count"></p>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <section id="compare" hidden aria-labelledby="ch">
+    <div class="head">
+      <div>
+        <h1 id="ch">Compare roles</h1>
+        <p class="sub">Required level for each role next to your current level. Competencies are listed once, Essential first.</p>
+      </div>
+    </div>
+    <div class="ctools">
+      <label class="chk"><input type="checkbox" id="gaps"> Show only competencies with a gap</label>
+      <span class="small">✓ Met · ▲ Gap to close · – Not required</span>
+    </div>
+    <div class="scroll"><table id="tbl"></table></div>
+    <p class="legend">Readiness = requirements where your current level is at or above the required level, out of all the role's requirements.</p>
+  </section>
+
+  <div class="explain">
+    <div><b>Readiness, not "match"</b>Shown as "X of Y requirements at your level", with Essential met separately. It avoids implying job suitability; HR wording to confirm.</div>
+    <div><b>Selection stays in the URL</b>The compared roles go in the page link, so Back, bookmarks and sharing a comparison all work. Nothing is stored about the employee.</div>
+    <div><b>Only your own levels</b>The comparison uses the viewer's own recorded levels and only Published, currently effective Role Profiles.</div>
+  </div>
+</div>
+
+<div class="tray" role="region" aria-label="Roles to compare">
+  <div class="tin" id="tray"></div>
+</div>
+
+<script>
+{
+const ROLES=[
+ {code:'RP-XD-DATA',name:'Data Analyst',fn:'xDigital',fam:'Data and AI',desc:'Analyses operational data and builds insight products for decision makers.',req:[['EL-DATAAN','Data Analytics','Data Science and Engineering','E',3],['EL-APPDEV','Application Development','Software and AI Engineering','C',1],['EL-TPS','Technical Problem Solving','System Management','E',3],['EL-CYBFUN','Cybersecurity Fundamentals','Cybersecurity','C',1],['PM-TAM','Technical Assurance Management','Project Management','E',2],['PM-IPID','Integrated Programme Implementation & Delivery','Project Management','C',2]]},
+ {code:'RP-XD-APPDEV',name:'Engineer – Application Development',fn:'xDigital',fam:'Software Engineering',desc:'Designs, builds, tests and maintains digital applications, working with architects and product teams.',req:[['EL-APPDEV','Application Development','Software and AI Engineering','E',3],['EL-SWDES','Software Design','Software and AI Engineering','E',3],['EL-SYSINT','Systems Integration','Enterprise Architecture','E',2],['EL-TESTQ','Testing and Quality','Software and AI Engineering','E',2],['EL-SOLARC','Solution Architecture','Enterprise Architecture','C',2],['PM-IPID','Integrated Programme Implementation & Delivery','Project Management','C',1],['PM-TAM','Technical Assurance Management','Project Management','C',2],['EL-TPS','Technical Problem Solving','System Management','C',3],['EL-CYBFUN','Cybersecurity Fundamentals','Cybersecurity','C',2]]},
+ {code:'RP-XE-SYSENG',name:'Engineer – Systems Engineering',fn:'xEngineering',fam:'Systems Engineering',desc:'Engineers complex systems from requirements through verification and validation.',req:[['EL-SELIFE','Systems Engineering Lifecycle','Systems Engineering','E',3],['EL-TESTQ','Testing and Quality','Software and AI Engineering','E',3],['EL-SYSINT','Systems Integration','Enterprise Architecture','E',3],['PM-IPID','Integrated Programme Implementation & Delivery','Project Management','C',2],['EL-TPS','Technical Problem Solving','System Management','C',3],['PM-TAM','Technical Assurance Management','Project Management','C',2]]},
+ {code:'RP-XS-RES',name:'Scientist – Research',fn:'xSciences',fam:'Research',desc:'Plans and conducts scientific investigations and communicates findings.',req:[['EL-DATAAN','Data Analytics','Data Science and Engineering','E',3],['EL-TPS','Technical Problem Solving','System Management','E',3],['EL-EXPDES','Experimental Design','Research & Technology Management','E',3],['PM-TAM','Technical Assurance Management','Project Management','C',3],['PM-IPID','Integrated Programme Implementation & Delivery','Project Management','C',2]]},
+ {code:'RP-XD-SOLARCH',name:'Senior Engineer – Solution Architecture',fn:'xDigital',fam:'Architecture',desc:'Defines solution architectures and technical direction for digital programmes.',req:[['EL-SYSINT','Systems Integration','Enterprise Architecture','E',4],['EL-CYBFUN','Cybersecurity Fundamentals','Cybersecurity','E',3],['EL-SOLARC','Solution Architecture','Enterprise Architecture','E',4],['EL-SWDES','Software Design','Software and AI Engineering','E',4],['EL-TPS','Technical Problem Solving','System Management','C',4],['PM-TAM','Technical Assurance Management','Project Management','C',3],['PM-IPID','Integrated Programme Implementation & Delivery','Project Management','C',3],['EL-APPDEV','Application Development','Software and AI Engineering','C',3]]}];
+const MINE={'EL-APPDEV':3,'EL-SWDES':2,'EL-TESTQ':3,'EL-SYSINT':1,'EL-SOLARC':2,'PM-TAM':1,'EL-TPS':1,'EL-CYBFUN':2,'PM-IPID':1,'EL-DATAAN':2,'PM-PPS':2,'PM-PSPM':3,'EL-SELIFE':1};
+const CURRENT='RP-XD-APPDEV',MAX=3;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// readiness: requirements met / all requirements; Essential met shown separately
+ROLES.forEach(r=>{
+  r.met=r.req.filter(q=>(MINE[q[0]]||0)>=q[4]).length;
+  r.ess=r.req.filter(q=>q[3]==='E');r.essMet=r.ess.filter(q=>(MINE[q[0]]||0)>=q[4]).length;
+  r.pct=Math.round(100*r.met/r.req.length);
+});
+let sel=['RP-XD-APPDEV','RP-XD-SOLARCH'],view='explore';
+const byCode=c=>ROLES.find(r=>r.code===c);
+const opts=(id,k)=>{const el=document.getElementById(id);[...new Set(ROLES.map(r=>r[k]))].sort().forEach(v=>el.insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`))};
+opts('fn','fn');opts('fam','fam');
+
+function renderGrid(){
+  const q=document.getElementById('q').value.trim().toLowerCase(),f=document.getElementById('fn').value,fa=document.getElementById('fam').value,so=document.getElementById('sort').value;
+  let list=ROLES.filter(r=>(!f||r.fn===f)&&(!fa||r.fam===fa)&&(!q||(r.name+' '+r.fam+' '+r.req.map(x=>x[1]).join(' ')).toLowerCase().includes(q)));
+  list.sort(so==='az'?(a,b)=>a.name.localeCompare(b.name):(a,b)=>b.pct-a.pct||a.name.localeCompare(b.name));
+  document.getElementById('count').textContent=`${list.length} of ${ROLES.length} Role Profiles · sorted by ${so==='az'?'name':'highest readiness'}`;
+  const full=sel.length>=MAX;
+  document.getElementById('grid').innerHTML=list.length?list.map(r=>{const on=sel.includes(r.code),dis=!on&&full;return `<li class="card${on?' sel':''}">
+    <div class="ctop"><span class="fn">${esc(r.fn)} · ${esc(r.fam)}${r.code===CURRENT?'<span class="cur">Your role</span>':''}</span>
+      <label class="chk${dis?' dis':''}" title="${dis?'You can compare up to 3 roles. Remove one first.':''}"><input type="checkbox" data-c="${r.code}" ${on?'checked':''} ${dis?'disabled':''}> Compare</label></div>
+    <h2><a href="#">${esc(r.name)}</a></h2><p class="desc">${esc(r.desc)}</p>
+    <div class="ready"><div class="rtop"><span><b>${r.pct}%</b> ready</span><span class="small">Essential ${r.essMet}/${r.ess.length} met</span></div>
+      <div class="track" role="img" aria-label="${r.met} of ${r.req.length} requirements at your level"><i style="width:${r.pct}%"></i></div>
+      <span class="small">${r.met} of ${r.req.length} requirements at your level</span></div>
+    <div class="cfoot"><span>${r.req.length} competencies · ${r.ess.length} Essential</span><a href="#">View role →</a></div></li>`}).join('')
+   :'<li class="card"><b>No roles match</b><span class="small">Try another search or clear the filters.</span></li>';
+}
+function renderTray(){
+  const slots=Array.from({length:MAX-sel.length},()=>'<span class="slot">Add a role</span>').join('');
+  document.getElementById('tray').innerHTML=`<span class="cnt">${sel.length} of ${MAX} selected</span>${sel.map(c=>`<span class="tag">${esc(byCode(c).name)}<button type="button" data-rm="${c}" aria-label="Remove ${esc(byCode(c).name)}">×</button></span>`).join('')}${slots}
+   <span class="go">${sel.length?'<button type="button" class="lnk" id="clear">Clear</button>':''}${view==='explore'
+     ?`<button type="button" class="btn" id="cmp" ${sel.length<2?'disabled':''}>Compare ${sel.length} roles</button>`
+     :'<button type="button" class="btn" id="back">Back to roles</button>'}</span>`;
+}
+function renderTable(){
+  const roles=sel.map(byCode),gapsOnly=document.getElementById('gaps').checked;
+  // union of competencies: Essential in any role first, then by how many roles need it
+  const m=new Map();roles.forEach(r=>r.req.forEach(q=>{const e=m.get(q[0])||{code:q[0],name:q[1],dom:q[2],n:0,ess:false};e.n++;e.ess=e.ess||q[3]==='E';m.set(q[0],e)}));
+  let rows=[...m.values()].sort((a,b)=>(b.ess-a.ess)||(b.n-a.n)||a.name.localeCompare(b.name));
+  const need=(r,c)=>r.req.find(q=>q[0]===c);
+  if(gapsOnly)rows=rows.filter(e=>roles.some(r=>{const q=need(r,e.code);return q&&(MINE[e.code]||0)<q[4]}));
+  const head=`<thead><tr><th class="comp" scope="col">Competency</th><th class="you" scope="col">Your level</th>${roles.map(r=>`<th scope="col"><div class="rh"><span><span class="dom">${esc(r.fn)}${r.code===CURRENT?' · Your role':''}</span><b>${esc(r.name)}</b></span><button type="button" data-rm="${r.code}" aria-label="Remove ${esc(r.name)} from comparison">×</button></div>
+     <div><span class="pct">${r.pct}%</span> <span class="small">ready</span></div><div class="track"><i style="width:${r.pct}%"></i></div><span class="small">Essential ${r.essMet}/${r.ess.length} met · ${r.req.length-r.met} to develop</span></th>`).join('')}</tr></thead>`;
+  const body=rows.map(e=>{const mine=MINE[e.code]||0;return `<tr><th class="comp" scope="row"><span class="dom">${esc(e.dom)}</span>${esc(e.name)}</th><td class="you">${mine?'PL'+mine:'–'}</td>${roles.map(r=>{const q=need(r,e.code);if(!q)return '<td><span class="nr">– Not required</span></td>';const g=q[4]-mine;const s=g<=0?'met':g===1?'minor':'major';
+     return `<td><span class="cell"><span class="pl">PL${q[4]}</span><span class="te te-${q[3]}">${q[3]==='E'?'Essential':'Complementary'}</span></span><span class="st st-${s}">${g<=0?'✓ Met':'▲ Gap '+g}</span></td>`}).join('')}</tr>`}).join('');
+  document.getElementById('tbl').innerHTML=head+'<tbody>'+(body||`<tr><td colspan="${roles.length+2}">No gaps in these roles. You meet every requirement.</td></tr>`)+'</tbody>';
+}
+function show(v){view=v;document.getElementById('explore').hidden=v!=='explore';document.getElementById('compare').hidden=v!=='compare';if(v==='compare')renderTable();else renderGrid();renderTray();window.scrollTo(0,0)}
+function toggle(c){sel=sel.includes(c)?sel.filter(x=>x!==c):sel.length<MAX?sel.concat(c):sel;if(view==='compare'&&sel.length<2){show('explore');return}view==='compare'?renderTable():renderGrid();renderTray()}
+document.getElementById('grid').addEventListener('change',e=>{if(e.target.dataset.c)toggle(e.target.dataset.c)});
+document.addEventListener('click',e=>{const t=e.target;if(t.dataset&&t.dataset.rm)toggle(t.dataset.rm);else if(t.id==='cmp')show('compare');else if(t.id==='back')show('explore');else if(t.id==='clear'){sel=[];show('explore')}});
+['q','fn','fam','sort'].forEach(id=>document.getElementById(id).addEventListener('input',renderGrid));
+document.getElementById('gaps').addEventListener('change',renderTable);
+show('explore');
+}
+</script>

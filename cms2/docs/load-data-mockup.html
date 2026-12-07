@@ -1,0 +1,142 @@
+<title>CMS Load Data Flow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+/* VOICE work: an admin walk-through of standard platform screens
+   IDEA five numbered screens in the order an admin meets them, each tagged Standard or Custom
+   PICTURE each screen drawn as a plain platform form or list
+   COLOUR white, ink #1d2b3a, CMS blue #0b5cad; grey platform chrome; green Standard tag, orange Custom tag
+   TYPE Lato
+   LAYOUT step tabs across the top, one screen below with a "what is standard here" note beside it; phone stacks */
+:root{color-scheme:light;--bg:#f4f6f9;--ink:#1d2b3a;--body:#33414f;--muted:#5f6f81;--line:#d9dee5;--soft:#f5f7fa;--acc:#0b5cad;--acc-dk:#0b4a8b;--tint:#e3eefb;--chrome:#2c3a47;--met:#1b7f4c;--met-bg:#dff1e6;--min:#a45600;--min-bg:#fff0dc;--maj:#b3261e;--maj-bg:#fdeceb}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Lato,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button,select,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding-block:16px 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.proto{background:#fff8e1;border:1px solid #f0d78a;border-radius:6px;padding:8px 12px;font-size:13px;color:#5c4400}
+.proto b{background:#5c4400;color:#fff;border-radius:3px;padding:1px 6px;margin-right:8px;font-size:11px}
+h1{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:0;letter-spacing:-.01em}
+.mut{color:var(--muted);font-size:14px;margin:4px 0 0}
+.small{font-size:13px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:14px;color:var(--body);display:flex;gap:8px;align-items:center}
+.tabs .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:12px;border:1px solid var(--line)}
+.tabs button[aria-selected=true]{border-color:var(--acc);color:var(--ink);box-shadow:inset 0 0 0 1px var(--acc)}
+.tabs button[aria-selected=true] .n{background:var(--acc);color:#fff;border-color:var(--acc)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
+.screen{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.chrome{background:var(--chrome);color:#dfe6ee;font-size:13px;padding:8px 14px;display:flex;justify-content:space-between;gap:10px}
+.chrome b{color:#fff}
+.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
+.hdr h2{font-size:17px;margin:0}
+.body{padding:16px}
+.sbtn{background:#fff;border:1px solid #b7c0cc;border-radius:4px;padding:5px 12px;font-size:13px;font-weight:700;color:var(--ink)}
+.sbtn.p{background:var(--acc);border-color:var(--acc);color:#fff}.sbtn.p:hover{background:var(--acc-dk)}
+.sbtn.d{color:var(--maj);border-color:#e0aaa6}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.f{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.f label{text-align:right;color:var(--body)}
+.f .v{border:1px solid #c9ced6;border-radius:4px;padding:6px 9px;background:#fff;min-height:34px;overflow-wrap:anywhere}
+.f .v.ro{background:var(--soft)}
+.full{grid-column:1/-1}
+.tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.t-s{background:var(--met-bg);color:var(--met)}.t-c{background:var(--min-bg);color:var(--min)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #e9ecf0;white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:700;background:var(--soft)}
+td.w{white-space:normal;min-width:220px}
+.rl{margin-top:16px;border-top:1px solid var(--line)}
+.rl h3{font-size:14px;margin:10px 0 6px}
+.st{font-weight:700}.st-Inserted{color:var(--met)}.st-Skipped,.st-Ignored{color:var(--muted)}.st-Error{color:var(--maj)}
+.filter{font-size:13px;color:var(--body);background:var(--tint);border-radius:4px;padding:6px 10px;margin-bottom:8px;overflow-wrap:anywhere}
+.done{display:grid;gap:4px;border:1px solid var(--met-bg);background:#f3fbf6;border-radius:6px;padding:12px 14px;margin-bottom:12px}
+.done b{color:var(--met)}
+.counts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.next{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.modal{border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.12);border-radius:8px;padding:14px 16px;margin:12px 0;max-width:520px;background:#fff}
+.note{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px;font-size:14px}
+.note h3{margin:0;font-size:15px}
+.note ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.foot{display:flex;justify-content:space-between;gap:8px;margin-top:4px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.form{grid-template-columns:minmax(0,1fr)}.f{grid-template-columns:minmax(0,1fr);gap:2px}.f label{text-align:left;font-size:13px}.tabs .t{display:none}}
+</style>
+
+<div class="wrap">
+  <div class="proto"><b>PROTOTYPE</b>Mock-up of standard platform screens plus the small CMS 2.0 additions. Officer names, the BPMC rule and numbers are sample data.</div>
+  <div>
+    <h1>Award PL1 from BPMC with standard Load Data</h1>
+    <p class="mut">Five screens an admin goes through. Tags show what is <span class="tag t-s">Standard</span> platform and what is <span class="tag t-c">Custom</span> in the CMS 2.0 app.</p>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="main">
+    <div><div class="screen" id="screen" role="tabpanel"></div>
+      <div class="foot"><button class="sbtn" id="prev">← Previous</button><button class="sbtn p" id="nxt">Next →</button></div></div>
+    <aside class="note" id="note"></aside>
+  </div>
+</div>
+
+<script>
+{
+const COURSE={code:'BPMC',name:'Basic Project Management Course',els:[['PM-IPID','Integrated Programme Implementation & Delivery'],['PM-PPS','Programme Planning & Strategy']],pl:1};
+// officer id, name, completion date, existing PL in IPID / PPS
+const RAW=[['S1023451','Tan Wei Ming','2026-11-14',0,0],['S1034872','Nur Aisyah Binte Rahman','2026-11-14',0,0],['S1041190','Lim Jia Hui','2026-11-14',0,0],['S1052238','Rajesh Kumar','2026-11-14',2,0],['S1063015','Chua Kai Xiang','2026-11-14',0,0],['S1077740','Siti Nurhaliza Binte Ismail','2026-11-14',1,1],['S1081126','Ong Li Ting','2026-11-15',0,0],['S1093357','Muhammad Faris','2026-11-15',0,0],['S1023451','Tan Wei Ming','2026-11-14',0,0],['S1100492','Goh Shu Fen','2026-11-15',0,3],['S9999999','','2026-11-15',0,0],['S1114418','Lee Jun Wei','2027-01-20',0,0],['S1126631','Priya Devi','2026-11-15',0,0]];
+const ISET='ISET0010034';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const seen=new Set(),PROF=[];
+const ROWS=RAW.map(([id,nm,d,a,b],i)=>{let st,c;
+  if(!nm){st='Error';c='Officer ID S9999999 not found in sys_user'}
+  else if(d>'2026-12-07'){st='Error';c='Completion date 2027-01-20 is in the future'}
+  else if(seen.has(id)){st='Ignored';c='Duplicate of an earlier row for this officer'}
+  else{const cur=[a,b],need=COURSE.els.filter((e,k)=>cur[k]<COURSE.pl);
+    if(!need.length){st='Skipped';c='Already PL1 or higher in PM-IPID and PM-PPS'}
+    else{st='Inserted';c=need.length<2?`PL1 created for ${need[0][0]}; ${COURSE.els.find(e=>!need.includes(e))[0]} already higher, kept`:'PL1 created for PM-IPID and PM-PPS';need.forEach(e=>PROF.push([nm,e[0],d]))}}
+  seen.add(id);return {n:i+1,id,nm,d,st,c}});
+const cnt=s=>ROWS.filter(r=>r.st===s).length;
+let tab=0,rowFilter='',deact=false,confirmOpen=false;
+const T=(t)=>t==='s'?'<span class="tag t-s">Standard</span>':'<span class="tag t-c">Custom</span>';
+const field=(l,v,ro,full)=>`<div class="f${full?' full':''}"><label>${l}</label><div class="v${ro?' ro':''}">${v}</div></div>`;
+const SCREENS=[
+ {t:'Course rule',path:'CMS 2.0 › Qualifying Courses',note:`<h3>Set up once per course</h3><ul><li>${T('c')} The <b>Qualifying Course</b> table and its Element rules are new CMS 2.0 records.</li><li>${T('s')} The form, list and related list are standard platform screens, configured, not coded.</li><li>The CMS content admin keeps this up to date. Uploads never change it.</li></ul>`,
+  html:()=>`<div class="hdr"><h2>Qualifying Course · BPMC</h2><span><button class="sbtn">Update</button></span></div><div class="body"><div class="form">
+   ${field('Course code','BPMC')}${field('Active','✓ true')}${field('Course name',COURSE.name,false,true)}${field('Notes','Completing BPMC gives PL1. Higher levels need an assessment.',false,true)}</div>
+   <div class="rl"><h3>Course Element Rules (${COURSE.els.length})</h3><div class="scroll"><table><thead><tr><th>Element code</th><th>Element</th><th>PL awarded</th><th>Active</th></tr></thead><tbody>${COURSE.els.map(e=>`<tr><td>${e[0]}</td><td>${esc(e[1])}</td><td>PL${COURSE.pl}</td><td>true</td></tr>`).join('')}</tbody></table></div></div></div>`},
+ {t:'Load Data',path:'System Import Sets › Load Data',note:`<h3>Upload the file</h3><ul><li>${T('s')} <b>Load Data</b> is the standard import screen. Nothing on it is built by CMS 2.0.</li><li>${T('c')} The staging table <b>CMS Course Completion Import</b> is created once with three columns: Officer ID, Course code, Completion date.</li><li>Nothing reaches the proficiency table at this step. The rows only land in staging.</li></ul>`,
+  html:()=>`<div class="hdr"><h2>Load Data</h2><span><button class="sbtn p" data-go="2">Submit</button></span></div><div class="body"><div class="form">
+   ${field('Create table','○ New table &nbsp; ● Existing table',false,true)}${field('Import set table','CMS Course Completion Import [x_2317791_cms2_imp_course]',false,true)}
+   ${field('Source of the import','File')}${field('File','📎 BPMC_Nov2026_completions.xlsx')}${field('Sheet number','1')}${field('Header row','1')}</div>
+   <p class="small" style="margin-top:14px">Columns in the file: Officer ID · Course code · Completion date. ${RAW.length} data rows.</p></div>`},
+ {t:'Run Transform',path:'System Import Sets › Load Data › Run Transform',note:`<h3>Check, then save</h3><ul><li>${T('s')} <b>Run Transform</b> and the progress summary are standard.</li><li>${T('s')} The Transform Map links the staging columns to proficiency fields, configured on screen.</li><li>${T('c')} A short <b>transform script</b> calls a CMS 2.0 Script Include for each row. It checks the officer exists, the date isn't in the future, the row isn't a duplicate, and never lowers a higher PL. It also writes the reason you see on each row.</li><li>The import set number <b>${ISET}</b> becomes the batch number.</li></ul>`,
+  html:()=>`<div class="hdr"><h2>Import set ${ISET} · Transform</h2><span><button class="sbtn">Cancel</button></span></div><div class="body">
+   <div class="done"><b>✓ Transformation complete</b><div class="counts"><span>Total <b style="color:var(--ink)">${ROWS.length}</b></span><span>Inserted <b>${cnt('Inserted')}</b></span><span>Skipped <b style="color:var(--muted)">${cnt('Skipped')}</b></span><span>Ignored <b style="color:var(--muted)">${cnt('Ignored')}</b></span><span>Errors <b style="color:var(--maj)">${cnt('Error')}</b></span></div>
+   <div class="next"><a href="#" data-go="3">View import set rows</a><a href="#" data-go="4">View created proficiency records</a></div></div>
+   <div class="form">${field('Import set',ISET,true)}${field('Transform map','CMS Course Completion → Employee Proficiency',true)}${field('Started','2026-12-07 10:42:05',true)}${field('Completed','2026-12-07 10:42:07',true)}</div></div>`},
+ {t:'Import set rows',path:'System Import Sets › Import Set Rows',note:`<h3>See what happened to each row</h3><ul><li>${T('s')} This is the standard <b>Import Set Rows</b> list. The admin filters by State, exports errors to Excel, fixes them and loads a new file.</li><li>${T('c')} The <b>Comment</b> text comes from the CMS 2.0 validation, so admins see the real reason, not a generic error.</li><li>Ignored and Error rows write nothing.</li></ul>`,
+  html:()=>{const vis=ROWS.filter(r=>!rowFilter||r.st===rowFilter);
+   return `<div class="hdr"><h2>Import Set Rows</h2><span>${['','Inserted','Skipped','Ignored','Error'].map(s=>`<button class="sbtn${rowFilter===s?' p':''}" data-f="${s}">${s||'All'}</button>`).join(' ')}</span></div><div class="body">
+   <div class="filter">Import set = ${ISET}${rowFilter?` &gt; State = ${rowFilter}`:''}</div>
+   <div class="scroll"><table><thead><tr><th>Row</th><th>Officer ID</th><th>Course code</th><th>Completion date</th><th>State</th><th>Comment</th></tr></thead><tbody>${vis.map(r=>`<tr><td>${r.n}</td><td>${esc(r.id)}</td><td>BPMC</td><td>${r.d}</td><td class="st st-${r.st}">${r.st}</td><td class="w">${esc(r.c)}</td></tr>`).join('')}</tbody></table></div></div>`}},
+ {t:'Results and undo',path:'CMS 2.0 › Employee Proficiency',note:`<h3>Check the records and undo if needed</h3><ul><li>${T('s')} A normal filtered list of the CMS 2.0 proficiency table.</li><li>${T('c')} The new fields <b>Source = Course completion</b>, <b>Course</b> and <b>Batch</b>.</li><li>${T('c')} <b>Deactivate batch</b> is one UI Action. It switches the batch's records off. Nothing is deleted and the audit history stays.</li><li>Only the CMS Proficiency Admin role sees the button.</li></ul>`,
+  html:()=>`<div class="hdr"><h2>Employee Proficiency · Batch ${ISET}</h2><span>${deact?'<span class="small">Batch deactivated</span>':'<button class="sbtn d" data-a="ask">Deactivate batch</button>'}</span></div><div class="body">
+   ${confirmOpen?`<div class="modal" role="dialog" aria-label="Confirm"><b>Deactivate ${PROF.length} records in batch ${ISET}?</b><p class="small" style="margin:6px 0 10px">Officers will no longer see these PL1 records. Records are kept and can be re-activated.</p><button class="sbtn" data-a="no">Cancel</button> <button class="sbtn p" data-a="yes">Deactivate</button></div>`:''}
+   ${deact?`<div class="done" style="background:#fafafa;border-color:var(--line)"><b style="color:var(--ink)">${PROF.length} records deactivated.</b><span class="small">Audit history shows who did it and when. <a href="#" data-a="re">Undo</a></span></div>`:''}
+   <div class="filter">Batch = ${ISET} &gt; Source = Course completion</div>
+   <div class="scroll"><table><thead><tr><th>Employee</th><th>Element code</th><th>Current PL</th><th>Source</th><th>Course</th><th>As Of</th><th>Batch</th><th>Active</th></tr></thead><tbody>${PROF.map(p=>`<tr${deact?' style="color:var(--muted)"':''}><td>${esc(p[0])}</td><td>${p[1]}</td><td>PL1</td><td>Course completion</td><td>BPMC</td><td>${p[2]}</td><td>${ISET}</td><td>${deact?'false':'true'}</td></tr>`).join('')}</tbody></table></div></div>`}];
+function render(){
+  document.getElementById('tabs').innerHTML=SCREENS.map((s,i)=>`<button role="tab" aria-selected="${i===tab}" data-t="${i}"><span class="n">${i+1}</span><span class="t">${s.t}</span></button>`).join('');
+  const s=SCREENS[tab];
+  document.getElementById('screen').innerHTML=`<div class="chrome"><span>${s.path}</span><b>A. Admin</b></div>`+s.html();
+  document.getElementById('note').innerHTML=s.note;
+  document.getElementById('prev').disabled=tab===0;document.getElementById('nxt').disabled=tab===SCREENS.length-1;
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-go],[data-f],[data-a],#prev,#nxt');if(!t)return;e.preventDefault();
+  if(t.dataset.t)tab=+t.dataset.t;if(t.dataset.go)tab=+t.dataset.go;if(t.dataset.f!==undefined)rowFilter=t.dataset.f;
+  if(t.id==='prev')tab=Math.max(0,tab-1);if(t.id==='nxt')tab=Math.min(SCREENS.length-1,tab+1);
+  const a=t.dataset.a;if(a==='ask')confirmOpen=true;if(a==='no')confirmOpen=false;if(a==='yes'){deact=true;confirmOpen=false}if(a==='re')deact=false;
+  render()});
+render();
+}
+</script>

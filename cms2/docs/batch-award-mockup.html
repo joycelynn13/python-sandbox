@@ -1,0 +1,170 @@
+<title>CMS Batch PL Award</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+/* VOICE work: an admin screen inside the CMS 2.0 back office
+   IDEA a 3-step wizard like a ServiceNow import: upload, check, confirm, with a batch receipt
+   PICTURE the validation preview: counts by outcome, then the row-by-row table
+   COLOUR fixed portal palette: white, ink #1d2b3a, CMS blue #0b5cad, green / orange / red status with text
+   TYPE Lato
+   LAYOUT stepper, step panel with a side column for the course rule and batch history; phone stacks */
+:root{color-scheme:light;--bg:#f4f6f9;--ink:#1d2b3a;--body:#33414f;--muted:#5f6f81;--line:#e3e6eb;--soft:#f5f7fa;--acc:#0b5cad;--acc-dk:#0b4a8b;--tint:#e3eefb;--met:#1b7f4c;--met-bg:#dff1e6;--min:#a45600;--min-bg:#fff0dc;--maj:#b3261e;--maj-bg:#fdeceb}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Lato,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button,select,input{font:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:16px 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:grid;gap:16px}
+.proto{background:#fff8e1;border:1px solid #f0d78a;border-radius:6px;padding:8px 12px;font-size:13px;color:#5c4400}
+.proto b{background:#5c4400;color:#fff;border-radius:3px;padding:1px 6px;margin-right:8px;font-size:11px}
+.crumb{font-size:13px;color:var(--muted)}
+h1{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:2px 0 0;letter-spacing:-.01em}
+h2{font-size:18px;margin:0 0 4px}
+.mut{color:var(--muted);font-size:14px;margin:0}
+.small{font-size:13px;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps li{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid var(--line);color:var(--muted);font-weight:700;font-size:14px}
+.steps .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);border:1px solid var(--line);font-size:13px}
+.steps .on{border-color:var(--acc);color:var(--ink)}.steps .on .n{background:var(--acc);border-color:var(--acc);color:#fff}
+.steps .done .n{background:var(--met);border-color:var(--met);color:#fff}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.side{display:grid;gap:16px}
+.field{display:grid;gap:4px;margin-bottom:14px}
+.field label{font-weight:700;font-size:14px}
+.field select,.field input{border:1px solid #c9ced6;border-radius:6px;padding:8px 10px;font-size:16px;background:#fff;color:var(--ink);max-width:420px}
+.drop{border:2px dashed #b9c4d2;border-radius:10px;padding:26px 16px;text-align:center;background:var(--soft);display:grid;gap:6px;justify-items:center}
+.drop.drag{border-color:var(--acc);background:var(--tint)}
+.file{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:10px}
+.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:9px 16px;font-weight:700;font-size:14px;border:1px solid var(--acc)}
+.btn:hover{background:var(--acc-dk)}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn2{background:#fff;color:var(--acc)}.btn2:hover{background:var(--tint)}
+.btnd{background:#fff;color:var(--maj);border-color:#e7b4b0}.btnd:hover{background:var(--maj-bg)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.counts button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px 12px;display:grid;gap:0;color:var(--ink)}
+.counts button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.counts b{font-size:26px;font-weight:900;line-height:1.1}
+.counts span{font-size:13px;color:var(--muted)}
+.k-award b{color:var(--met)}.k-skip b{color:var(--muted)}.k-dup b{color:var(--min)}.k-err b{color:var(--maj)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:700;background:var(--soft);white-space:nowrap}
+td.nw{white-space:nowrap}
+.chip{display:inline-block;font-size:12px;font-weight:700;border-radius:12px;padding:2px 9px;white-space:nowrap}
+.c-award{background:var(--met-bg);color:var(--met)}.c-skip{background:#eef1f4;color:var(--muted)}.c-dup{background:var(--min-bg);color:var(--min)}.c-err{background:var(--maj-bg);color:var(--maj)}
+.rule{display:grid;gap:6px;font-size:14px}
+.rule .row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #f0f2f5;padding:6px 0}
+.hist{list-style:none;margin:8px 0 0;padding:0}
+.hist li{padding:9px 0;border-bottom:1px solid #f0f2f5;display:grid;gap:2px;font-size:14px}
+.note{background:var(--tint);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--body);margin-top:12px}
+.check{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:14px}
+.check input{flex:none;width:18px;height:18px;margin-top:2px}
+.receipt{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:12px 0}
+.receipt div{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.receipt b{display:block;font-size:18px;color:var(--ink)}
+.ok{display:flex;gap:10px;align-items:center;color:var(--met);font-weight:900;font-size:18px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps .t{display:none}.steps li{justify-content:center}.counts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:0}.stack td:nth-child(1){display:none}.stack td:nth-child(3){grid-area:1/1;font-weight:700}.stack td:nth-child(5){grid-area:1/2}.stack td:nth-child(2){grid-area:2/1;color:var(--muted)}.stack td:nth-child(4){grid-area:2/2;color:var(--muted)}.stack td:nth-child(6){grid-column:1/-1}}
+</style>
+
+<div class="wrap">
+  <div class="proto"><b>PROTOTYPE</b>Mock-up only. Officer names, the BPMC rule and the batch history are sample data. Nothing is saved.</div>
+  <div>
+    <div class="crumb">CMS 2.0 › Proficiency administration</div>
+    <h1>Award PL from a course</h1>
+    <p class="mut">Upload the officers who completed a qualifying course. CMS 2.0 checks every row before anything is saved.</p>
+  </div>
+
+  <ol class="steps" id="steps" aria-label="Steps">
+    <li><span class="n">1</span><span class="t">Upload completion list</span></li>
+    <li><span class="n">2</span><span class="t">Check results</span></li>
+    <li><span class="n">3</span><span class="t">Confirm award</span></li>
+  </ol>
+
+  <div class="main">
+    <section class="panel" id="stage" aria-live="polite"></section>
+    <aside class="side">
+      <section class="panel" aria-labelledby="rh">
+        <h2 id="rh">Course rule</h2>
+        <div class="rule" id="rule"></div>
+        <p class="small" style="margin-top:8px">Rules are kept in the Qualifying Course table by the CMS content admin.</p>
+      </section>
+      <section class="panel" aria-labelledby="hh">
+        <h2 id="hh">Recent batches</h2>
+        <ul class="hist" id="hist"></ul>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+{
+const COURSES={BPMC:{name:'Basic Project Management Course',awards:[['PM-IPID','Integrated Programme Implementation & Delivery'],['PM-PPS','Programme Planning & Strategy']],pl:1},
+  DABC:{name:'Data Analytics Basic Course',awards:[['EL-DATAAN','Data Analytics']],pl:1}};
+// sample upload: officer id, name, completion date, current PL in IPID/PPS (0 = none)
+const RAW=[['S1023451','Tan Wei Ming','2026-11-14',0,0],['S1034872','Nur Aisyah Binte Rahman','2026-11-14',0,0],['S1041190','Lim Jia Hui','2026-11-14',0,0],['S1052238','Rajesh Kumar','2026-11-14',2,0],
+  ['S1063015','Chua Kai Xiang','2026-11-14',0,0],['S1077740','Siti Nurhaliza Binte Ismail','2026-11-14',1,1],['S1081126','Ong Li Ting','2026-11-15',0,0],['S1093357','Muhammad Faris','2026-11-15',0,0],
+  ['S1023451','Tan Wei Ming','2026-11-14',0,0],['S1100492','Goh Shu Fen','2026-11-15',0,3],['S9999999','','2026-11-15',0,0],['S1114418','Lee Jun Wei','2027-01-20',0,0],['S1126631','Priya Devi','2026-11-15',0,0]];
+const HIST=[['B-2026-0031','BPMC','3 Oct 2026','38 awarded · 4 skipped','A. Admin'],['B-2026-0027','DABC','12 Aug 2026','21 awarded · 0 skipped','A. Admin'],['B-2026-0019','BPMC','6 May 2026','44 awarded · 2 skipped · deactivated','A. Admin']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let step=1,course='BPMC',loaded=false,view='all',agree=false,done=false;
+function validate(){const seen=new Set(),c=COURSES[course];
+  return RAW.map(([id,nm,d,a,b],i)=>{let s,why;
+    if(!nm){s='err';why='Officer ID not found in the user table'}
+    else if(d>'2026-12-07'){s='err';why='Completion date is in the future'}
+    else if(seen.has(id)){s='dup';why='Same officer appears earlier in the file'}
+    else{const cur=[a,b].slice(0,c.awards.length),need=cur.filter(x=>x<c.pl).length;
+      if(!need){s='skip';why=`Already PL${c.pl} or higher in ${c.awards.length>1?'all mapped Elements':'the mapped Element'}`}
+      else{s='award';why=need<cur.length?`PL${c.pl} in ${need} of ${cur.length} Elements; already higher in the other`:`PL${c.pl} in ${cur.length>1?'both mapped Elements':'the mapped Element'}`}}
+    seen.add(id);return {row:i+2,id,nm:nm||'(unknown)',d,s,why}})}
+const LAB={award:'Will award',skip:'Skipped',dup:'Duplicate',err:'Error'};
+function fmt(d){const [y,m,dd]=d.split('-');return `${+dd} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}`}
+function render(){
+  document.querySelectorAll('#steps li').forEach((li,i)=>{li.className=done||i+1<step?'done':i+1===step?'on':'';li.setAttribute('aria-current',i+1===step?'step':'false')});
+  const c=COURSES[course];
+  document.getElementById('rule').innerHTML=`<div class="row"><span>Course</span><b>${esc(course)}</b></div><div class="small">${esc(c.name)}</div>`+c.awards.map(([code,n])=>`<div class="row"><span>${esc(n)}</span><b>PL${c.pl}</b></div>`).join('')+`<div class="small">Never lowers a higher PL. Source is recorded as “Course completion”.</div>`;
+  document.getElementById('hist').innerHTML=HIST.map(h=>`<li><span><b>${h[0]}</b> · ${h[1]}</span><span class="small">${h[2]} · ${h[3]}</span><a href="#" class="small">View batch</a></li>`).join('');
+  const st=document.getElementById('stage'),rows=validate(),n=k=>rows.filter(r=>r.s===k).length;
+  if(done){st.innerHTML=`<div class="ok">✓ Batch B-2026-0034 saved</div>
+    <p class="mut">${n('award')} officers now hold PL${c.pl} from ${esc(course)}. Each officer sees it on their CMS home page.</p>
+    <div class="receipt"><div><b>${n('award')}</b>Awarded</div><div><b>${n('skip')}</b>Skipped (already higher)</div><div><b>${n('dup')+n('err')}</b>Not imported</div><div><b>7 Dec 2026</b>Saved by A. Admin</div></div>
+    <div class="note">Made a mistake? <b>Deactivate batch</b> switches off every record in this batch. Nothing is deleted, so the audit history stays.</div>
+    <div class="bar"><span><button class="btn btn2" data-a="errs">Download rows not imported</button></span><span><button class="btn btnd" data-a="undo">Deactivate batch</button> <button class="btn" data-a="new">Start new upload</button></span></div>`;return}
+  if(step===1){st.innerHTML=`<h2>1. Upload completion list</h2><p class="mut" style="margin-bottom:14px">One row per officer: Officer ID, completion date. Excel or CSV.</p>
+    <div class="field"><label for="course">Qualifying course</label><select id="course">${Object.keys(COURSES).map(k=>`<option value="${k}"${k===course?' selected':''}>${k} – ${esc(COURSES[k].name)}</option>`).join('')}</select></div>
+    <div class="drop" id="drop"><b>Drag the file here</b><span class="small">or</span><span><label class="btn btn2" for="fi" style="cursor:pointer">Choose file</label><input id="fi" type="file" accept=".csv,.xlsx" hidden></span><a href="#" class="small">Download the template (Officer ID, Completion date)</a></div>
+    ${loaded?`<div class="file"><span><b>BPMC_Nov2026_completions.xlsx</b><br><span class="small">${RAW.length} rows · uploaded just now</span></span><button class="btn btn2" data-a="clear">Remove</button></div>`:`<p class="small" style="margin-top:10px">No file yet. <a href="#" data-a="sample">Use the sample file</a> to see the next steps.</p>`}
+    <div class="bar"><span class="small">Nothing is saved until step 3.</span><button class="btn" data-a="next" ${loaded?'':'disabled'}>Check file</button></div>`;
+    document.getElementById('course').onchange=e=>{course=e.target.value;render()};
+    const dz=document.getElementById('drop');['dragover','dragenter'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('drag')}));dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));
+    dz.addEventListener('drop',e=>{e.preventDefault();loaded=true;render()});document.getElementById('fi').onchange=()=>{loaded=true;render()};return}
+  if(step===2){const vis=rows.filter(r=>view==='all'||r.s===view);
+    st.innerHTML=`<h2>2. Check results</h2><p class="mut">${rows.length} rows read from the file. Select a count to filter the table.</p>
+    <div class="counts">${['award','skip','dup','err'].map(k=>`<button type="button" class="k-${k}" data-v="${k}" aria-pressed="${view===k}"><b>${n(k)}</b><span>${{award:'Will be awarded',skip:'Skipped, already higher',dup:'Duplicate rows',err:'Errors to fix'}[k]}</span></button>`).join('')}</div>
+    <div class="small" style="margin-bottom:6px">${view==='all'?'Showing all rows':`Showing ${LAB[view].toLowerCase()} · <a href="#" data-v="all">show all</a>`}</div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Row</th><th>Officer ID</th><th>Name</th><th>Completed</th><th>Result</th><th>Reason</th></tr></thead><tbody>${vis.map(r=>`<tr><td data-l="Row" class="nw">${r.row}</td><td data-l="Officer ID" class="nw">${esc(r.id)}</td><td data-l="Name">${esc(r.nm)}</td><td data-l="Completed" class="nw">${fmt(r.d)}</td><td data-l="Result"><span class="chip c-${r.s}">${LAB[r.s]}</span></td><td data-l="Reason">${esc(r.why)}</td></tr>`).join('')}</tbody></table></div>
+    ${n('err')?`<div class="note">Rows with errors are left out. Fix them in the file and upload again, or continue and award the ${n('award')} valid rows now.</div>`:''}
+    <div class="bar"><button class="btn btn2" data-a="back">Back</button><span><button class="btn btn2" data-a="errs">Download rows with issues</button> <button class="btn" data-a="next">Continue with ${n('award')} officers</button></span></div>`;return}
+  st.innerHTML=`<h2>3. Confirm award</h2><p class="mut">Check the summary. This creates the records in one batch.</p>
+    <div class="receipt"><div><b>${n('award')}</b>Officers to award</div><div><b>${esc(course)}</b>${esc(c.name)}</div><div><b>PL${c.pl}</b>${c.awards.map(a=>esc(a[1])).join(' · ')}</div><div><b>${n('skip')+n('dup')+n('err')}</b>Rows left out</div></div>
+    <div class="scroll"><table><tbody>
+      <tr><th scope="row">Source</th><td>Course completion (${esc(course)})</td></tr>
+      <tr><th scope="row">As Of</th><td>Each officer’s completion date</td></tr>
+      <tr><th scope="row">Batch</th><td>B-2026-0034 (assigned on save)</td></tr>
+      <tr><th scope="row">Existing higher PL</th><td>Kept, never lowered</td></tr></tbody></table></div>
+    <label class="check"><input type="checkbox" id="ag" ${agree?'checked':''}> I confirm these officers completed ${esc(course)} and the list comes from the training records.</label>
+    <div class="bar"><button class="btn btn2" data-a="back">Back</button><button class="btn" data-a="save" ${agree?'':'disabled'}>Award PL${c.pl} to ${n('award')} officers</button></div>`;
+  document.getElementById('ag').onchange=e=>{agree=e.target.checked;render()};
+}
+document.getElementById('stage').addEventListener('click',e=>{const t=e.target.closest('[data-a],[data-v]');if(!t)return;e.preventDefault();
+  const a=t.dataset.a,v=t.dataset.v;if(v){view=view===v?'all':v;return render()}
+  if(a==='sample')loaded=true;if(a==='clear')loaded=false;if(a==='next')step++;if(a==='back')step--;if(a==='save')done=true;
+  if(a==='new'){step=1;loaded=false;done=false;agree=false;view='all'}
+  if(a==='undo'){HIST.unshift(['B-2026-0034',course,'7 Dec 2026','deactivated just now','A. Admin']);step=1;loaded=false;done=false;agree=false;view='all'}
+  render()});
+render();
+}
+</script>

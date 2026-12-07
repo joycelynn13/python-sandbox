@@ -122,6 +122,28 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: now
 .old-erd { display: block; width: 100%; max-width: 340px; height: auto; font-family: var(--font-body); }
 .ent--old .ent__body { stroke: var(--ootb); stroke-width: 1.5; } .ent--old .ent__head { fill: var(--ootb-soft); }
 .keep { color: var(--ok); font-weight: 600; } .change { color: var(--warn); font-weight: 600; }
+/* example records */
+.ex-h { font: 700 18px var(--font-display); margin: 10px 0 0; }
+.ex { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 14px; }
+.exc { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; min-width: 0; }
+.exc header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 10px; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.exc header b { font: 700 15px var(--font-display); }
+.exc header code { color: var(--muted); font-size: 11px; }
+.ex--core header { background: var(--accent-soft); } .ex--core { border-color: var(--accent); }
+.ex--core2 header { background: var(--ootb-soft); }
+.ex--config header { background: var(--config-soft); } .ex--config { border-color: var(--config); }
+.ex--proto header { background: var(--proto-soft); } .ex--proto { border: 1.5px dashed var(--proto); }
+.ex--ootb header { background: var(--ootb-soft); } .ex--ootb { border-color: var(--ootb); }
+.ex--wide { grid-column: 1 / -1; }
+.exs { overflow-x: auto; }
+.exs table { min-width: 0; font-size: 13px; }
+.exs th { font-size: 11px; padding: 6px 12px; }
+.exs td { padding: 6px 12px; }
+.exs td.wr { white-space: normal; min-width: 220px; }
+.exs tr:last-child td { border-bottom: 1px solid var(--line); }
+.exn { font-size: 12.5px; color: var(--muted); padding: 7px 12px 9px; max-width: none; }
+.key { font-family: var(--font-mono); font-size: 12px; font-weight: 500; background: var(--accent-soft); color: var(--accent-ink); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+.exs td.ok { color: var(--ok); font-weight: 600; } .exs td.gap { color: var(--warn); font-weight: 600; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 640px) { body { font-size: 14px; } .tl-bar { font-size: 11px; padding: 4px 6px; } }
 </style>
@@ -271,6 +293,94 @@ td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: now
       <span><i class="sw sw--ootb"></i>Platform table, reused</span>
       <span><i class="sw sw--future"></i>Not used yet</span>
       <span>→ arrow points from the “one” side to the “many” side</span>
+    </div>
+
+    <h3 class="ex-h">Example records</h3>
+    <p class="small">Rows from the prototype demo data on the PDI, following one path: Role Profile <span class="key">RP-XD-APPDEV</span> needs Element <span class="key">EL-APPDEV</span> at PL3, and user <span class="key">admin</span> holds it at PL3. Highlighted values are the keys that join one table to the next. Demo content, not approved HTX policy.</p>
+    <div class="ex">
+      <article class="exc ex--core"><header><b>Framework Version</b><code>x_2317791_cms2_fw_version</code></header>
+        <div class="exs"><table><thead><tr><th>Version no.</th><th>Name</th><th>Status</th><th>Effective from</th></tr></thead><tbody>
+        <tr><td><span class="key">2026.1</span></td><td>HTX Technical Competency Framework 2026 (Prototype)</td><td>Published</td><td>2026-01-01</td></tr>
+        <tr><td>2027.1</td><td>HTX Technical Competency Framework 2027 (Prototype draft)</td><td>Draft</td><td>–</td></tr></tbody></table></div>
+        <p class="exn">Every row below that extends Governed Content points to <span class="key">2026.1</span>.</p></article>
+
+      <article class="exc ex--core"><header><b>Governed Content</b><code>x_2317791_cms2_governed</code></header>
+        <div class="exs"><table><thead><tr><th>Class</th><th>Code</th><th>Status</th><th>Version</th><th>From</th><th>To</th></tr></thead><tbody>
+        <tr><td>Domain</td><td>CCC-PM</td><td>Published</td><td>2026.1</td><td>2026-01-01</td><td>–</td></tr>
+        <tr><td>Element</td><td>EL-APPDEV</td><td>Published</td><td>2026.1</td><td>2026-01-01</td><td>–</td></tr>
+        <tr><td>Role Profile</td><td>RP-XD-APPDEV</td><td>Published</td><td>2026.1</td><td>2026-07-01</td><td>–</td></tr></tbody></table></div>
+        <p class="exn">No records of its own. This is the shared view of every Group, Domain, Element, PL Descriptor and Role Profile row.</p></article>
+
+      <article class="exc ex--core"><header><b>Competency Group</b><code>x_2317791_cms2_comp_group</code></header>
+        <div class="exs"><table><thead><tr><th>Code</th><th>Name</th></tr></thead><tbody>
+        <tr><td><span class="key">CCC</span></td><td>Cross-Cutting Competencies</td></tr>
+        <tr><td><span class="key">SPC-D</span></td><td>Specialised Competencies – Digital</td></tr>
+        <tr><td>SPC-E</td><td>Specialised Competencies – Engineering</td></tr>
+        <tr><td>SPC-S</td><td>Specialised Competencies – Sciences</td></tr></tbody></table></div>
+        <p class="exn">4 rows.</p></article>
+
+      <article class="exc ex--core"><header><b>Domain</b><code>x_2317791_cms2_domain</code></header>
+        <div class="exs"><table><thead><tr><th>Code</th><th>Name</th><th>Group →</th><th>PL structure</th></tr></thead><tbody>
+        <tr><td><span class="key">CCC-PM</span></td><td>Project Management</td><td><span class="key">CCC</span></td><td>Domain then Element (Domain up to PL2)</td></tr>
+        <tr><td><span class="key">DIG-SAIE</span></td><td>Software and AI Engineering</td><td><span class="key">SPC-D</span></td><td>Element only</td></tr>
+        <tr><td>DIG-EA</td><td>Enterprise Architecture</td><td>SPC-D</td><td>Element only</td></tr></tbody></table></div>
+        <p class="exn">37 rows: 4 Cross-Cutting and 33 Specialised.</p></article>
+
+      <article class="exc ex--core"><header><b>Element</b><code>x_2317791_cms2_element</code></header>
+        <div class="exs"><table><thead><tr><th>Code</th><th>Name</th><th>Domain →</th></tr></thead><tbody>
+        <tr><td><span class="key">EL-APPDEV</span></td><td>Application Development</td><td><span class="key">DIG-SAIE</span></td></tr>
+        <tr><td>EL-SWDES</td><td>Software Design</td><td>DIG-SAIE</td></tr>
+        <tr><td><span class="key">PM-IPID</span></td><td>Integrated Programme Implementation &amp; Delivery</td><td><span class="key">CCC-PM</span></td></tr></tbody></table></div>
+        <p class="exn">17 rows. Description holds the Element Descriptor.</p></article>
+
+      <article class="exc ex--core"><header><b>PL Descriptor</b><code>x_2317791_cms2_pl_descriptor</code></header>
+        <div class="exs"><table><thead><tr><th>Applies to</th><th>Domain / Element →</th><th>PL →</th><th>Descriptor</th></tr></thead><tbody>
+        <tr><td>Domain</td><td><span class="key">CCC-PM</span></td><td>PL1</td><td class="wr">Applies the basic practices of Project Management on well-defined tasks with guidance.</td></tr>
+        <tr><td>Element</td><td><span class="key">EL-APPDEV</span></td><td><span class="key">PL3</span></td><td class="wr">Leads the delivery of application code and components for complex work and coaches others.</td></tr>
+        <tr><td>Element</td><td><span class="key">PM-IPID</span></td><td>PL3</td><td class="wr">[Placeholder] to be provided by the Domain Owner.</td></tr></tbody></table></div>
+        <p class="exn">69 rows. One row per level, never five PL columns.</p></article>
+
+      <article class="exc ex--config"><header><b>Proficiency Level</b><code>x_2317791_cms2_prof_level</code></header>
+        <div class="exs"><table><thead><tr><th>Level</th><th>PL</th><th>Label</th></tr></thead><tbody>
+        <tr><td>1</td><td>PL1</td><td>Apply</td></tr><tr><td>2</td><td><span class="key">PL2</span></td><td>Proficient</td></tr>
+        <tr><td>3</td><td><span class="key">PL3</span></td><td>Accomplish</td></tr><tr><td>4</td><td>PL4</td><td>Master</td></tr><tr><td>5</td><td>PL5</td><td>Influence</td></tr></tbody></table></div>
+        <p class="exn">5 rows. The one scale every other table points to.</p></article>
+
+      <article class="exc ex--core"><header><b>Role Profile</b><code>x_2317791_cms2_role_profile</code></header>
+        <div class="exs"><table><thead><tr><th>Code</th><th>Name</th><th>Version</th><th>From</th><th>To</th><th>Status</th></tr></thead><tbody>
+        <tr><td>RP-XD-APPDEV</td><td>Engineer – Application Development</td><td>1</td><td>2026-01-01</td><td>2026-06-30</td><td>Published (past)</td></tr>
+        <tr><td><span class="key">RP-XD-APPDEV</span></td><td>Engineer – Application Development</td><td>2</td><td>2026-07-01</td><td>–</td><td>Published</td></tr>
+        <tr><td>RP-XD-DATA</td><td>Data Analyst</td><td>1</td><td>2026-01-01</td><td>–</td><td>Published</td></tr></tbody></table></div>
+        <p class="exn">7 rows. Version 2 replaced version 1; both are kept.</p></article>
+
+      <article class="exc ex--core2 ex--wide"><header><b>Role Profile Element Requirement</b><code>x_2317791_cms2_requirement</code></header>
+        <div class="exs"><table><thead><tr><th>Role Profile →</th><th>Element →</th><th>Type</th><th>Target PL →</th></tr></thead><tbody>
+        <tr><td><span class="key">RP-XD-APPDEV</span> v2</td><td><span class="key">EL-APPDEV</span></td><td>Essential</td><td><span class="key">PL3</span></td></tr>
+        <tr><td>RP-XD-APPDEV v2</td><td>EL-SWDES</td><td>Essential</td><td>PL3</td></tr>
+        <tr><td>RP-XD-APPDEV v2</td><td><span class="key">PM-IPID</span></td><td>Complementary</td><td>PL1</td></tr>
+        <tr><td>RP-XD-APPDEV v1</td><td>EL-APPDEV</td><td>Essential</td><td>PL2</td></tr></tbody></table></div>
+        <p class="exn">One row per Element a role needs. v2 has 9 rows; v1 keeps its own 5, so the old target (PL2) is still on record.</p></article>
+
+      <article class="exc ex--ootb"><header><b>User</b><code>sys_user</code></header>
+        <div class="exs"><table><thead><tr><th>User ID</th><th>Name</th></tr></thead><tbody>
+        <tr><td><span class="key">admin</span></td><td>System Administrator</td></tr>
+        <tr><td>abel.tuter</td><td>Abel Tuter</td></tr><tr><td>beth.anglin</td><td>Beth Anglin</td></tr></tbody></table></div>
+        <p class="exn">Platform table, read only. CMS writes nothing here.</p></article>
+
+      <article class="exc ex--proto"><header><b>Role Profile Assignment</b><code>x_2317791_cms2_rp_assignment</code></header>
+        <div class="exs"><table><thead><tr><th>User →</th><th>Role Profile code</th><th>Source</th></tr></thead><tbody>
+        <tr><td><span class="key">admin</span></td><td><span class="key">RP-XD-APPDEV</span></td><td>Prototype – manual</td></tr>
+        <tr><td>abel.tuter</td><td>RP-XD-APPDEV</td><td>Prototype – manual</td></tr>
+        <tr><td>beth.anglin</td><td>RP-XD-DATA</td><td>Prototype – manual</td></tr></tbody></table></div>
+        <p class="exn">Matched by code to the version effective today, so admin gets v2.</p></article>
+
+      <article class="exc ex--proto ex--wide"><header><b>Employee Proficiency</b><code>x_2317791_cms2_proficiency</code></header>
+        <div class="exs"><table><thead><tr><th>User →</th><th>Element code</th><th>Current PL →</th><th>Source</th><th>Gap vs RP-XD-APPDEV v2</th></tr></thead><tbody>
+        <tr><td><span class="key">admin</span></td><td><span class="key">EL-APPDEV</span></td><td><span class="key">PL3</span></td><td>Prototype data</td><td class="ok">Met (PL3 vs PL3)</td></tr>
+        <tr><td>admin</td><td>EL-SWDES</td><td>PL2</td><td>Prototype data</td><td class="gap">Gap of 1 (PL2 vs PL3)</td></tr>
+        <tr><td>admin</td><td><span class="key">PM-IPID</span></td><td>PL1</td><td>Prototype data</td><td class="ok">Met (PL1 vs PL1)</td></tr>
+        <tr><td>admin</td><td>EL-DATAAN</td><td>PL2</td><td>Prototype data</td><td>Not in this role</td></tr></tbody></table></div>
+        <p class="exn">23 rows. The gap column is not stored: the page works it out by matching Element code and comparing PLs.</p></article>
     </div>
   </section>
 

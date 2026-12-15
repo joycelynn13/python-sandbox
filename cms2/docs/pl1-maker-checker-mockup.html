@@ -1,0 +1,212 @@
+<title>PL1 maker-checker upload</title>
+<meta name="claude:search" content="Clickable mock-up of awarding CCC PL1 from an in-house training attendance Excel. The maker uploads it on the standard ServiceNow Load Data screen, runs the transform into a holding batch, and a checker approves it before PL1 is written to staff records. Looks like ServiceNow platform screens: Load Data, transform summary, batch form, approval form and competency list.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eef0f6;--ink:#1d2b3a;--body:#33414f;--muted:#5f6f81;--line:#d9dee5;--soft:#f5f7fa;--hdr:#94a6f3;--pill:#eef1fd;--sub:#e8e9ec;--btn:#6170b8;--btn-dk:#4f5ea4;--met:#1b7f4c;--met-bg:#dff1e6;--min:#a45600;--min-bg:#fff0dc;--maj:#b3261e;--maj-bg:#fdeceb;--acc:#0b5cad}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Lato,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button,select,input,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--btn);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-block:16px 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.proto{background:#fff8e1;border:1px solid #f0d78a;border-radius:6px;padding:8px 12px;font-size:13px;color:#5c4400}
+.proto b{background:#5c4400;color:#fff;border-radius:3px;padding:1px 6px;margin-right:8px;font-size:11px}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0}
+.mut{color:var(--muted);font-size:15px;margin:4px 0 0;max-width:820px}
+.small{font-size:13px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font-weight:700;font-size:14px;color:var(--body);display:flex;gap:8px;align-items:center;min-height:44px}
+.tabs .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:12px;border:1px solid var(--line)}
+.tabs .who{font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;background:var(--pill);color:var(--btn-dk)}
+.tabs button[aria-selected=true]{border-color:var(--btn);color:var(--ink);box-shadow:inset 0 0 0 1px var(--btn)}
+.tabs button[aria-selected=true] .n{background:var(--btn);color:#fff;border-color:var(--btn)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.screen{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+/* Next Experience chrome, matching the instance */
+.top{background:var(--hdr);display:flex;align-items:center;gap:18px;padding:8px 16px;flex-wrap:wrap}
+.logo{width:34px;height:34px;display:grid;place-items:center;font-size:9px;font-weight:900;color:#3d2a7a;line-height:1;text-align:center}
+.logo svg{display:block;margin:0 auto 2px}
+.nav{display:flex;gap:18px;font-size:15px;color:#1b1f3b;flex-wrap:wrap}
+.pill{margin-left:auto;background:var(--pill);border:1px solid #2b2f55;border-radius:999px;padding:5px 18px;font-weight:900;font-size:15px;white-space:nowrap}
+.pill span{color:#a7a9c6;font-weight:400;margin-left:6px}
+.user{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:11px;font-weight:900;color:#3d2a7a}
+.subbar{background:var(--sub);display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:14px;border-bottom:1px solid #d5d7dd;flex-wrap:wrap}
+.back{width:32px;height:32px;border:1px solid #9aa0ad;border-radius:4px;background:#fff;display:grid;place-items:center;font-size:16px}
+.subbar .acts{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.body{padding:18px 20px 24px}
+.sbtn{background:#fff;border:1px solid #9aa0ad;border-radius:4px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--ink);min-height:36px}
+.sbtn.p{background:var(--btn);border-color:#2b2f55;color:#fff}.sbtn.p:hover{background:var(--btn-dk)}
+.sbtn.g{background:#1b7f4c;border-color:#145e38;color:#fff}
+.sbtn.d{color:var(--maj);border-color:#e0aaa6}
+.sbtn:disabled{opacity:.45;cursor:default}
+/* Load Data style form: bold labels right, controls left */
+.ld{max-width:760px;margin:0 auto;display:grid;gap:12px}
+.ld .r{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:center;font-size:14px}
+.ld .r>label,.ld .r>.l{text-align:right}
+.ld .r .l.b{font-weight:900}
+.ld .gap{height:14px}
+.rad{display:flex;align-items:center;gap:8px}
+.rad i{width:16px;height:16px;border:1px solid #6b7280;border-radius:50%;display:inline-block;position:relative;flex:none}
+.rad i.on::after{content:"";position:absolute;inset:3px;border-radius:50%;background:#1d2b3a}
+.inp{border:1px solid #9aa0ad;border-radius:4px;padding:7px 10px;background:#fff;min-height:38px;overflow-wrap:anywhere}
+.sel{display:flex;justify-content:space-between;gap:8px}
+.file{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.file .fb{border:1px solid #767676;background:#efefef;border-radius:3px;padding:2px 8px;font-size:14px}
+/* Classic form */
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.f{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.f label{text-align:right;color:var(--body)}
+.f .v{border:1px solid #c9ced6;border-radius:4px;padding:6px 9px;background:#fff;min-height:36px;overflow-wrap:anywhere}
+.f .v.ro{background:var(--soft)}
+.full{grid-column:1/-1}
+textarea.v{width:100%;min-height:70px;resize:vertical}
+.tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.t-s{background:var(--met-bg);color:var(--met)}.t-c{background:var(--min-bg);color:var(--min)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #e9ecf0;white-space:nowrap}
+th{font-size:12px;color:var(--muted);font-weight:700;background:var(--soft)}
+td.w{white-space:normal;min-width:220px}
+.rl{margin-top:18px;border-top:1px solid var(--line)}
+.rl h3{font-size:14px;margin:12px 0 6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.res{font-weight:700}.res-Valid{color:var(--met)}.res-Error{color:var(--maj)}.res-Skip{color:var(--muted)}
+.st{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.st-draft{background:#eceff3;color:var(--body)}.st-pend{background:#fff0dc;color:var(--min)}.st-ok{background:var(--met-bg);color:var(--met)}.st-no{background:var(--maj-bg);color:var(--maj)}
+.done{display:grid;gap:4px;border:1px solid var(--met-bg);background:#f3fbf6;border-radius:6px;padding:12px 14px;margin-bottom:14px}
+.done b{color:var(--met)}
+.warn{border:1px solid #f0d78a;background:#fffaf0;border-radius:6px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.bad{border:1px solid #f2c4c0;background:#fff6f5;border-radius:6px;padding:10px 14px;margin-bottom:14px;font-size:14px}
+.counts{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.next{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.filter{font-size:13px;color:var(--body);background:#eef1fd;border-radius:4px;padding:6px 10px;margin-bottom:8px;overflow-wrap:anywhere}
+.modal{border:1px solid var(--line);box-shadow:0 6px 24px rgba(0,0,0,.12);border-radius:8px;padding:14px 16px;margin:0 0 14px;max-width:560px;background:#fff;display:grid;gap:8px}
+.act{border-left:3px solid var(--line);padding:4px 0 4px 12px;font-size:14px;margin:8px 0}
+.act b{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.note{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:8px;font-size:14px}
+.note h3{margin:0;font-size:15px}
+.note ul{margin:0;padding-left:18px;display:grid;gap:5px}
+.foot{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.flow span{background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 9px}
+.flow span.on{border-color:var(--btn);background:#eef1fd;font-weight:700}
+.flow em{color:var(--muted);font-style:normal}
+@media(max-width:940px){.main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.form{grid-template-columns:minmax(0,1fr)}.f,.ld .r{grid-template-columns:minmax(0,1fr);gap:3px}.f label,.ld .r>label,.ld .r>.l{text-align:left;font-size:13px}.tabs .t{display:none}.nav{display:none}.body{padding:14px}}
+</style>
+
+<div class="wrap">
+  <div class="proto"><b>PROTOTYPE</b>Mock-up of standard ServiceNow screens plus the CMS 2.0 additions. Staff names, IDs, the course and the numbers are sample data.</div>
+  <div>
+    <h1>Award CCC PL1 from in-house training, with maker and checker</h1>
+    <p class="mut">HR TCCM uploads the attendance Excel on the standard Load Data screen. It lands in a holding batch, goes to a checker for approval, and only then is PL1 written to staff records.</p>
+  </div>
+  <div class="flow" id="flow"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="main">
+    <div><div class="screen" id="screen" role="tabpanel"></div>
+      <div class="foot"><button class="sbtn" id="prev">← Previous</button><button class="sbtn p" id="nxt">Next →</button></div></div>
+    <aside class="note" id="note"></aside>
+  </div>
+</div>
+
+<script>
+{
+const BAT='BAT0001004', ISET='ISET0010057', FILE='CCC_PM_InHouse_Training_Nov2026.xlsx';
+const COURSE={code:'CCC-PM-101',name:'Project Management Essentials (in-house)',dom:'Project Management',pl:1};
+const MAKER='Aisha Tan (HR TCCM)', CHECKER='Daniel Koh (HR TCCM Checker)';
+// employee no, name, date attended, current PL in the Domain (-1 = not found)
+const RAW=[['S1023451','Tan Wei Ming','2026-11-14',0],['S1034872','Nur Aisyah Binte Rahman','2026-11-14',0],['S1041190','Lim Jia Hui','2026-11-14',0],['S1052238','Rajesh Kumar','2026-11-14',2],['S1063015','Chua Kai Xiang','2026-11-14',0],['S1077740','Siti Nurhaliza Binte Ismail','2026-11-14',1],['S1081126','Ong Li Ting','2026-11-15',0],['S1093357','Muhammad Faris','2026-11-15',0],['S1023451','Tan Wei Ming','2026-11-14',0],['S1100492','Goh Shu Fen','2026-11-15',0],['S9999999','','2026-11-15',-1],['S1126631','Priya Devi','2026-11-15',0]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const seen=new Set();
+const LINES=RAW.map(([id,nm,d,cur],i)=>{let r,c;
+  if(cur<0){r='Error';c='Employee number not found'}
+  else if(seen.has(id)){r='Skip';c='Duplicate row – already in this batch'}
+  else if(cur>=COURSE.pl){r='Skip';c=`Already holds PL${cur} – not changed`}
+  else{r='Valid';c='Will be awarded PL1'}
+  seen.add(id);return {n:i+1,id,nm:nm||'—',d,r,c}});
+const valid=LINES.filter(l=>l.r==='Valid'),errs=LINES.filter(l=>l.r==='Error'),skips=LINES.filter(l=>l.r==='Skip');
+
+let tab=0,loaded=false,transformed=false,status='draft',decision='',rejOpen=false,rejReason='',excludeErr=true;
+const T=t=>t==='s'?'<span class="tag t-s">Standard</span>':'<span class="tag t-c">Custom</span>';
+const field=(l,v,ro,full)=>`<div class="f${full?' full':''}"><label>${l}</label><div class="v${ro?' ro':''}">${v}</div></div>`;
+const stLbl={draft:['Draft','st-draft'],pend:['Pending approval','st-pend'],ok:['Approved – PL1 applied','st-ok'],no:['Rejected','st-no']};
+const pillSt=()=>`<span class="st ${stLbl[status][1]}">${stLbl[status][0]}</span>`;
+const chrome=(title,sub,acts,who)=>`<div class="top"><div class="logo"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M2 1l14 12M16 1L2 13M9 0v14" stroke="#3d2a7a" stroke-width="1.6"/></svg>HTX</div><nav class="nav"><span>All</span><span>Favorites</span><span>History</span><span>Workspaces</span><span>Admin</span></nav><div class="pill">${title}<span>☆</span></div><div class="user" title="${esc(who)}">${who.split(' ').slice(0,2).map(w=>w[0]).join('')}</div></div><div class="subbar"><span class="back">‹</span><span>${sub}</span>${acts?`<span class="acts">${acts}</span>`:''}</div>`;
+const lineRows=list=>list.map(l=>`<tr><td>${l.n}</td><td>${esc(l.id)}</td><td>${esc(l.nm)}</td><td>${l.d}</td><td class="res res-${l.r}">${l.r==='Skip'?'Skipped':l.r}</td><td class="w">${esc(l.c)}</td></tr>`).join('');
+const lineTable=list=>`<div class="scroll"><table><thead><tr><th>Row</th><th>Employee no.</th><th>Name</th><th>Attended</th><th>Result</th><th>Reason</th></tr></thead><tbody>${lineRows(list)}</tbody></table></div>`;
+
+const SCREENS=[
+ {t:'Load Data',who:'Maker',note:()=>`<h3>1 · Maker uploads the Excel</h3><ul><li>${T('s')} The same <b>Load Data</b> screen you use today. Nothing on it is built by CMS 2.0.</li><li>${T('c')} One import table, <b>CMS PL1 Training Attendance</b>, created once. Columns: Employee no., Course code, Date attended.</li><li>Nothing is awarded here. Rows only land in the import table.</li><li>The maker needs the platform's import roles to see this screen.</li></ul>`,
+  html:()=>chrome('Load Data','Load Data','',MAKER)+`<div class="body"><div class="ld">
+   <div class="r"><span class="l b">Import set table</span><span class="rad"><i></i>Create table</span></div>
+   <div class="r"><span></span><span class="rad"><i class="on"></i>Existing table</span></div>
+   <div class="r"><label>Import set table</label><div class="inp sel"><span>CMS PL1 Training Attendance [x_2317791_cms2_imp_pl1_attend]</span><span>⌄</span></div></div>
+   <div class="gap"></div>
+   <div class="r"><span class="l b">Source of the import</span><span class="rad"><i class="on"></i>File</span></div>
+   <div class="r"><span></span><span class="rad"><i></i>Data source</span></div>
+   <div class="r"><label>File</label><span class="file"><span class="fb">Choose File</span><span>${FILE}</span></span></div>
+   <div class="r"><label>Sheet number</label><div class="inp">1</div></div>
+   <div class="r"><label>Header row</label><div class="inp">1</div></div>
+   <div class="r"><span></span><span><button class="sbtn p" data-a="load">Submit</button></span></div>
+   ${loaded?`<div class="r"><span></span><div class="done"><b>✓ Loading completed</b><span>${RAW.length} rows loaded into import set ${ISET}.</span><div class="next"><a href="#" data-go="1">Run Transform →</a></div></div></div>`:''}
+  </div></div>`},
+ {t:'Run Transform',who:'Maker',note:()=>`<h3>2 · Maker runs the transform</h3><ul><li>${T('s')} <b>Run Transform</b> and the summary are standard.</li><li>${T('c')} The Transform Map writes to <b>PL Award Batch Line</b> (holding), <b>not</b> to staff competency records.</li><li>${T('c')} <b>onStart</b> script creates batch <b>${BAT}</b>. A row script matches each employee number and flags it. <b>onComplete</b> decides the next step:</li><li>All rows valid → batch goes straight to <b>Pending approval</b>.<br>Any error → batch stays <b>Draft</b> and the maker is told to review it.</li></ul>`,
+  html:()=>chrome('Load Data','Table Transform Map › Run Transform',transformed?'':`<button class="sbtn p" data-a="tx">Transform</button>`,MAKER)+`<div class="body">
+   ${transformed?`<div class="done"><b>✓ Transformation complete</b><div class="counts"><span>Rows <b style="color:var(--ink)">${LINES.length}</b></span><span>Valid <b>${valid.length}</b></span><span>Skipped <b style="color:var(--muted)">${skips.length}</b></span><span>Errors <b style="color:var(--maj)">${errs.length}</b></span></div>
+   <span>Batch <b style="color:var(--ink)">${BAT}</b> created. It has ${errs.length} error row${errs.length>1?'s':''}, so it is in <b style="color:var(--ink)">Draft</b> for you to review.</span><div class="next"><a href="#" data-go="2">Open batch ${BAT} →</a></div></div>`:''}
+   <div class="form">${field('Import set',ISET,true)}${field('Source table','CMS PL1 Training Attendance',true)}${field('Transform map','PL1 Training Attendance → PL Award Batch Line',true,true)}${field('Rows',RAW.length,true)}${field('State',transformed?'Processed':'Loaded',true)}</div></div>`},
+ {t:'Review batch',who:'Maker',note:()=>`<h3>3 · Maker checks and submits</h3><ul><li>${T('c')} <b>PL Award Batch</b> is a CMS 2.0 table (built on Task), shown on a standard form with the lines as a related list.</li><li>Error rows are listed so the maker can fix the Excel and reload, or submit without them.</li><li>${T('s')} <b>Submit for approval</b> is a UI Action. It locks the batch and starts the approval flow.</li><li>A file with no errors skips this step.</li></ul>`,
+  html:()=>chrome('PL Award Batch',`PL Award Batch · ${BAT}`,status==='draft'?`<button class="sbtn">Update</button><button class="sbtn d" data-a="discard">Discard batch</button><button class="sbtn p" data-a="submit">Submit for approval</button>`:'',MAKER)+`<div class="body">
+   ${status==='draft'&&errs.length?`<div class="warn"><b>${errs.length} row cannot be matched to a staff record.</b> Fix the Excel and load again, or submit without ${errs.length>1?'them':'it'}. Only <b>Valid</b> rows will be awarded.</div>`:''}
+   ${status==='pend'?`<div class="done"><b>✓ Submitted for approval</b><span>Sent to the HR TCCM Checker group. You can no longer edit this batch.</span><div class="next"><a href="#" data-go="3">Open as checker →</a></div></div>`:''}
+   ${status==='discard'?'':''}
+   <div class="form">${field('Number',BAT,true)}${field('Status',pillSt(),true)}${field('Course',`${COURSE.code} · ${esc(COURSE.name)}`,true)}${field('Award','PL1 · '+COURSE.dom+' (CCC)',true)}${field('Maker',esc(MAKER),true)}${field('Checker',status==='draft'?'Assigned on submit':'HR TCCM Checker group',true)}${field('Source file','📎 '+FILE,true)}${field('Import set',ISET,true)}${field('Valid / skipped / errors',`${valid.length} / ${skips.length} / ${errs.length}`,true,true)}</div>
+   <div class="rl"><h3>PL Award Batch Lines (${LINES.length})</h3>${lineTable(LINES)}</div></div>`},
+ {t:'Approve',who:'Checker',note:()=>`<h3>4 · Checker approves or rejects</h3><ul><li>${T('s')} A standard <b>Approval</b> record created by <b>Flow Designer</b> (Ask for Approval). It shows up in the checker's My Approvals list and email.</li><li>The maker can't approve their own batch. The flow leaves them out of the approver list.</li><li>${T('s')} Rejecting needs a comment, which goes back to the maker.</li><li>Nothing has been written to staff records yet.</li></ul>`,
+  html:()=>{
+   if(status==='draft')return chrome('Approval','Approval','',CHECKER)+`<div class="body"><div class="warn">No approval yet. The maker must submit ${BAT} first (step 3).</div><button class="sbtn" data-go="2">Go to step 3</button></div>`;
+   const open=status==='pend';
+   return chrome('Approval',`Approval for ${BAT}`,open?`<button class="sbtn d" data-a="rej">Reject</button><button class="sbtn g" data-a="ok">Approve</button>`:'',CHECKER)+`<div class="body">
+   ${rejOpen?`<div class="modal" role="dialog" aria-label="Reject"><b>Reject ${BAT}?</b><span class="small">Your comment is sent to the maker. Nothing is written to staff records.</span><textarea class="v" id="rr" placeholder="Reason">${esc(rejReason||'Attendance for 15 Nov not signed off by the trainer. Please confirm and reload.')}</textarea><span><button class="sbtn" data-a="rejno">Cancel</button> <button class="sbtn d" data-a="rejyes">Reject</button></span></div>`:''}
+   ${status==='ok'?`<div class="done"><b>✓ Approved</b><span>The flow awarded PL1 to ${valid.length} staff. <a href="#" data-go="4">See the records →</a></span></div>`:''}
+   ${status==='no'?`<div class="bad"><b>Rejected.</b> Batch ${BAT} is closed and nothing was written. The maker has been notified. <a href="#" data-go="4">See result →</a></div>`:''}
+   <div class="form">${field('Approver',esc(CHECKER),true)}${field('State',open?'Requested':status==='ok'?'Approved':'Rejected',true)}${field('Approving',`PL Award Batch ${BAT}`,true)}${field('Requested by',esc(MAKER),true)}${field('Summary',`Award PL1 · ${COURSE.dom} (CCC) to <b>${valid.length}</b> staff for ${COURSE.code}. ${skips.length} skipped, ${errs.length} error excluded.`,true,true)}</div>
+   <div class="rl"><h3>Staff to be awarded PL1 (${valid.length})</h3>${lineTable(valid)}</div>
+   <div class="rl"><h3>Not included (${skips.length+errs.length})</h3>${lineTable([...skips,...errs])}</div>
+   <div class="rl"><h3>Activity</h3><div class="act"><b>${esc(MAKER)} · submitted</b>Batch submitted for approval.</div>${status==='no'?`<div class="act"><b>${esc(CHECKER)} · rejected</b>${esc(rejReason)}</div>`:''}${status==='ok'?`<div class="act"><b>${esc(CHECKER)} · approved</b>Checked against the trainer's attendance sheet.</div>`:''}</div></div>`}},
+ {t:'Result',who:'System',note:()=>`<h3>5 · What changes</h3><ul><li>${T('s')} <b>Flow Designer</b>, approved branch: For Each valid line → create or update the staff member's competency record, then mark the line Applied.</li><li>${T('c')} Each record keeps <b>Source = Training</b>, the course and <b>Batch ${BAT}</b>, so it is traceable.</li><li>${T('c')} <b>Reverse batch</b> (admin only) switches these records off if a batch was approved by mistake. Nothing is deleted.</li><li>If rejected, this list is empty and the batch is closed.</li></ul><p class="small">Open decision: record CCC PL1 once at Domain level (shown here) or on every Element in the Domain.</p>`,
+  html:()=>chrome('Competency Records',`Competency Records · Batch ${BAT}`,status==='ok'?'<button class="sbtn d">Reverse batch</button>':'',CHECKER)+`<div class="body">
+   ${status==='ok'?`<div class="filter">Batch = ${BAT} &gt; Source = Training</div><div class="scroll"><table><thead><tr><th>Staff</th><th>Domain</th><th>PL</th><th>Source</th><th>Course</th><th>As of</th><th>Batch</th><th>Active</th></tr></thead><tbody>${valid.map(l=>`<tr><td>${esc(l.nm)}</td><td>${COURSE.dom}</td><td>PL1</td><td>Training</td><td>${COURSE.code}</td><td>${l.d}</td><td>${BAT}</td><td>true</td></tr>`).join('')}</tbody></table></div><p class="small" style="margin-top:12px">Each staff member gets a notification, and PL1 shows on their My Competencies card.</p>`
+   :status==='no'?`<div class="bad"><b>No records were created.</b> ${BAT} was rejected: “${esc(rejReason)}”. The maker fixes the file and uploads a new batch.</div>`
+   :`<div class="warn">No records yet. PL1 is written only after the checker approves (step 4).</div>`}</div>`}];
+
+function flowBar(){const steps=[['Excel uploaded',loaded],['Batch created',transformed],['Pending approval',status!=='draft'],[status==='no'?'Rejected':'Approved',status==='ok'||status==='no'],['PL1 written',status==='ok']];
+  document.getElementById('flow').innerHTML=steps.map(([s,on],i)=>`${i?'<em>→</em>':''}<span class="${on?'on':''}">${on?'✓ ':''}${s}</span>`).join('')+(decision||status!=='draft'||loaded?' <button class="sbtn" data-a="reset" style="margin-left:6px">Start again</button>':'');}
+function render(){
+  document.getElementById('tabs').innerHTML=SCREENS.map((s,i)=>`<button role="tab" aria-selected="${i===tab}" data-t="${i}"><span class="n">${i+1}</span><span class="t">${s.t}</span><span class="who">${s.who}</span></button>`).join('');
+  const s=SCREENS[tab];
+  document.getElementById('screen').innerHTML=s.html();
+  document.getElementById('note').innerHTML=s.note();
+  document.getElementById('prev').disabled=tab===0;document.getElementById('nxt').disabled=tab===SCREENS.length-1;
+  flowBar();
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-t],[data-go],[data-a],#prev,#nxt');if(!t)return;e.preventDefault();
+  if(t.dataset.t)tab=+t.dataset.t;if(t.dataset.go)tab=+t.dataset.go;
+  if(t.id==='prev')tab=Math.max(0,tab-1);if(t.id==='nxt')tab=Math.min(SCREENS.length-1,tab+1);
+  const a=t.dataset.a;
+  if(a==='load')loaded=true;
+  if(a==='tx'){loaded=true;transformed=true}
+  if(a==='submit'){loaded=transformed=true;status='pend'}
+  if(a==='discard'){tab=0;loaded=transformed=false;status='draft'}
+  if(a==='ok'){status='ok';decision='ok'}
+  if(a==='rej')rejOpen=true;if(a==='rejno')rejOpen=false;
+  if(a==='rejyes'){const v=document.getElementById('rr');rejReason=(v&&v.value.trim())||'Rejected by checker';status='no';decision='no';rejOpen=false}
+  if(a==='reset'){tab=0;loaded=transformed=false;status='draft';decision='';rejOpen=false;rejReason=''}
+  // walking forward with Next fills in the earlier steps so every screen has content
+  if(t.id==='nxt'||t.dataset.t||t.dataset.go){if(tab>=1)loaded=true;if(tab>=2)transformed=true}
+  render()});
+render();
+}
+</script>

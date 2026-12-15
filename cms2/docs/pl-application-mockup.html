@@ -101,7 +101,6 @@ function errors(){const e={},cur=S.comp?COMP[S.comp][3]:0;
   if(!S.comp)e.comp='Choose a competency.';
   if(!S.target)e.target='Choose the level you are applying for.';else if(S.comp&&+S.target<=cur)e.target=`Choose a level above your current PL${cur}.`;
   if(S.stmt.trim().length<30)e.stmt='Describe your evidence in at least a few sentences.';
-  if(S.m==='resub'&&!S.added.length)e.files='A resubmission needs at least one new file that answers the feedback.';
   if(S.reuse.filter(Boolean).length+S.added.length===0)e.files='Attach at least one piece of evidence.';
   if(!S.decl)e.decl='Confirm the declaration.';return e}
 function render(){
@@ -139,7 +138,7 @@ function render(){
      ${p?`<div class="field"><span class="l">Reuse evidence from ${p.no}</span><span class="hint">${S.m==='resub'?'All files are ticked. Untick any that did not help your case.':'Untick anything not relevant to the higher level.'} Copies are attached; ${p.no} is not changed.</span>
       <ul class="files">${p.files.map((f,i)=>`<li class="${S.reuse[i]?'':'off'}"><input type="checkbox" id="r${i}" data-r="${i}" ${S.reuse[i]?'checked':''}><label class="fn" for="r${i}"><b>${esc(f[0])}</b><span class="small">${f[1]} · from ${p.no}, ${p.date}</span></label><span class="pill p-re">Reused</span></li>`).join('')}</ul></div>`
      :`<div class="field"><span class="l">Reuse earlier evidence</span><span class="hint">${S.comp==='EL-APPDEV'?'APP0001021 (PL3, approved) has 3 files you can reuse. Choose “Apply for the next level” to see them.':'No earlier applications for this competency.'}</span></div>`}
-     <div class="field"><span class="l${S.m==='resub'?' req':''}">New evidence</span>
+     <div class="field"><span class="l">New evidence</span>${S.m==='resub'?'<span class="hint">Optional. Add anything that answers the feedback.</span>':''}
       ${S.added.length?`<ul class="files">${S.added.map((f,i)=>`<li><span class="fn"><b>${esc(f)}</b><span class="small">Added now</span></span><span class="pill p-new">New</span><button type="button" class="x" data-del="${i}" aria-label="Remove ${esc(f)}">Remove</button></li>`).join('')}</ul>`:''}
       <div class="drop"><label class="btn btn2" for="fi" style="cursor:pointer">Attach files</label><input id="fi" type="file" multiple hidden><div class="small" style="margin-top:6px">PDF, Word, Excel or images, up to 10 MB each. <a href="#" data-a="sample">Add a sample file</a></div></div>
       ${e.files?`<span class="err">${e.files}</span>`:''}</div>

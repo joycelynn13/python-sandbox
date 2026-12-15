@@ -16,7 +16,8 @@ import {
 /*
  * "Apply for Domain" – standard Record Producer on the Service Catalog that creates a
  * PL Application (task). Resubmission and upgrade reuse the same producer: the link
- * carries sysparm_previous + sysparm_app_type, and variable defaults pre-fill the form.
+ * carries sysparm_previous + sysparm_app_type, and an onLoad catalog client script pre-fills
+ * the form through GlideAjax (variable defaults cannot read URL parameters in Service Portal).
  * Everything here is standard platform configuration (no custom portal widget).
  */
 

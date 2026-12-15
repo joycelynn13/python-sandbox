@@ -7,6 +7,7 @@
   <div class="cms-top">
     <div class="cms-top__main"><sp-widget widget="c.data.card"></sp-widget></div>
 
+    <div class="cms-side-col">
     <!-- Browse Role Profiles -->
     <section class="cms-side" aria-labelledby="browse-title">
       <div class="cms-eyebrow">Role Profiles</div>
@@ -14,5 +15,23 @@
       <p class="cms-muted">Compare other roles by function, job family or job title, and see their Essential and Complementary Elements.</p>
       <a class="btn btn-default" href="?id=x_2317791_cms2_role_profiles">Browse Role Profiles</a>
     </section>
+
+    <!-- Apply for Domain (standard Record Producer) -->
+    <section class="cms-side" aria-labelledby="apply-title">
+      <div class="cms-eyebrow">Proficiency Levels</div>
+      <h2 id="apply-title">Apply for Domain</h2>
+      <p class="cms-muted">Apply to be assessed at a higher PL for an Element. Track your applications in My Requests.</p>
+      <div class="cms-latest" ng-if="c.data.latest">
+        <div class="cms-latest__head">
+          <a ng-href="?id=standard_ticket&table=x_2317791_cms2_pl_application&sys_id={{c.data.latest.sys_id}}">{{c.data.latest.number}}</a>
+          <span class="cms-pill" ng-class="'cms-pill--' + c.data.latest.status">{{c.data.latest.status_label}}</span>
+        </div>
+        <div class="cms-latest__desc">{{c.data.latest.short_description}}</div>
+        <a class="cms-latest__action" ng-if="c.data.latest.next_url" ng-href="{{c.data.latest.next_url}}">{{c.data.latest.next_label}}</a>
+      </div>
+      <a class="btn btn-primary" ng-href="?id=sc_cat_item&sys_id={{c.data.producer}}">Apply for Domain</a>
+      <a class="btn btn-link" href="?id=my_requests">My Requests</a>
+    </section>
+    </div>
   </div>
 </div>

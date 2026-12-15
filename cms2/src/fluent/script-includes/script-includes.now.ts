@@ -19,3 +19,12 @@ ScriptInclude({
     script: Now.include('../../script-includes/CmsAdminActions.js'),
     accessibleFrom: 'package_private',
 })
+
+ScriptInclude({
+    $id: Now.ID['si_cms_apply_api'],
+    name: 'CmsApplyApi',
+    description: 'Apply for Domain record producer support: current PL, resubmission/upgrade pre-fill, evidence reuse (client-callable).',
+    script: Now.include('../../script-includes/CmsApplyApi.js'),
+    clientCallable: true,
+    accessibleFrom: 'public',
+})

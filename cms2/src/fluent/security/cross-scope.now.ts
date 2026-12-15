@@ -19,6 +19,10 @@ import { CrossScopePrivilege } from '@servicenow/sdk/core'
  * | Glide API: string utilities        | execute | gs.generateGUID() for unique fixture version numbers       |
  * | StepResult.setOutputMessage        | execute | ATF step result messages                                   |
  * | sys_app_application, sys_app_module | read   | T09 verifies the CMS menu/modules are hidden from employees |
+ * | --- Apply for Domain (PL Application) ---                                                              |
+ * | sc_cat_item_producer               | read    | find the Apply for Domain producer for resubmit/upgrade links |
+ * | sys_attachment                     | read    | list an earlier application's evidence for reuse            |
+ * | GlideSysAttachment.getContentStream / writeContentStream | execute | copy the chosen evidence files |
  *
  * Script-API privileges (target type "scriptable") are how the platform's
  * runtime access tracking records use of global APIs from a scope; they grant
@@ -131,4 +135,40 @@ CrossScopePrivilege({
     targetName: 'sys_app_module',
     targetScope: 'global',
     targetType: 'sys_db_object',
+})
+
+CrossScopePrivilege({
+    $id: Now.ID['csp_producer_read'],
+    operation: 'read',
+    status: 'allowed',
+    targetName: 'sc_cat_item_producer',
+    targetScope: 'global',
+    targetType: 'sys_db_object',
+})
+
+CrossScopePrivilege({
+    $id: Now.ID['csp_attachment_read'],
+    operation: 'read',
+    status: 'allowed',
+    targetName: 'sys_attachment',
+    targetScope: 'global',
+    targetType: 'sys_db_object',
+})
+
+CrossScopePrivilege({
+    $id: Now.ID['csp_gsa_get_stream'],
+    operation: 'execute',
+    status: 'allowed',
+    targetName: 'GlideSysAttachment.getContentStream',
+    targetScope: 'global',
+    targetType: 'scriptable',
+})
+
+CrossScopePrivilege({
+    $id: Now.ID['csp_gsa_write_stream'],
+    operation: 'execute',
+    status: 'allowed',
+    targetName: 'GlideSysAttachment.writeContentStream',
+    targetScope: 'global',
+    targetType: 'scriptable',
 })

@@ -123,3 +123,12 @@ Acl({ $id: Now.ID['acl_prof_read_admin'], type: 'record', table: 'x_2317791_cms2
 Acl({ $id: Now.ID['acl_prof_create'], type: 'record', table: 'x_2317791_cms2_proficiency', operation: 'create', roles: [cmsAdmin] })
 Acl({ $id: Now.ID['acl_prof_write'], type: 'record', table: 'x_2317791_cms2_proficiency', operation: 'write', roles: [cmsAdmin] })
 Acl({ $id: Now.ID['acl_prof_delete'], type: 'record', table: 'x_2317791_cms2_proficiency', operation: 'delete', roles: [cmsAdmin] })
+
+// ---------------------------------------------------------------- PL Application (task)
+// Officers create applications and read their own; admins manage all.
+Acl({ $id: Now.ID['acl_app_read_own'], type: 'record', table: 'x_2317791_cms2_pl_application', operation: 'read', roles: [cmsUser], condition: 'applicantDYNAMIC90d1921e5f510100a9ad2572f2b477fe^EQ', description: 'Officers read their own PL Applications.' })
+Acl({ $id: Now.ID['acl_app_create'], type: 'record', table: 'x_2317791_cms2_pl_application', operation: 'create', roles: [cmsUser], description: 'Officers submit PL Applications through Apply for Domain.' })
+Acl({ $id: Now.ID['acl_app_write_own'], type: 'record', table: 'x_2317791_cms2_pl_application', operation: 'write', roles: [cmsUser], condition: 'applicantDYNAMIC90d1921e5f510100a9ad2572f2b477fe^active=true^EQ', description: 'Officers add comments to their own open applications.' })
+Acl({ $id: Now.ID['acl_app_read_admin'], type: 'record', table: 'x_2317791_cms2_pl_application', operation: 'read', roles: [cmsAdmin] })
+Acl({ $id: Now.ID['acl_app_write_admin'], type: 'record', table: 'x_2317791_cms2_pl_application', operation: 'write', roles: [cmsAdmin] })
+Acl({ $id: Now.ID['acl_app_delete'], type: 'record', table: 'x_2317791_cms2_pl_application', operation: 'delete', roles: [cmsAdmin] })

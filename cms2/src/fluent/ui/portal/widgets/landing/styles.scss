@@ -11,3 +11,14 @@ $accent: #0b5cad; $accent-tint: #e3eefb; $ink: #1d2b3a; $body: #33414f; $muted: 
 
 .cms-side { background: #fff; border: 1px solid $line; border-radius: 8px; padding: 16px 18px; }
 .cms-side h2 { font-size: 20px; margin: 4px 0 8px; }
+
+.cms-side-col { display: grid; gap: 16px; }
+.cms-side .btn-link { margin-top: 6px; padding-left: 8px; }
+.cms-latest { border: 1px solid $line; border-radius: 6px; padding: 10px 12px; margin: 4px 0 10px; background: #f7f9fb; }
+.cms-latest__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cms-latest__head a { font-weight: 700; color: $accent; }
+.cms-latest__desc { color: $body; margin-top: 2px; }
+.cms-latest__action { display: inline-block; margin-top: 6px; font-weight: 700; color: $accent; }
+.cms-pill { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 9px; background: $accent-tint; color: $accent; }
+.cms-pill--rejected { background: #fdecea; color: #a52a1f; }
+.cms-pill--approved { background: #e6f4ea; color: #1e6b34; }

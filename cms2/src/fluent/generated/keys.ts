@@ -5,6 +5,30 @@ declare global {
         namespace Internal {
             interface Keys extends KeysRegistry {
                 explicit: {
+                    acl_app_create: {
+                        table: 'sys_security_acl'
+                        id: '4a91f0a2d9fd44bcace37fe709916b29'
+                    }
+                    acl_app_delete: {
+                        table: 'sys_security_acl'
+                        id: 'f3b2a7d73e5a408abd88f49b830374ef'
+                    }
+                    acl_app_read_admin: {
+                        table: 'sys_security_acl'
+                        id: 'a2c2a752d3bd48558544a436858c7d61'
+                    }
+                    acl_app_read_own: {
+                        table: 'sys_security_acl'
+                        id: '9ba8a994ed754e2db74ea2e06028a14c'
+                    }
+                    acl_app_write_admin: {
+                        table: 'sys_security_acl'
+                        id: '7d78b6e787f04daa80d47726d51bb4ec'
+                    }
+                    acl_app_write_own: {
+                        table: 'sys_security_acl'
+                        id: '9a4c5c88d0de4ebf89bfadde1e4d7ce9'
+                    }
                     acl_dom_create: {
                         table: 'sys_security_acl'
                         id: 'fc336adb128046d782383a5aaae7ea3e'
@@ -225,6 +249,14 @@ declare global {
                         table: 'sys_module'
                         id: '2632ad53af5c4774aa54f1cc4a4e72ae'
                     }
+                    br_app_before_insert: {
+                        table: 'sys_script'
+                        id: '346396b3a0d540b19e1fd2404c349c7b'
+                    }
+                    br_app_outcome: {
+                        table: 'sys_script'
+                        id: '55704e71164f43899f2f8c72f36079a6'
+                    }
                     br_comp_group_after: {
                         table: 'sys_script'
                         id: '5a236ce077d647d1a187f530bb7126d7'
@@ -306,6 +338,14 @@ declare global {
                         table: 'sys_script'
                         id: 'a6f6123106c74a66a635e909ed65cc23'
                         deleted: true
+                    }
+                    ccs_apply_current_level: {
+                        table: 'catalog_script_client'
+                        id: 'f4f4fba3f1fd448ca25c3e73c5bd8f55'
+                    }
+                    ccs_apply_prefill: {
+                        table: 'catalog_script_client'
+                        id: 'cca1ea4765064d1188a6a83664806625'
                     }
                     cms2_admin_dashboard: {
                         table: 'par_dashboard'
@@ -582,6 +622,10 @@ declare global {
                         table: 'sys_scope_privilege'
                         id: 'd75f1a0dfc184ed1bd2e7971a931b5ce'
                     }
+                    csp_attachment_read: {
+                        table: 'sys_scope_privilege'
+                        id: 'f812f06f8345571051079430ceaad346'
+                    }
                     csp_gr_insert: {
                         table: 'sys_scope_privilege'
                         id: 'aa0922edaead446aafbe622c50bef620'
@@ -597,6 +641,18 @@ declare global {
                     csp_grs_getvalue_execute: {
                         table: 'sys_scope_privilege'
                         id: 'f1c9ec35c6544975a1a9f59a41eecb7d'
+                    }
+                    csp_gsa_get_stream: {
+                        table: 'sys_scope_privilege'
+                        id: 'ba1274238385571051079430ceaad329'
+                    }
+                    csp_gsa_write_stream: {
+                        table: 'sys_scope_privilege'
+                        id: 'f61274238385571051079430ceaad325'
+                    }
+                    csp_producer_read: {
+                        table: 'sys_scope_privilege'
+                        id: '7001b02f8345571051079430ceaad3a7'
                     }
                     csp_properties_execute: {
                         table: 'sys_scope_privilege'
@@ -621,6 +677,14 @@ declare global {
                     csp_user_roles: {
                         table: 'sys_scope_privilege'
                         id: '410dde767aa44b888d90002fe7241c6c'
+                    }
+                    cup_apply_new: {
+                        table: 'catalog_ui_policy'
+                        id: 'f1611d322d2f4c97a5f477adf4166cab'
+                    }
+                    cup_apply_prefilled: {
+                        table: 'catalog_ui_policy'
+                        id: 'da6b8cf21e2d48f7b32de0272d6df7b7'
                     }
                     demo_dom_ccc_pdm: {
                         table: 'x_2317791_cms2_domain'
@@ -1663,9 +1727,21 @@ declare global {
                         table: 'sys_properties'
                         id: '9526c8d03d1a4d19bd846dc7370f289e'
                     }
+                    rf_pl_application: {
+                        table: 'request_filter'
+                        id: 'a46e7bd5debb477e80fe82a57f0e839b'
+                    }
+                    rp_apply_for_domain: {
+                        table: 'sc_cat_item_producer'
+                        id: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                    }
                     si_cms_admin_actions: {
                         table: 'sys_script_include'
                         id: 'a01ead8ea45c4a4ca61bb89708592056'
+                    }
+                    si_cms_apply_api: {
+                        table: 'sys_script_include'
+                        id: '3ae1b709c401497a9f1e31b4757429a1'
                     }
                     si_cms_catalog_api: {
                         table: 'sys_script_include'
@@ -2160,6 +2236,18 @@ declare global {
                         table: 'sys_atf_step'
                         id: 'a7b801e6b74143748e562bf9f5adfbb9'
                     }
+                    tc_pl_application: {
+                        table: 'ticket_configuration'
+                        id: '41ecce8e511e4467816c0b253344a984'
+                    }
+                    ttc_pl_application_activity: {
+                        table: 'ticket_tab_configuration'
+                        id: '9b353b786f1a473d9a47a06aa4472b6f'
+                    }
+                    ttc_pl_application_attachments: {
+                        table: 'ticket_tab_configuration'
+                        id: '740d7fa261c1466dac875900d7a483b9'
+                    }
                     ua_dom_new_version: {
                         table: 'sys_ui_action'
                         id: '714d8d88bc6d4cac8794a396b7eb9a4b'
@@ -2413,6 +2501,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '039eca5b18a741e1b7e2e7b0c47df7fd'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'status'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '03cf7eaf6b944e7c8955dddd78152153'
                         key: {
@@ -2439,6 +2535,13 @@ declare global {
                         id: '042092450fab4f3982aec93342a647e2'
                         key: {
                             name: 'x_2317791_cms2.content_admin'
+                        }
+                    },
+                    {
+                        table: 'sys_db_object'
+                        id: '043c4da3851e41148c3d5182684b8ac2'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
                         }
                     },
                     {
@@ -2640,6 +2743,15 @@ declare global {
                             }
                             element: 'name'
                             position: '2'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '09f23e4a1c224972853ec71201c029e4'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'target_level'
+                            language: 'en'
                         }
                     },
                     {
@@ -2924,6 +3036,23 @@ declare global {
                         key: {
                             document_key: '8eaf536baf834370aeef42625dec868c'
                             variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '0f69de5369184a3098d74d655e2ab027'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'item_option_new'
+                        id: '0ffa7f4bb1974e20b9ff1be35244a972'
+                        key: {
+                            cat_item: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                            variable_set: 'NULL'
+                            name: 'statement'
                         }
                     },
                     {
@@ -3214,6 +3343,21 @@ declare global {
                         }
                     },
                     {
+                        table: 'question_choice'
+                        id: '1673d3ddc96c4dd9a4c9237541b1e067'
+                        key: {
+                            question: {
+                                id: '7fff26aa79d04b9aa1aed1de3bbd6f9c'
+                                key: {
+                                    cat_item: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                                    variable_set: 'NULL'
+                                    name: 'application_type'
+                                }
+                            }
+                            value: 'resubmission'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '1688e69f80eb4027836ed53760913dff'
                         key: {
@@ -3308,6 +3452,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: '17845c4612b74521bd5fc9703ecccba8'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'domain'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '17ab94562f6c4ff9a6900fd0f495a8a8'
                         key: {
@@ -3336,6 +3488,15 @@ declare global {
                         key: {
                             name: 'x_2317791_cms2_comp_group'
                             element: 'sequence'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '182958489bb34c8c802943478cb61d0c'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'applicant'
+                            language: 'en'
                         }
                     },
                     {
@@ -3570,6 +3731,14 @@ declare global {
                         key: {
                             name: 'x_2317791_cms2_requirement'
                             element: 'sequence'
+                        }
+                    },
+                    {
+                        table: 'catalog_ui_policy_action'
+                        id: '1e203b9b6729449aa955883193819533'
+                        key: {
+                            ui_policy: 'da6b8cf21e2d48f7b32de0272d6df7b7'
+                            catalog_variable: 'IO:previous_application'
                         }
                     },
                     {
@@ -3890,6 +4059,15 @@ declare global {
                             }
                             element: 'status'
                             position: '10'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '2385ca93acfd44f284f8e5e7be70a296'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'current_level'
+                            language: 'en'
                         }
                     },
                     {
@@ -4285,6 +4463,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '29bac6866cf640b6992e079c99ba8f58'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'statement'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '2a4570d6f16145dbbfbfdd706df6af5b'
                         key: {
@@ -4615,6 +4802,17 @@ declare global {
                         id: '312a433ead6b452eb8bdf745a2052a06'
                         key: {
                             name: 'x_2317791_cms2_element'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '313daaa440644f898a2d5045902079d2'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'status'
+                            value: 'sme_review'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -5127,6 +5325,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice_set'
+                        id: '3ac0be228fc44bd88558dcfe7e824d51'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'application_type'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '3ad51e7c8883426f8de9f5f275f6fb4e'
                         key: {
@@ -5340,6 +5546,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_number'
+                        id: '4073da4c21734e28bf32abb202935030'
+                        key: {
+                            category: 'x_2317791_cms2_pl_application'
+                            prefix: 'APP'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '410ddaabc9ee4cc990a0c014f4aa4cb3'
                         deleted: true
@@ -5375,6 +5589,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '41b6c3f1b1d0491587bc27eded0d8273'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'application_type'
+                            value: 'resubmission'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '41cff1b0326a46c396569969f4ea74c1'
                         key: {
@@ -5397,6 +5622,15 @@ declare global {
                             id: '6cd7e95d2c7d4a66b7f6baeb8f47bf94'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
                             field: 'script'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '42bb007d6f4a452ca33cb046e449eaab'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'NULL'
+                            language: 'en'
                         }
                     },
                     {
@@ -5437,6 +5671,17 @@ declare global {
                                 }
                             }
                             sys_domain: 'global'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: '43be03ebefbb4bbd89193ac899b90b89'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'status'
+                            value: 'withdrawn'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -5667,6 +5912,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '482fa3d646964ff996df51e26693b349'
+                        key: {
+                            sys_security_acl: 'f3b2a7d73e5a408abd88f49b830374ef'
+                            sys_user_role: {
+                                id: '4cf0c55285a84f87b0a05fb7d97765b4'
+                                key: {
+                                    name: 'x_2317791_cms2.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '487f53ce3e754d4fb1ed808b4ad23254'
                         key: {
@@ -5842,6 +6100,14 @@ declare global {
                         key: {
                             name: 'x_2317791_cms2_domain'
                             element: 'sequence'
+                        }
+                    },
+                    {
+                        table: 'catalog_ui_policy_action'
+                        id: '4a4f817ac0df4c8da4880727afc4c7e4'
+                        key: {
+                            ui_policy: 'f1611d322d2f4c97a5f477adf4166cab'
+                            catalog_variable: 'IO:evidence_reuse'
                         }
                     },
                     {
@@ -6077,6 +6343,15 @@ declare global {
                         key: {
                             test_suite: 'c202c8d9f4e046218281cb269e60c619'
                             test: '6361fbd877bd43bbafa189eb872416f3'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '4e615c26493a443d8ab800c8a4c6f4fd'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'element'
+                            language: 'en'
                         }
                     },
                     {
@@ -6484,6 +6759,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_documentation'
+                        id: '574af401630048ceb9da60b988d87d83'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'application_type'
+                            language: 'en'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '575158a061e6421aa19ee8dbd2b4c9a1'
                         key: {
@@ -6761,6 +7045,13 @@ declare global {
                         }
                     },
                     {
+                        table: 'ua_table_licensing_config'
+                        id: '5f5b1d280d8f4d4caf128adda1cc83bd'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '5fcdb9621482416d93466be465d833c3'
                         key: {
@@ -6846,6 +7137,15 @@ declare global {
                         key: {
                             document_key: '2185790ed6dd467d9b286e1d15811cfe'
                             variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'item_option_new'
+                        id: '6148ec75136b47a79659de324ddaf91e'
+                        key: {
+                            cat_item: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                            variable_set: 'NULL'
+                            name: 'intro'
                         }
                     },
                     {
@@ -7449,6 +7749,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '6c0f86c521254510a899217157292dc4'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'status'
+                            value: 'rejected'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '6c21c410956442babbd8a9719a7365b7'
                         key: {
@@ -7668,6 +7979,14 @@ declare global {
                                     name: 'x_2317791_cms2.user'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '72ba3bc9dd3447b4a711a423e499043d'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'application_type'
                         }
                     },
                     {
@@ -7917,6 +8236,15 @@ declare global {
                             value: 'published'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'item_option_new'
+                        id: '774386f8f316467a9fd5d0b1952a6cd3'
+                        key: {
+                            cat_item: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                            variable_set: 'NULL'
+                            name: 'domain'
                         }
                     },
                     {
@@ -8371,6 +8699,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'item_option_new'
+                        id: '7fff26aa79d04b9aa1aed1de3bbd6f9c'
+                        key: {
+                            cat_item: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                            variable_set: 'NULL'
+                            name: 'application_type'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '801e1addca88486ebcd4d529a20bd78c'
                         key: {
@@ -8559,6 +8896,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: '836c52820224428ebfa4eadc6458642c'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'application_type'
+                            value: 'new'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_ui_section'
                         id: '83ebab2f3b974a548207049311ee681c'
                         deleted: true
@@ -8594,6 +8942,15 @@ declare global {
                                     name: 'x_2317791_cms2.content_admin'
                                 }
                             }
+                        }
+                    },
+                    {
+                        table: 'item_option_new'
+                        id: '8579e5a3134c43cd8c19c08421df9cec'
+                        key: {
+                            cat_item: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                            variable_set: 'NULL'
+                            name: 'current_level'
                         }
                     },
                     {
@@ -8824,6 +9181,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'item_option_new'
+                        id: '8a16e3ce487b4ca8a9031de1348b5c75'
+                        key: {
+                            cat_item: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                            variable_set: 'NULL'
+                            name: 'previous_application'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '8aa48a4e0cb74f6688911acee4b17624'
                         key: {
@@ -9000,6 +9366,14 @@ declare global {
                             }
                             element: 'sme'
                             position: '7'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '8d539cdbbd96456d910cc7454527b5a9'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'statement'
                         }
                     },
                     {
@@ -9404,6 +9778,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'item_option_new'
+                        id: '95520968436446e3b36c20e0253cfabd'
+                        key: {
+                            cat_item: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                            variable_set: 'NULL'
+                            name: 'element'
+                        }
+                    },
+                    {
                         table: 'sys_ui_form_section'
                         id: '956f141bb9884a63959d2ded5db94f4f'
                         key: {
@@ -9573,6 +9956,14 @@ declare global {
                         key: {
                             name: 'x_2317791_cms2_rp_assignment'
                             element: 'active'
+                        }
+                    },
+                    {
+                        table: 'sys_dictionary'
+                        id: '999b25405dc84d69ada3fa0875fe89f7'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'applicant'
                         }
                     },
                     {
@@ -9870,6 +10261,15 @@ declare global {
                         }
                     },
                     {
+                        table: 'item_option_new'
+                        id: '9e6e9fe5a8b24a32bf2a9d76bed1b48e'
+                        key: {
+                            cat_item: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                            variable_set: 'NULL'
+                            name: 'target_level'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '9ea9adde36f8484e82aa2b7879e28fc3'
                         key: {
@@ -9901,6 +10301,15 @@ declare global {
                         key: {
                             name: 'x_2317791_cms2_prof_level'
                             element: 'display_name'
+                            language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: '9f75c2347a474b1089463fe66d799866'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'previous_application'
                             language: 'en'
                         }
                     },
@@ -10538,6 +10947,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: 'a914df0d30ce4d408fce1a8833dfb124'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'current_level'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: 'a925dda39b3548aa861cc661637b071b'
                         key: {
@@ -10603,6 +11020,15 @@ declare global {
                         key: {
                             test_suite: 'c202c8d9f4e046218281cb269e60c619'
                             test: '0b790629dad74bd786745c328b1bc487'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'aa9d79eea3084678a07ecdff7437114b'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'domain'
+                            language: 'en'
                         }
                     },
                     {
@@ -10708,6 +11134,19 @@ declare global {
                             }
                             element: 'supersedes'
                             position: '5'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'aca76136a8874df6980e4326efdd6231'
+                        key: {
+                            sys_security_acl: '9ba8a994ed754e2db74ea2e06028a14c'
+                            sys_user_role: {
+                                id: '0a6d7362df87496cb747d732eee6ddfe'
+                                key: {
+                                    name: 'x_2317791_cms2.user'
+                                }
+                            }
                         }
                     },
                     {
@@ -10880,6 +11319,21 @@ declare global {
                         key: {
                             document_key: 'f19b8a393bd843ce9549cbca8b18f349'
                             variable: '989d9e235324220002c6435723dc3484'
+                        }
+                    },
+                    {
+                        table: 'question_choice'
+                        id: 'b3988f1a28594201ae856fe9f2022c84'
+                        key: {
+                            question: {
+                                id: '7fff26aa79d04b9aa1aed1de3bbd6f9c'
+                                key: {
+                                    cat_item: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                                    variable_set: 'NULL'
+                                    name: 'application_type'
+                                }
+                            }
+                            value: 'new'
                         }
                     },
                     {
@@ -11520,6 +11974,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'catalog_ui_policy_action'
+                        id: 'c1432af139b04c34841df0dc6eba997d'
+                        key: {
+                            ui_policy: 'f1611d322d2f4c97a5f477adf4166cab'
+                            catalog_variable: 'IO:previous_application'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'c1519d4ea1a840daa4de70d2834dea17'
                         key: {
@@ -11681,6 +12143,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'catalog_ui_policy_action'
+                        id: 'c2fa801f6e724d8d86d65b7bee0d3f1a'
+                        key: {
+                            ui_policy: 'da6b8cf21e2d48f7b32de0272d6df7b7'
+                            catalog_variable: 'IO:element'
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: 'c30da0d7b6a542b1863f45e3db535ae9'
                         key: {
@@ -11732,6 +12202,14 @@ declare global {
                             }
                             element: '.split'
                             position: '4'
+                        }
+                    },
+                    {
+                        table: 'sys_choice_set'
+                        id: 'c3d05fc0a1a740d9b36276df0def34b9'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'status'
                         }
                     },
                     {
@@ -11977,6 +12455,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'c75c0cb5b27f4e2b80814a98670ee366'
+                        key: {
+                            sys_security_acl: '7d78b6e787f04daa80d47726d51bb4ec'
+                            sys_user_role: {
+                                id: '4cf0c55285a84f87b0a05fb7d97765b4'
+                                key: {
+                                    name: 'x_2317791_cms2.admin'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'c77d7e28e29043708767912fd06ba578'
                         key: {
@@ -12071,6 +12562,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: 'c9c9dceb9b9141afae50694e7081c54c'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'status'
+                            value: 'ro_review'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: 'c9cb3992b77048a0b692c04f30c26a04'
                         key: {
@@ -12099,6 +12601,14 @@ declare global {
                             name: 'x_2317791_cms2_role_profile'
                             element: 'name'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sc_cat_item_catalog'
+                        id: 'cad96b4326c64dd599cc5d6892f74ef2'
+                        key: {
+                            sc_cat_item: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                            sc_catalog: 'e0d08b13c3330100c8b837659bba8fb4'
                         }
                     },
                     {
@@ -12156,6 +12666,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: 'ccef723dc8484f48b3b164e7ce544f44'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'previous_application'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'cd0f610f28b44f7a9ddea20495c01b04'
                         key: {
@@ -12189,6 +12707,14 @@ declare global {
                         key: {
                             name: 'x_2317791_cms2_prof_level'
                             element: 'description'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: 'ce0b1909ceec475c9f76c1c50ff357ab'
+                        key: {
+                            logical_table_name: 'x_2317791_cms2_pl_application'
+                            col_name_string: 'applicant,element'
                         }
                     },
                     {
@@ -12263,6 +12789,15 @@ declare global {
                         key: {
                             name: 'x_2317791_cms2_rp_assignment'
                             element: 'source'
+                        }
+                    },
+                    {
+                        table: 'sys_documentation'
+                        id: 'cf9abdf079044a6dbc5623fbaf5e65e1'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'status'
+                            language: 'en'
                         }
                     },
                     {
@@ -12963,6 +13498,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: 'dd0b25d5268340c08297a84cd48f1eea'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'element'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: 'dd14656ca2444dff9cbe1a0401e5138c'
                         key: {
@@ -12984,6 +13527,15 @@ declare global {
                         key: {
                             document_key: '01aa2478b65440a9bc14ab73e66ae68a'
                             variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
+                        table: 'item_option_new'
+                        id: 'dd2a52c124c04342be79a6898214ee43'
+                        key: {
+                            cat_item: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                            variable_set: 'NULL'
+                            name: 'evidence_reuse'
                         }
                     },
                     {
@@ -13067,6 +13619,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_choice'
+                        id: 'df4230d03df24930aa5198e5ee535b85'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'status'
+                            value: 'approved'
+                            language: 'en'
+                            dependent_value: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'df9d95de03d24743b59e948901bb67ef'
                         key: {
@@ -13086,6 +13649,19 @@ declare global {
                             }
                             element: '.end_split'
                             position: '9'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'dfde09f36f724a1b8faa9c57789ba46f'
+                        key: {
+                            sys_security_acl: '9a4c5c88d0de4ebf89bfadde1e4d7ce9'
+                            sys_user_role: {
+                                id: '0a6d7362df87496cb747d732eee6ddfe'
+                                key: {
+                                    name: 'x_2317791_cms2.user'
+                                }
+                            }
                         }
                     },
                     {
@@ -13142,11 +13718,30 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_dictionary'
+                        id: 'e0be601560d249c2ae2b4ad53373d030'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'target_level'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: 'e0c274822ae14d3fba37c7c3f3c6d908'
                         key: {
                             document_key: '9a43ffe5b2c3453b95dde963a1af94e4'
                             variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'e0ef404875364a4b97da16b6c53af143'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'status'
+                            value: 'do_review'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -13248,6 +13843,17 @@ declare global {
                             name: 'x_2317791_cms2_comp_group'
                             element: 'status'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_choice'
+                        id: 'e39d763159f14776ac9f0a58360fe587'
+                        key: {
+                            name: 'x_2317791_cms2_pl_application'
+                            element: 'application_type'
+                            value: 'upgrade'
+                            language: 'en'
+                            dependent_value: 'NULL'
                         }
                     },
                     {
@@ -13872,6 +14478,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'efff07f7fdc141dcb4517462b42edd54'
+                        key: {
+                            sys_security_acl: '4a91f0a2d9fd44bcace37fe709916b29'
+                            sys_user_role: {
+                                id: '0a6d7362df87496cb747d732eee6ddfe'
+                                key: {
+                                    name: 'x_2317791_cms2.user'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'f00ca6046af749c1b8f47b5b89a49b71'
                         deleted: true
@@ -14008,6 +14627,21 @@ declare global {
                         }
                     },
                     {
+                        table: 'question_choice'
+                        id: 'f47392a9afbe49a08b9ff4343280a890'
+                        key: {
+                            question: {
+                                id: '7fff26aa79d04b9aa1aed1de3bbd6f9c'
+                                key: {
+                                    cat_item: '2e2cd27ad98343ff8a74c3ffa23d13c8'
+                                    variable_set: 'NULL'
+                                    name: 'application_type'
+                                }
+                            }
+                            value: 'upgrade'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'f4788c0346714cb7bcb2c0615f9d5e73'
                         deleted: true
@@ -14022,6 +14656,19 @@ declare global {
                         key: {
                             document_key: '18d7a84a87cd4ac6aa5052e5865b1241'
                             variable: '1985e0ceff2433008d3f5d9ad53bf1ba'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'f5a31ee829364bfbb7b280b2e9187866'
+                        key: {
+                            sys_security_acl: 'a2c2a752d3bd48558544a436858c7d61'
+                            sys_user_role: {
+                                id: '4cf0c55285a84f87b0a05fb7d97765b4'
+                                key: {
+                                    name: 'x_2317791_cms2.admin'
+                                }
+                            }
                         }
                     },
                     {
@@ -14164,6 +14811,14 @@ declare global {
                         id: 'facabcfa3e5d4785bc47d97183003c14'
                         key: {
                             name: 'x_2317791_cms2_requirement'
+                        }
+                    },
+                    {
+                        table: 'catalog_ui_policy_action'
+                        id: 'fadcab01ea6044099c371b37a300d8f2'
+                        key: {
+                            ui_policy: 'da6b8cf21e2d48f7b32de0272d6df7b7'
+                            catalog_variable: 'IO:domain'
                         }
                     },
                     {

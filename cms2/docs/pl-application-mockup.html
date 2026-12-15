@@ -1,0 +1,179 @@
+<title>PL application form</title>
+<meta name="claude:search" content="Clickable mock-up of a proficiency level application form in an employee portal. Switch between a new application, a resubmission of a rejected application and an upgrade to the next level, tick earlier evidence to reuse, add new files and submit. Looks like a catalog request form with a side panel and a confirmation receipt.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f6f9;--ink:#1d2b3a;--body:#33414f;--muted:#5f6f81;--line:#e3e6eb;--soft:#f5f7fa;--acc:#0b5cad;--acc-dk:#0b4a8b;--tint:#e3eefb;--met:#1b7f4c;--met-bg:#dff1e6;--min:#a45600;--min-bg:#fff0dc;--maj:#b3261e;--maj-bg:#fdeceb}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Lato,system-ui,sans-serif;margin:0;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+button,select,input,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:16px 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.proto{background:#fff8e1;border:1px solid #f0d78a;border-radius:6px;padding:8px 12px;font-size:13px;color:#5c4400}
+.proto b{background:#5c4400;color:#fff;border-radius:3px;padding:1px 6px;margin-right:8px;font-size:11px}
+.modes{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.modes span{font-size:13px;color:var(--muted);margin-right:4px}
+.modes button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--body)}
+.modes button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.crumb{font-size:13px;color:var(--muted)}
+h1{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:2px 0 0;letter-spacing:-.01em}
+h2{font-size:17px;margin:0 0 4px}
+.mut{color:var(--muted);font-size:14px;margin:0}
+.small{font-size:13px;color:var(--muted)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.entry{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center}
+.entry .lab{font-size:12px;font-weight:700;color:var(--muted)}
+.fb{grid-column:1/-1;background:var(--maj-bg);border-radius:8px;padding:10px 12px;font-size:14px;color:var(--body)}
+.fb b{color:var(--maj)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.sec{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.sec:first-of-type{border:0;padding:0;margin:0}
+.field{display:grid;gap:4px;margin-bottom:14px}
+.field label,.field .l{font-weight:700;font-size:14px}
+.req::after{content:" *";color:var(--maj)}
+.field select,.field textarea,.ro{border:1px solid #c9ced6;border-radius:6px;padding:9px 11px;font-size:16px;background:#fff;color:var(--ink);width:100%}
+.ro{background:var(--soft);color:var(--body)}
+.field textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.hint{font-size:13px;color:var(--muted)}
+.err{font-size:13px;color:var(--maj);font-weight:700}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:12px;padding:2px 9px;white-space:nowrap}
+.p-re{background:var(--tint);color:var(--acc)}.p-new{background:var(--met-bg);color:var(--met)}.p-rej{background:var(--maj-bg);color:var(--maj)}.p-ok{background:var(--met-bg);color:var(--met)}
+.files{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.files li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.files li.off{opacity:.55}
+.files input[type=checkbox]{flex:none;width:18px;height:18px}
+.fn{display:grid;gap:0;flex:1}
+.fn b{font-size:14px;overflow-wrap:anywhere}
+.x{flex:none;border:0;background:none;color:var(--muted);font-size:13px;font-weight:700}
+.drop{border:2px dashed #b9c4d2;border-radius:10px;padding:16px;text-align:center;background:var(--soft);margin-top:10px}
+.btn{display:inline-block;background:var(--acc);color:#fff;border-radius:6px;padding:10px 16px;font-weight:700;font-size:15px;border:1px solid var(--acc);text-align:center}
+.btn:hover{background:var(--acc-dk);text-decoration:none;color:#fff}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn2{background:#fff;color:var(--acc)}.btn2:hover{background:var(--tint);color:var(--acc)}
+.side{display:grid;gap:12px;position:sticky;top:12px}
+.sum{display:grid;gap:6px;font-size:14px}
+.sum div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #f0f2f5;padding-bottom:6px}
+.sum span{color:var(--muted)}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.check input{flex:none;width:18px;height:18px;margin-top:2px}
+.levels{display:flex;gap:4px;margin:6px 0}
+.levels i{flex:1;height:26px;border-radius:5px;display:grid;place-items:center;font-size:11px;font-weight:700;font-style:normal;background:var(--soft);border:1.5px dashed var(--line);color:var(--muted)}
+.levels .h{background:var(--met-bg);border:1.5px solid #9fd3b4;color:var(--met)}
+.levels .t{background:var(--tint);border:2px solid var(--acc);color:var(--acc)}
+.done{display:grid;gap:8px}
+.done .ok{color:var(--met);font-weight:900;font-size:20px}
+.receipt{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px}
+.receipt div{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.receipt b{display:block;font-size:16px;color:var(--ink)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.steps li{display:flex;gap:8px}.steps i{font-style:normal;flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--soft);border:1px solid var(--line)}
+.steps .on i{background:var(--acc);color:#fff;border-color:var(--acc)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.entry{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="wrap">
+  <div class="proto"><b>PROTOTYPE</b>Mock-up of a Record Producer in Employee Center. Applications, files and feedback are sample data. Nothing is saved.</div>
+  <div class="modes" role="group" aria-label="Scenario"><span>Show:</span>
+    <button type="button" data-m="new">New application</button>
+    <button type="button" data-m="resub">Resubmit a rejected application</button>
+    <button type="button" data-m="up">Apply for the next level</button>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+{
+const ME={name:'Tan Wei Ming',id:'S1023451'};
+const COMP={'EL-APPDEV':['Application Development','Software and AI Engineering',5,3],'EL-SWDES':['Software Design','Software and AI Engineering',5,2],'EL-TESTQ':['Testing and Quality','Software and AI Engineering',4,3],'PM-IPID':['Integrated Programme Implementation & Delivery','Project Management',5,1],'EL-DATAAN':['Data Analytics','Data Science and Engineering',5,0]};
+const PREV={
+ resub:{no:'APP0001107',comp:'EL-SWDES',target:3,state:'Rejected',date:'2 Nov 2026',by:'Rajesh K. (SME)',fb:'The design document covers a single component. PL3 needs a product-level design, for example interfaces across several services. Please add an example of that.',
+   files:[['Payment service design.pdf','1.2 MB'],['Code review log.xlsx','84 KB'],['Component diagram.png','310 KB']]},
+ up:{no:'APP0001021',comp:'EL-APPDEV',target:3,state:'Approved',date:'21 Oct 2026',by:'Goh S. (DO)',fb:'',
+   files:[['Portal v2 release notes.pdf','640 KB'],['Mentoring record.docx','45 KB'],['Code review summary.pdf','220 KB']]}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S;
+function reset(m){const p=PREV[m];
+  S={m,comp:p?p.comp:'',target:p?(m==='up'?p.target+1:p.target):'',stmt:m==='resub'?'I designed the payment service and its integration with the billing and notification services. I lead design reviews for my squad.':m==='up'?'':'',
+     reuse:p?p.files.map(()=>true):[],added:m==='resub'?[]:[],decl:false,tried:false,done:false}}
+function errors(){const e={},cur=S.comp?COMP[S.comp][3]:0;
+  if(!S.comp)e.comp='Choose a competency.';
+  if(!S.target)e.target='Choose the level you are applying for.';else if(S.comp&&+S.target<=cur)e.target=`Choose a level above your current PL${cur}.`;
+  if(S.stmt.trim().length<30)e.stmt='Describe your evidence in at least a few sentences.';
+  if(S.m==='resub'&&!S.added.length)e.files='A resubmission needs at least one new file that answers the feedback.';
+  if(S.reuse.filter(Boolean).length+S.added.length===0)e.files='Attach at least one piece of evidence.';
+  if(!S.decl)e.decl='Confirm the declaration.';return e}
+function render(){
+  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===S.m));
+  const p=PREV[S.m],c=S.comp?COMP[S.comp]:null,cur=c?c[3]:0,e=S.tried?errors():{};
+  const title={new:'Apply for a proficiency level',resub:'Resubmit application',up:'Apply for the next level'}[S.m];
+  const type={new:'New',resub:'Resubmission',up:'Upgrade'}[S.m];
+  if(S.done){const n=S.reuse.filter(Boolean).length;
+    document.getElementById('app').innerHTML=`<div class="crumb">Employee Center › My Competencies › Applications</div>
+    <section class="panel done"><span class="ok">✓ Application APP0001188 submitted</span><p class="mut">Your ${type.toLowerCase()} for ${esc(c[0])} PL${S.target} is with your Reporting Officer.</p>
+    <div class="receipt"><div><b>${type}</b>Application type</div>${p?`<div><b>${p.no}</b>Previous application</div>`:''}<div><b>PL${cur||'–'} → PL${S.target}</b>Level at submission → target</div><div><b>${n} reused · ${S.added.length} new</b>Evidence files</div></div>
+    <ol class="steps" aria-label="Approval steps"><li class="on"><i>1</i>Reporting Officer review</li><li><i>2</i>SME assessment</li><li><i>3</i>Domain Owner approval</li></ol>
+    <p class="small">Reviewers see which files were reused and from which application. Their comments on ${p?p.no:'earlier applications'} are not copied.</p>
+    <span><button class="btn btn2" data-a="again">Back to the form</button></span></section>`;return}
+  const entry=S.m==='resub'?`<section class="panel entry" aria-label="Rejected application"><div><div class="lab">Where the officer starts</div><b>${p.no} · ${esc(COMP[p.comp][0])} PL${p.target}</b> <span class="pill p-rej">Rejected</span><div class="small">Decided ${p.date} by ${esc(p.by)}</div></div><button class="btn" data-a="noop">Resubmit</button><div class="fb"><b>Feedback:</b> ${esc(p.fb)}</div></section>`
+   :S.m==='up'?`<section class="panel entry" aria-label="Approved competency"><div><div class="lab">Where the officer starts: My Competencies</div><b>${esc(COMP[p.comp][0])}</b> <span class="pill p-ok">PL${p.target} attained</span><div class="small">Approved ${p.date} through ${p.no}</div></div><button class="btn" data-a="noop">Apply for PL${p.target+1}</button></section>`:'';
+  const opts=Object.entries(COMP).map(([k,v])=>`<option value="${k}"${k===S.comp?' selected':''}>${esc(v[0])} (${k})</option>`).join('');
+  const tOpts=c?Array.from({length:c[2]},(_,i)=>i+1).filter(l=>l>cur).map(l=>`<option value="${l}"${+S.target===l?' selected':''}>PL${l}</option>`).join(''):'';
+  const lock=S.m!=='new';
+  document.getElementById('app').innerHTML=`${entry}
+  <div><div class="crumb">Employee Center › My Competencies › Apply</div><h1>${title}</h1>
+  ${p?`<p class="mut">${S.m==='resub'?`Pre-filled from ${p.no}. Change what the feedback asks for, then submit.`:`Pre-filled from your PL${p.target} record. Reuse earlier evidence and add evidence for PL${p.target+1}.`}</p>`:'<p class="mut">Choose a competency and level, describe your evidence and attach it.</p>'}</div>
+  <div class="main">
+   <form class="panel" id="f" novalidate>
+    <div class="sec"><h2>Competency and level</h2>
+     <div class="field"><label for="comp" class="req">Competency</label>${lock?`<div class="ro">${esc(c[0])} (${S.comp})</div><span class="hint">Fixed for a ${type.toLowerCase()}.</span>`:`<select id="comp"><option value="">Choose…</option>${opts}</select>`}${e.comp?`<span class="err">${e.comp}</span>`:''}</div>
+     <div class="row2">
+      <div class="field"><span class="l">Your current level</span><div class="ro">${c?(cur?'PL'+cur:'Not assessed'):'–'}</div><span class="hint">From your competency record. Saved on the application.</span></div>
+      <div class="field"><label for="target" class="req">Level you are applying for</label><select id="target" ${c?'':'disabled'}><option value="">Choose…</option>${tOpts}</select>${e.target?`<span class="err">${e.target}</span>`:''}</div>
+     </div>
+     ${c&&S.target?`<div class="levels" aria-label="Current PL${cur}, applying for PL${S.target}">${Array.from({length:c[2]},(_,i)=>`<i class="${i+1<=cur?'h':i+1===+S.target?'t':''}">PL${i+1}</i>`).join('')}</div><a class="small" href="#" data-a="noop">Read the PL${S.target} descriptor for ${esc(c[0])} →</a>`:''}
+    </div>
+    <div class="sec"><h2>Your evidence</h2>
+     <div class="field"><label for="stmt" class="req">How your work meets PL${S.target||'…'}</label><textarea id="stmt" placeholder="Describe what you did, your role and the result.">${esc(S.stmt)}</textarea>${e.stmt?`<span class="err">${e.stmt}</span>`:''}</div>
+     ${p?`<div class="field"><span class="l">Reuse evidence from ${p.no}</span><span class="hint">${S.m==='resub'?'All files are ticked. Untick any that did not help your case.':'Untick anything not relevant to the higher level.'} Copies are attached; ${p.no} is not changed.</span>
+      <ul class="files">${p.files.map((f,i)=>`<li class="${S.reuse[i]?'':'off'}"><input type="checkbox" id="r${i}" data-r="${i}" ${S.reuse[i]?'checked':''}><label class="fn" for="r${i}"><b>${esc(f[0])}</b><span class="small">${f[1]} · from ${p.no}, ${p.date}</span></label><span class="pill p-re">Reused</span></li>`).join('')}</ul></div>`
+     :`<div class="field"><span class="l">Reuse earlier evidence</span><span class="hint">${S.comp==='EL-APPDEV'?'APP0001021 (PL3, approved) has 3 files you can reuse. Choose “Apply for the next level” to see them.':'No earlier applications for this competency.'}</span></div>`}
+     <div class="field"><span class="l${S.m==='resub'?' req':''}">New evidence</span>
+      ${S.added.length?`<ul class="files">${S.added.map((f,i)=>`<li><span class="fn"><b>${esc(f)}</b><span class="small">Added now</span></span><span class="pill p-new">New</span><button type="button" class="x" data-del="${i}" aria-label="Remove ${esc(f)}">Remove</button></li>`).join('')}</ul>`:''}
+      <div class="drop"><label class="btn btn2" for="fi" style="cursor:pointer">Attach files</label><input id="fi" type="file" multiple hidden><div class="small" style="margin-top:6px">PDF, Word, Excel or images, up to 10 MB each. <a href="#" data-a="sample">Add a sample file</a></div></div>
+      ${e.files?`<span class="err">${e.files}</span>`:''}</div>
+    </div>
+    <div class="sec">
+     <label class="check"><input type="checkbox" id="decl" ${S.decl?'checked':''}> <span>I confirm this evidence is my own work and accurately describes my role.</span></label>${e.decl?`<span class="err">${e.decl}</span>`:''}
+    </div>
+   </form>
+   <aside class="side">
+    <section class="panel"><h2>Summary</h2><div class="sum">
+     <div><span>Applicant</span><b>${ME.name}</b></div><div><span>Type</span><b>${type}</b></div>
+     ${p?`<div><span>Previous</span><a href="#" data-a="noop">${p.no}</a></div>`:''}
+     <div><span>Competency</span><b>${S.comp||'–'}</b></div><div><span>Level</span><b>${c?(cur?'PL'+cur:'–'):'–'} → ${S.target?'PL'+S.target:'–'}</b></div>
+     <div><span>Evidence</span><b>${S.reuse.filter(Boolean).length} reused · ${S.added.length} new</b></div></div>
+     <button class="btn" style="width:100%;margin-top:12px" data-a="submit">Submit</button>
+     <p class="small" style="margin:8px 0 0">Goes to your Reporting Officer, then the SME and Domain Owner.</p></section>
+   </aside>
+  </div>`;
+  const cp=document.getElementById('comp');if(cp)cp.onchange=x=>{S.comp=x.target.value;S.target='';render()};
+  document.getElementById('target').onchange=x=>{S.target=x.target.value;render()};
+  const ta=document.getElementById('stmt');ta.oninput=x=>{S.stmt=x.target.value};ta.onchange=()=>S.tried&&render();
+  document.getElementById('decl').onchange=x=>{S.decl=x.target.checked;S.tried&&render()};
+  document.getElementById('fi').onchange=x=>{[...x.target.files].forEach(f=>S.added.push(f.name));render()};
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-m],[data-a],[data-r],[data-del]');if(!t)return;
+  if(t.dataset.m){reset(t.dataset.m);return render()}
+  if(t.dataset.r!==undefined){S.reuse[+t.dataset.r]=t.checked;return render()}
+  e.preventDefault();
+  if(t.dataset.del!==undefined){S.added.splice(+t.dataset.del,1);return render()}
+  const a=t.dataset.a;
+  if(a==='sample')S.added.push(S.m==='resub'?'Order platform interface design.pdf':S.m==='up'?'Architecture board paper.pdf':'Feature delivery summary.pdf');
+  if(a==='submit'){S.tried=true;if(!Object.keys(errors()).length)S.done=true}
+  if(a==='again'){S.done=false}
+  render()});
+reset('resub');render();
+}
+</script>

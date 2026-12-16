@@ -15,13 +15,17 @@ CmsApplyApi.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
     /** Everything the form needs to pre-fill a resubmission / upgrade, with display values. */
     ajaxPrefill: function () {
         var type = this.getParameter('sysparm_app_type') || 'resubmission';
-        var p = this.prefill(this.getParameter('sysparm_previous'), type);
+        var elementId = this.getParameter('sysparm_element');
+        // From an earlier application (resubmit / upgrade with history), else from the Element alone
+        // (upgrade or first application started from the My Competencies card).
+        var p = this.prefill(this.getParameter('sysparm_previous'), type) || this.prefillElement(elementId, type);
         if (!p) return '{}';
         var out = { type: type, statement: p.statement, evidence: { ids: [], names: [] } };
         out.previous = { value: p.previous, display: p.number };
         out.domain = this._ref('x_2317791_cms2_domain', p.domain);
         out.element = this._ref('x_2317791_cms2_element', p.element);
         out.target = this._ref('x_2317791_cms2_prof_level', p.target);
+        if (!p.previous) return JSON.stringify(out);
         var a = new GlideRecord('sys_attachment');
         a.addQuery('table_name', this.APP);
         a.addQuery('table_sys_id', p.previous);
@@ -42,7 +46,8 @@ CmsApplyApi.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
         var el = new GlideRecord('x_2317791_cms2_element');
         if (!el.get(elementId)) return null;
         var p = new GlideRecord('x_2317791_cms2_proficiency');
-        p.addQuery('user', gs.getUserName());
+        // user is stored via referenceKey (user_name); records created through some APIs hold the sys_id
+        p.addQuery('user', gs.getUserName()).addOrCondition('user', gs.getUserID());
         p.addQuery('element_code', el.getValue('code'));
         p.addActiveQuery();
         p.orderByDesc('current_level.level');
@@ -58,11 +63,9 @@ CmsApplyApi.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
         if (!prev) return null;
         var target = prev.getValue('target_level');
         if (type === 'upgrade') {
-            var next = new GlideRecord('x_2317791_cms2_prof_level');
-            next.addQuery('level', parseInt(prev.target_level.level, 10) + 1);
-            next.addActiveQuery();
-            next.query();
-            target = next.next() ? next.getUniqueValue() : '';
+            // next PL above what the officer holds now (falls back to the previous target + 1)
+            var cur = this.currentLevel(prev.getValue('element'));
+            target = this._nextLevel(cur ? cur.level : parseInt(prev.target_level.level, 10));
         }
         return {
             previous: prev.getUniqueValue(),
@@ -70,8 +73,34 @@ CmsApplyApi.prototype = Object.extendsObject(global.AbstractAjaxProcessor, {
             domain: prev.getValue('domain'),
             element: prev.getValue('element'),
             target: target,
-            statement: type === 'resubmission' ? prev.getValue('statement') : '',
+            statement: prev.getValue('statement'), // kept for editing, not retyping
         };
+    },
+
+    /** Pre-fill from an Element alone, when there is no earlier CMS 2.0 application to copy. */
+    prefillElement: function (elementId, type) {
+        if (!elementId) return null;
+        var el = new GlideRecord('x_2317791_cms2_element');
+        if (!el.get(elementId) || el.getValue('status') != 'published' || el.getValue('active') != '1') return null;
+        var cur = this.currentLevel(elementId);
+        return {
+            previous: '',
+            number: '',
+            domain: el.getValue('domain'),
+            element: elementId,
+            target: this._nextLevel(cur ? cur.level : 0),
+            statement: '',
+        };
+    },
+
+    _nextLevel: function (level) {
+        var n = new GlideRecord('x_2317791_cms2_prof_level');
+        n.addQuery('level', '>', level || 0);
+        n.addActiveQuery();
+        n.orderBy('level');
+        n.setLimit(1);
+        n.query();
+        return n.next() ? n.getUniqueValue() : '';
     },
 
     /** Reference qualifier for "PL applied for": only levels above the officer's current PL. */

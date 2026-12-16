@@ -160,7 +160,7 @@ CatalogClientScript({
 }`,
 })
 
-// Resubmission / upgrade link: ?sysparm_previous=<APP sys_id>&sysparm_app_type=resubmission|upgrade
+// Resubmit / upgrade links: ?sysparm_previous=<APP sys_id> and/or ?sysparm_element=<Element sys_id>, plus sysparm_app_type
 CatalogClientScript({
     $id: Now.ID['ccs_apply_prefill'],
     name: 'Apply for Domain – pre-fill from previous application',
@@ -175,19 +175,23 @@ CatalogClientScript({
         var i = kv.indexOf('=');
         if (i > 0) params[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1));
     });
-    var previous = params.sysparm_previous;
-    if (!previous) return;
+    var previous = params.sysparm_previous, element = params.sysparm_element;
+    if (!previous && !element) return;
     var ga = new GlideAjax('x_2317791_cms2.CmsApplyApi');
     ga.addParam('sysparm_name', 'ajaxPrefill');
-    ga.addParam('sysparm_previous', previous);
+    ga.addParam('sysparm_previous', previous || '');
+    ga.addParam('sysparm_element', element || '');
     ga.addParam('sysparm_app_type', params.sysparm_app_type || 'resubmission');
     ga.getXMLAnswer(function (answer) {
         var p = JSON.parse(answer || '{}');
-        if (!p.previous) { g_form.addErrorMessage('The previous application could not be found.'); return; }
+        if (!p.element || !p.element.value) { g_form.addErrorMessage('The application details could not be found.'); return; }
         g_form.setValue('application_type', p.type);
-        g_form.setValue('previous_application', p.previous.value, p.previous.display);
         g_form.setValue('domain', p.domain.value, p.domain.display);
         g_form.setValue('element', p.element.value, p.element.display);
+        // lock after the values are in: an empty mandatory field cannot be made read-only
+        g_form.setReadOnly('domain', true);
+        g_form.setReadOnly('element', true);
+        if (p.previous.value) g_form.setValue('previous_application', p.previous.value, p.previous.display);
         if (p.target.value) g_form.setValue('target_level', p.target.value, p.target.display);
         if (p.statement) g_form.setValue('statement', p.statement);
         if (p.evidence.ids.length) g_form.setValue('evidence_reuse', p.evidence.ids.join(','), p.evidence.names.join(','));

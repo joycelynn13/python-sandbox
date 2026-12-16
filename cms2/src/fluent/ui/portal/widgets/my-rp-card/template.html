@@ -71,6 +71,7 @@
                 <span title="{{r.current ? 'Current: ' + r.current.code + ' (' + r.current.source + ')' : 'No current level recorded'}}">Now <b>{{r.current ? r.current.code : '–'}}</b></span>
               </span>
               <span class="cmsrp__gap cmsrp__gap--{{r.gap.status}}" ng-if="r.gap.status !== 'unknown'">{{r.gap.label}}</span>
+              <a class="cmsrp__act cmsrp__act--{{r.act.kind}}" ng-if="r.act" ng-href="{{r.act.url}}" title="{{r.act.title}}" aria-label="{{r.act.label}}: {{r.element.name}}">{{r.act.label}}</a>
             </li>
             </ul>
             <button type="button" class="cmsrp__more" ng-if="c.hiddenCount() > 0 && !c.expanded" ng-click="c.expanded = true">Show {{c.hiddenCount()}} more</button>
@@ -85,6 +86,7 @@
                 <span title="{{r.current ? 'Current: ' + r.current.code + ' (' + r.current.source + ')' : 'No current level recorded'}}">Now <b>{{r.current ? r.current.code : '–'}}</b></span>
               </span>
               <span class="cmsrp__gap cmsrp__gap--{{r.gap.status}}" ng-if="r.gap.status !== 'unknown'">{{r.gap.label}}</span>
+              <a class="cmsrp__act cmsrp__act--{{r.act.kind}}" ng-if="r.act" ng-href="{{r.act.url}}" title="{{r.act.title}}" aria-label="{{r.act.label}}: {{r.element.name}}">{{r.act.label}}</a>
             </li>
             </ul>
           </div>
@@ -100,7 +102,10 @@
               <a class="cmsrp__el" ng-href="?id=x_2317791_cms2_element&sys_id={{o.id}}">{{o.name}}</a>
               <span class="cmsrp__dom">{{o.domain}}</span>
             </span>
-            <span class="cmsrp__target" title="Current: {{o.current.code}} ({{o.current.source}})"><b>{{o.current.code}}</b></span>
+            <span class="cmsrp__right">
+              <span class="cmsrp__target" title="Current: {{o.current.code}} ({{o.current.source}})"><b>{{o.current.code}}</b></span>
+              <a class="cmsrp__act cmsrp__act--{{o.act.kind}}" ng-if="o.act" ng-href="{{o.act.url}}" title="{{o.act.title}}" aria-label="{{o.act.label}}: {{o.name}}">{{o.act.label}}</a>
+            </span>
           </li>
         </ul>
         <p class="cmsrp__empty" ng-if="!c.data.others.length">No other competencies recorded yet.</p>

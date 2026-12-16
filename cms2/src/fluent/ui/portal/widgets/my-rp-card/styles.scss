@@ -82,3 +82,10 @@ $met: #1b7f4c; $met-bg: #e3f4ea; $minor: #a45600; $minor-bg: #fff0dc; $major: #b
 .cmsrp__dom { font-size: 12px; color: $muted; }
 .cmsrp--wide .cmsrp__others { columns: 2; column-gap: 20px; }
 .cmsrp--wide .cmsrp__others li { break-inside: avoid; }
+
+/* Apply / Upgrade / In review action per Element */
+.cmsrp__list li { grid-template-areas: "el gap" "lv act"; }
+.cmsrp__act { grid-area: act; justify-self: end; font-size: 12px; font-weight: 700; white-space: nowrap; padding: 2px 0; }
+.cmsrp__act--upgrade::before { content: "↑ "; }
+.cmsrp__act--review { color: $muted; font-weight: 600; }
+.cmsrp__right { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }

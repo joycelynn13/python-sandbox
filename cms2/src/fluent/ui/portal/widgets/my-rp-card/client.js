@@ -10,6 +10,31 @@ api.controller = function ($element, $scope, $timeout) {
         { key: 'other', label: 'My Other Competencies', short: 'Other', count: others.length },
     ];
     c.select = function (key) { c.tab = key; c.expanded = false; };
+
+    // One action per Element: In review (open application), Upgrade to the next PL, or Apply.
+    // Upgrade pre-fills from the latest approved application (else the latest one) so the officer edits, not retypes.
+    var MAX_LEVEL = 5;
+    function actionFor(elementId, cur) {
+        if (!c.data.producer || !elementId) return null;
+        var a = (c.data.apps || {})[elementId] || {};
+        if (a.latest && a.latest.open)
+            return { kind: 'review', label: 'In review', title: a.latest.number + ' is being reviewed',
+                url: '?id=standard_ticket&table=x_2317791_cms2_pl_application&sys_id=' + a.latest.id };
+        var base = '?id=sc_cat_item&sys_id=' + c.data.producer + '&sysparm_element=' + elementId;
+        if (cur) {
+            if (cur.level >= MAX_LEVEL) return null;
+            var prev = a.approved || a.any;
+            return { kind: 'upgrade', label: 'Upgrade to PL' + (cur.level + 1), title: 'Apply for the next Proficiency Level',
+                url: base + '&sysparm_app_type=upgrade' + (prev ? '&sysparm_previous=' + prev : '') };
+        }
+        return { kind: 'apply', label: 'Apply', title: 'Apply for a Proficiency Level', url: base + '&sysparm_app_type=new' };
+    }
+    if (c.data.detail) {
+        (c.data.detail.essential || []).concat(c.data.detail.complementary || []).forEach(function (r) {
+            r.act = actionFor(r.element && r.element.id, r.current);
+        });
+    }
+    others.forEach(function (o) { o.act = actionFor(o.id, o.current); });
     // Arrow keys move between tabs (WAI-ARIA tabs pattern)
     c.onKey = function (e) {
         var keys = c.tabs.map(function (t) { return t.key; });

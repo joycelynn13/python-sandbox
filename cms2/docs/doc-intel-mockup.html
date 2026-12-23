@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document Intelligence on evidence uploads</title>
+<meta name="claude:search" content="Clickable mock-up of extracting fields from evidence attachments on a competency application. An officer uploads certificates on a catalog form, the fields are read from each document with confidence scores, low-confidence values go to a person to confirm, and the reviewer sees a checked evidence table. Implementation steps follow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eef1f5;--ink:#1d2b3a;--body:#33414f;--muted:#5f6f81;--line:#d9dee5;--soft:#f5f7fa;--ro:#e3e6ea;--acc:#0b5cad;--btn:#1f6f8b;--tint:#e3eefb;--ok:#1b7f4c;--ok-bg:#e3f4ea;--warn:#9a5b00;--warn-bg:#fff1db;--bad:#b42318;--bad-bg:#fde8e6;--ai:#5b3fa8;--ai-bg:#efeafb}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Lato,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 56px;display:grid;gap:14px}
+.proto{background:#fff8e1;border:1px solid #f0d78a;border-radius:6px;padding:8px 12px;font-size:13px;color:#5c4400}
+.proto b{background:#5c4400;color:#fff;border-radius:3px;padding:1px 6px;margin-right:8px;font-size:11px}
+h1{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0}
+.lead{color:var(--muted);margin:4px 0 0;max-width:860px}
+.steps{display:flex;flex-wrap:wrap;gap:8px}
+.st{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;min-height:42px;display:flex;gap:8px;align-items:center}
+.st i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:12px}
+.st[aria-current=step]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.st[aria-current=step] i{background:#fff;color:var(--ink)}
+.who{font-size:13px;color:var(--muted)}
+.portal{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:16px;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ph .logo{font-weight:900}.ph .where{color:var(--muted);font-size:14px;margin-left:auto}
+.pb{background:#f4f5f7;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:start}
+.pb.one{grid-template-columns:minmax(0,1fr)}
+.card{background:#fff;border-radius:8px;padding:18px 20px;display:grid;gap:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.card h2{font-size:22px;margin:0}.card h3{font-size:16px;margin:0}
+.muted{color:var(--muted);font-size:14px;margin:0}
+.ro{background:var(--ro);border:1px solid #c9ced6;border-radius:4px;padding:7px 10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.fld{display:grid;gap:4px}.fld label{font-size:14px;color:var(--body)}
+.drop{border:2px dashed #9aa0ad;border-radius:8px;padding:18px;text-align:center;display:grid;gap:6px;justify-items:center}
+.drop button{background:#fff;border:1px solid var(--btn);color:var(--btn);border-radius:4px;padding:8px 14px;font-weight:700;min-height:42px}
+.files{display:grid;gap:8px}
+.file{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+.ic{width:34px;height:40px;border-radius:4px;background:#e9edf2;display:grid;place-items:center;font-size:10px;font-weight:900;color:var(--muted)}
+.file b{display:block;overflow-wrap:anywhere}.file small{color:var(--muted)}
+.pill{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-ok{background:var(--ok-bg);color:var(--ok)}.p-warn{background:var(--warn-bg);color:var(--warn)}.p-bad{background:var(--bad-bg);color:var(--bad)}.p-ai{background:var(--ai-bg);color:var(--ai)}.p-n{background:var(--soft);color:var(--muted)}
+.side{background:#fff;border-radius:8px;padding:16px;display:grid;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.sbtn{border-radius:4px;padding:9px 14px;font-weight:700;border:1px solid var(--btn);min-height:42px;background:var(--btn);color:#fff}
+.sbtn.s{background:#fff;color:var(--btn)}
+.note{border-left:4px solid var(--ai);background:var(--ai-bg);border-radius:4px;padding:10px 12px;font-size:14px;color:#2e2154}
+.flow{display:grid;gap:0}
+.fs{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid #eef0f3}
+.fs:last-child{border:0}
+.dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;background:var(--soft);color:var(--muted)}
+.fs.done .dot{background:var(--ok);color:#fff}.fs.run .dot{background:var(--ai);color:#fff}
+.bar{height:8px;background:#e6e9ee;border-radius:4px;overflow:hidden;margin-top:6px}.bar>span{display:block;height:100%;background:var(--ai);width:0;transition:width .9s}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #e9ecf0;vertical-align:top}
+th{font-size:12px;color:var(--muted);background:var(--soft)}
+.conf{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.conf span{width:56px;height:6px;border-radius:3px;background:#e6e9ee;overflow:hidden;display:inline-block}
+.conf span i{display:block;height:100%}
+.fix{border:1px solid #9aa0ad;border-radius:4px;padding:6px 8px;font:inherit;font-size:16px;width:100%;max-width:240px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.scroll{overflow-x:auto}
+.tl{display:grid;gap:8px}
+.tl div{border-left:3px solid var(--line);padding:2px 0 2px 10px;font-size:14px}
+.tl .ai{border-color:var(--ai)}
+h2.sec{font-size:22px;margin:16px 0 0}
+.impl{display:grid;gap:10px}
+.impl .card{grid-template-columns:34px minmax(0,1fr);gap:12px}
+.n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900}
+.impl p{margin:0;color:var(--body)}.impl ul{margin:6px 0 0;padding-left:18px;color:var(--body)}
+.tag{font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;margin-left:6px;vertical-align:middle}
+.t-s{background:var(--ok-bg);color:var(--ok)}.t-l{background:var(--ai-bg);color:var(--ai)}.t-c{background:var(--warn-bg);color:var(--warn)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.opt.rec{border:2px solid var(--ok)}
+.opt h3{margin:0 0 6px;font-size:16px}.opt p{margin:0;color:var(--body);font-size:14px}
+code{font-size:13px;background:#f2f4f7;border-radius:3px;padding:0 4px;overflow-wrap:anywhere}
+@media(max-width:900px){.pb{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two,.opts{grid-template-columns:minmax(0,1fr)}.pb{padding:10px}.card{padding:14px}.impl .card{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid #e9ecf0}.stack td{border:0;padding:3px 0;display:flow-root;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--muted);font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="proto"><b>PROTOTYPE</b>Mock-up of Document Intelligence on evidence attachments. Names, certificates and scores are sample data.</div>
+  <div>
+    <h1>Reading evidence attachments with Document Intelligence</h1>
+    <p class="lead">The officer attaches certificates on the Apply for Domain form as usual. After submit, a flow sends each attachment to Document Intelligence, which reads course, provider, date and name. Values it's unsure of go to a person to confirm, and the reviewer gets a checked evidence table instead of opening every file.</p>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div class="who" id="who"></div>
+  <div class="portal" id="view"></div>
+
+  <h2 class="sec">When does extraction run?</h2>
+  <div class="opts">
+    <div class="opt rec"><h3>A. After submit (recommended)</h3><p>Shown above. Standard flow trigger on the PL Application's attachments; the form and submit stay standard. Results appear on the ticket page and in the review within a minute or two.</p></div>
+    <div class="opt"><h3>B. Instantly on the form, before submit</h3><p>The officer would see "Course: Human Factors Fundamentals ✓" right after uploading. Needs a custom variable widget and a server script calling Document Intelligence on the not-yet-submitted attachment. More custom code; consider only if officers must correct values before submitting.</p></div>
+  </div>
+
+  <h2 class="sec">Implementation steps</h2>
+  <div class="impl">
+    <div class="card"><div class="n">1</div><div><h3>Confirm the licence and activate Document Intelligence<span class="tag t-l">Licensed</span></h3><p>Document Intelligence is a licensed ServiceNow capability. Confirm HTX has it, then the platform team activates it on a sub-production instance. I won't activate it on the PDI myself under the brief.</p></div></div>
+    <div class="card"><div class="n">2</div><div><h3>Add an Evidence table<span class="tag t-c">CMS 2.0 change</span></h3><p>A child table of PL Application, one row per attachment, holding what was read:</p><ul><li>attachment, document type (certificate / other)</li><li>extracted name, course, provider, completion date, certificate no.</li><li>checks: name matches applicant, course in catalogue, date valid</li><li>status: Reading / Checked / Needs confirmation / Not a certificate</li></ul></div></div>
+    <div class="card"><div class="n">3</div><div><h3>Create the Document Intelligence use case<span class="tag t-s">Configuration</span></h3><p>Target table: Evidence. Fields to extract: name, course title, provider, completion date, certificate number. Train it with 20–50 sample certificates from the main providers and set a confidence threshold, e.g. 85%: values below it go for human confirmation.</p></div></div>
+    <div class="card"><div class="n">4</div><div><h3>Flow: on attachment added to a PL Application<span class="tag t-s">Flow Designer</span></h3><ul><li>Create an Evidence row for the attachment.</li><li>Run Document Intelligence extraction on it; wait for the result.</li><li>Write the values back; run the checks (applicant name, Course table lookup, date not in the future).</li><li>All high-confidence and checks pass → <b>Checked</b>. Otherwise → <b>Needs confirmation</b> and a task to the Reporting Officer (or HR TCCM for CCC PL1).</li></ul></div></div>
+    <div class="card"><div class="n">5</div><div><h3>Show results to the officer and reviewer<span class="tag t-s">Configuration</span></h3><ul><li>Ticket page: add an "Evidence" tab (ticket tab configuration) listing the Evidence rows and their status.</li><li>Review: add the Evidence related list to the PL Application form, so RO / SME / DO see the table.</li><li>Copied evidence on resubmit/upgrade copies its Evidence rows too, so files aren't read twice.</li></ul></div></div>
+    <div class="card"><div class="n">6</div><div><h3>Guardrails<span class="tag t-s">Policy</span></h3><ul><li>Extracted values inform the reviewer; they never approve or reject an application.</li><li>Free-form evidence (reports, slides) is marked "Not a certificate" and left for the reviewer, or summarised by Now Assist if licensed.</li><li>Evidence rows follow the PL Application ACLs; confirm data processing meets HTX data rules.</li></ul></div></div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STEPS=[['Officer uploads','Officer · Apply for Domain form'],['Document Intelligence reads','System · flow after submit'],['Confirm low-confidence values','Reporting Officer · confirmation task'],['Reviewer sees checked evidence','SME / DO · PL Application review']];
+const FILES=[
+ {n:'HF-Fundamentals-cert.pdf',k:'PDF',size:'214 KB',type:'Certificate',f:[['Name','Tan Wei Ling',98],['Course','Human Factors Fundamentals',96],['Provider','Defence Science Institute',94],['Completion date','14 Mar 2026',97],['Certificate no.','HFF-26-0412',92]],checks:[['Name matches applicant',1],['Course found in Course table',1],['Date within 3 years',1]]},
+ {n:'usability-workshop.jpg',k:'JPG',size:'1.1 MB',type:'Certificate',f:[['Name','Tan Wei Ling',95],['Course','Usability Evaluation Workshop',71],['Provider','Interaction Design Lab',88],['Completion date','02 Sep 2025',64],['Certificate no.','—',0]],checks:[['Name matches applicant',1],['Course found in Course table',0],['Date within 3 years',1]]},
+ {n:'workload-study-report.pdf',k:'PDF',size:'2.4 MB',type:'Not a certificate',f:[],checks:[]}
+];
+let step=0,fixed={};
+function conf(c){if(!c)return'<span class="muted">not found</span>';const col=c>=85?'var(--ok)':'var(--warn)';return `<span class="conf"><span><i style="width:${c}%;background:${col}"></i></span>${c}%</span>`}
+function status(f){if(f.type!=='Certificate')return['p-n','Not a certificate'];const low=f.f.some(x=>x[2]&&x[2]<85)||f.checks.some(c=>!c[1]);if(low&&!fixed[f.n])return['p-warn','Needs confirmation'];return['p-ok','Checked']}
+function fileRows(withStatus){return FILES.map(f=>{const s=status(f);return `<div class="file"><span class="ic">${f.k}</span><div><b>${esc(f.n)}</b><small>${f.size}</small></div>${withStatus?`<span class="pill ${s[0]}">${s[1]}</span>`:'<span class="pill p-n">Attached</span>'}</div>`}).join('')}
+const V=[
+()=>`<div class="ph"><span class="logo">Employee Center</span><span class="where">Apply for Domain</span></div><div class="pb">
+ <div class="card"><h2>Apply for Domain</h2>
+  <div class="two"><div class="fld"><label>Applying for</label><div class="ro">Human Factors &amp; Ergonomics Science – PL3</div></div><div class="fld"><label>Application type</label><div class="ro">New</div></div></div>
+  <div class="fld"><label>Submission message</label><div class="ro" style="background:#fff">Led a usability and workload study for the operator console redesign…</div></div>
+  <div class="fld"><label>Attachments</label><div class="drop"><span>Drop files here or</span><button>Choose a file</button><span class="muted">Certificates are read automatically after you submit.</span></div></div>
+  <div class="files">${fileRows(false)}</div>
+ </div>
+ <div class="side"><button class="sbtn" data-go="1">Submit</button><button class="sbtn s">Save as draft</button><p class="muted">Standard catalog form. Nothing on the form changes for Document Intelligence.</p></div></div>`,
+()=>`<div class="ph"><span class="logo">Flow Designer</span><span class="where">CMS – Read evidence attachments · APP0001006</span></div><div class="pb one"><div class="card">
+ <div class="flow">${[['Trigger: attachment added to PL Application APP0001006','done'],['For each attachment: create Evidence row','done'],['Document Intelligence: extract fields (use case "Training certificate")','run'],['Check name, Course table, date','wait'],['Set status; create confirmation task if needed','wait']].map((s,i)=>`<div class="fs ${s[1]==='done'?'done':s[1]==='run'?'run':''}"><span class="dot">${s[1]==='done'?'✓':i+1}</span><div>${s[0]}${s[1]==='run'?'<div class="bar"><span id="pb"></span></div>':''}</div></div>`).join('')}</div>
+ <div id="res" hidden>
+  <h3 style="margin-top:6px">Extracted from 3 attachments</h3>
+  ${FILES.map(f=>`<div class="card" style="box-shadow:none;border:1px solid var(--line);padding:12px 14px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(f.n)}</b><span class="pill ${status(f)[0]}">${status(f)[1]}</span></div>
+   ${f.f.length?`<div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Value read</th><th>Confidence</th></tr></thead><tbody>${f.f.map(x=>`<tr><td data-l="Field">${x[0]}</td><td data-l="Value">${esc(x[1])}</td><td data-l="Confidence">${conf(x[2])}</td></tr>`).join('')}</tbody></table></div>
+   <div class="acts">${f.checks.map(c=>`<span class="pill ${c[1]?'p-ok':'p-bad'}">${c[1]?'✓':'✕'} ${c[0]}</span>`).join('')}</div>`:'<p class="muted">No certificate fields found. Left for the reviewer to read.</p>'}</div>`).join('')}
+  <div class="acts"><button class="sbtn" data-go="2">Open the confirmation task</button></div>
+ </div></div></div>`,
+()=>{const f=FILES[1];return `<div class="ph"><span class="logo">Service Operations Workspace</span><span class="where">Confirm evidence · APP0001006</span></div><div class="pb one"><div class="card">
+ <h2>Confirm extracted values</h2><p class="muted">usability-workshop.jpg · values under 85% confidence or failed checks are highlighted.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Field</th><th>Value read</th><th>Confidence</th><th>Confirmed value</th></tr></thead><tbody>
+ ${f.f.map((x,i)=>`<tr><td data-l="Field">${x[0]}</td><td data-l="Value">${esc(x[1])}</td><td data-l="Confidence">${conf(x[2])}</td><td data-l="Confirm">${x[2]&&x[2]<85?`<input class="fix" id="fx${i}" value="${esc(i===3?'02 Sep 2025':x[1])}" aria-label="Confirmed ${x[0]}">`:'<span class="muted">—</span>'}</td></tr>`).join('')}
+ </tbody></table></div>
+ <div class="note">Course "Usability Evaluation Workshop" isn't in the Course table. Confirm it as external training, or ask the officer for a recognised certificate.</div>
+ <div class="acts"><button class="sbtn" data-fix="1">Confirm values</button><button class="sbtn s">Ask officer for clarification</button></div>
+ ${fixed[f.n]?'<p class="pill p-ok" style="justify-self:start">Confirmed. Evidence status set to Checked.</p><div class="acts"><button class="sbtn" data-go="3">See the reviewer view</button></div>':''}
+ </div></div>`},
+()=>`<div class="ph"><span class="logo">Service Operations Workspace</span><span class="where">PL Application APP0001006 · SME review</span></div><div class="pb one"><div class="card">
+ <h2>APP0001006 · Human Factors &amp; Ergonomics Science – PL3</h2><p class="muted">Tan Wei Ling · New application · Awaiting SME review</p>
+ <h3>Evidence</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Attachment</th><th>Course</th><th>Provider</th><th>Completed</th><th>Checks</th><th>Status</th></tr></thead><tbody>
+ ${FILES.map(f=>{const s=status(f),g=k=>(f.f.find(x=>x[0]===k)||['','—'])[1];return `<tr><td data-l="Attachment"><a href="#">${esc(f.n)}</a></td><td data-l="Course">${esc(g('Course'))}</td><td data-l="Provider">${esc(g('Provider'))}</td><td data-l="Completed">${esc(g('Completion date'))}</td><td data-l="Checks">${f.checks.length?`${f.checks.filter(c=>c[1]).length}/${f.checks.length}${f===FILES[1]&&fixed[f.n]?' · confirmed by RO':''}`:'—'}</td><td data-l="Status"><span class="pill ${s[0]}">${s[1]}</span></td></tr>`}).join('')}
+ </tbody></table></div>
+ <div class="tl"><div class="ai">System: 2 certificates read; 1 confirmed by Reporting Officer.</div><div>workload-study-report.pdf is a free-form report: read it directly, or use a Now Assist summary if licensed.</div></div>
+ <p class="muted">The reviewer still decides. Extracted values only save opening and retyping each certificate.</p>
+ <div class="acts"><button class="sbtn s" data-go="0">Start again</button></div>
+ </div></div>`
+];
+function render(){
+ $('steps').innerHTML=STEPS.map((s,i)=>`<button class="st" data-go="${i}" ${i===step?'aria-current="step"':''}><i>${i+1}</i>${s[0]}</button>`).join('');
+ $('who').textContent=STEPS[step][1];
+ $('view').innerHTML=V[step]();
+ if(step===1){requestAnimationFrame(()=>{const b=$('pb');if(b)b.style.width='100%'});setTimeout(()=>{const r=$('res');if(r)r.hidden=false},matchMedia('(prefers-reduced-motion: reduce)').matches?0:1000)}
+}
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;if(t.matches('a[href="#"]'))e.preventDefault();
+ if(t.dataset.go){step=+t.dataset.go;if(step===0)fixed={};render();$('steps').scrollIntoView({block:'nearest'})}
+ if(t.dataset.fix){fixed[FILES[1].n]=1;render()}});
+render();
+}
+</script>
+</body>
+</html>
